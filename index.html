@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso de Redacción científica · P3</title>
+<style>
+:root{
+  --ink:#1b1b3a; --bg:#fff8ee; --card:#ffffff; --indigo:#4f46e5; --pink:#ff3d81; --amber:#ffb400; --teal:#00b3a4;
+  --ok:#0b8a5b; --bad:#c62828; --radius:20px; --shadow:0 8px 24px rgba(27,27,58,.12);
+}
+*{box-sizing:border-box}
+html{font-size:19px;scroll-behavior:smooth}
+body{margin:0;font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 10% 0%,#ffe9c7 0,transparent 40%),radial-gradient(circle at 100% 20%,#ffd7e6 0,transparent 35%),var(--bg);
+  line-height:1.55;min-height:100vh}
+a{color:var(--indigo)}
+:focus-visible{outline:4px solid var(--indigo);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:50}
+.skip:focus{left:8px}
+
+/* Encabezado */
+.top{flex-wrap:wrap;display:flex;align-items:center;gap:14px;padding:14px 22px;background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+.top h1{font-size:1.1rem;margin:0;flex:1;line-height:1.2}
+.top h1 small{display:block;font-weight:500;opacity:.8;font-size:.75rem}
+.menu-btn{display:none;background:var(--amber);color:var(--ink);border:0;font-size:1rem;font-weight:800;padding:10px 14px;border-radius:12px;cursor:pointer}
+.tabs{display:flex;gap:8px}
+.tab{border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:700;padding:10px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+.tab:hover{background:rgba(255,255,255,.28)}
+.tab[aria-current="page"]{background:var(--amber);color:var(--ink)}
+
+.layout{display:grid;grid-template-columns:300px 1fr;gap:26px;max-width:1280px;margin:0 auto;padding:24px 22px 60px}
+.side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+.side h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:14px 8px 6px;color:#5a5a7a}
+.side h2:first-child{margin-top:4px}
+.side button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;font:inherit;font-size:.92rem;padding:9px 10px;border-radius:12px;cursor:pointer;color:var(--ink);transition:.15s}
+.side button:hover{background:#f1efff}
+.side button[aria-current="page"]{background:var(--indigo);color:#fff;font-weight:700}
+.side .ic{font-size:1.2rem;width:1.6rem;text-align:center}
+
+/* Vista */
+main{min-width:0}
+.vista{animation:entra .45s ease both}
+.vista.sale{animation:sale .2s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes sale{to{opacity:0;transform:translateY(-10px)}}
+.hero{background:linear-gradient(135deg,var(--indigo),#7c3aed 60%,var(--pink));color:#fff;border-radius:var(--radius);padding:22px 26px;box-shadow:var(--shadow)}
+.hero .kick{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;opacity:.9}
+.hero h2{font-size:1.9rem;margin:4px 0 6px;line-height:1.15}
+.hero p{margin:0;font-size:1.1rem;opacity:.95}
+.ilus{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);margin:18px 0;padding:10px;border:3px solid #ece9ff}
+.ilus svg{width:100%;height:auto;display:block;max-height:340px}
+.cont{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 26px 22px}
+.cont h3{color:var(--indigo);font-size:1.25rem;margin:22px 0 4px}
+.cont ul,.cont ol{padding-left:1.4rem}
+.cont li{margin:8px 0}
+.cont li::marker{color:var(--pink);font-weight:800}
+.nota{background:#e9f9f7;border-left:6px solid var(--teal);padding:10px 14px;border-radius:10px;font-size:.95rem}
+.aviso{background:#fff0c9;border-left:6px solid var(--amber);padding:12px 16px;border-radius:10px;margin-top:16px}
+.tabla-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th{background:var(--ink);color:#fff;text-align:left;padding:10px 12px}
+th:first-child{border-radius:12px 0 0 0}th:last-child{border-radius:0 12px 0 0}
+td{padding:10px 12px;border-bottom:2px solid #f0ecff;vertical-align:top}
+tbody tr:nth-child(even){background:#faf8ff}
+tbody tr:hover{background:#fff3d1}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 20px;cursor:pointer;background:var(--indigo);color:#fff;box-shadow:0 4px 0 #2f2a9b;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:0 4px 0 #cfcbe6;border:2px solid #cfcbe6}
+.btn.ok{background:var(--ok);box-shadow:0 4px 0 #066343}
+.btn.rev{background:var(--pink);box-shadow:0 4px 0 #b21f56}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+
+/* Contradicciones */
+.contras{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.contras article{border:3px solid #ffd27a;background:#fffaf0;border-radius:16px;padding:12px 16px}
+.contras h3{margin:0 0 8px;color:var(--ink);font-size:1.05rem}
+.contras p{margin:8px 0 0;font-size:.92rem}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vs>div{background:#fff;border-radius:12px;padding:8px 10px;font-size:.9rem;border:2px solid #eee}
+.vs>div:first-child{border-color:var(--indigo)}.vs>div:last-child{border-color:var(--pink)}
+.vs small{display:block;font-weight:800;text-transform:uppercase;font-size:.7rem;color:#5a5a7a}
+
+/* Flashcards */
+.fc-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.chip{border:2px solid #cfcbe6;background:#fff;font:inherit;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prog{height:16px;background:#e9e7ff;border-radius:99px;overflow:hidden;display:flex}
+.prog i{display:block;height:100%;transition:width .4s}
+.prog .k{background:var(--ok)}.prog .r{background:var(--pink)}
+.stats{font-size:.9rem;margin:8px 0 14px}
+.scene{perspective:1400px;margin:10px 0}
+.card{position:relative;width:100%;min-height:300px;height:340px;border:0;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1);font:inherit;color:inherit;display:block}
+.card.volteada{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:26px 30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:var(--shadow);overflow:auto}
+.frente{background:linear-gradient(135deg,#fff,#efeaff);border:4px solid var(--indigo)}
+.dorso{background:linear-gradient(135deg,#fffbe6,#ffe3ee);border:4px solid var(--pink);transform:rotateY(180deg)}
+.cara .tag{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--indigo);margin-bottom:10px}
+.dorso .tag{color:var(--pink)}
+.cara .txt{font-size:1.35rem;font-weight:700;line-height:1.4}
+.dorso .txt{font-weight:500;font-size:1.2rem}
+.cara .hint{font-size:.8rem;margin-top:14px;opacity:.65}
+.card[data-estado="know"] .frente{border-color:var(--ok)}
+.card[data-estado="review"] .frente{border-color:var(--pink)}
+.fc-acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.badge{display:inline-block;font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle;color:#fff}
+.badge.know{background:var(--ok)}.badge.review{background:var(--pink)}
+.vacio{text-align:center;padding:40px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* Quiz */
+.q-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px}
+.q-top{display:flex;justify-content:space-between;font-weight:800;font-size:.9rem;color:#5a5a7a;margin-bottom:8px}
+.q-text{font-size:1.4rem;font-weight:800;margin:6px 0 16px;line-height:1.35}
+.vf-tag{display:inline-block;background:var(--amber);color:var(--ink);font-size:.75rem;font-weight:800;padding:2px 10px;border-radius:99px;margin-right:8px;vertical-align:middle}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;font-size:1.05rem;padding:14px 16px;border-radius:16px;border:3px solid #d9d4f7;background:#faf9ff;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--indigo);background:#efecff;transform:translateX(4px)}
+.opt .l{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+.opt.correcta{border-color:var(--ok);background:#dff7ec}
+.opt.correcta .l{background:var(--ok)}
+.opt.incorrecta{border-color:var(--bad);background:#fde4e4;animation:sacude .4s}
+.opt.incorrecta .l{background:var(--bad)}
+.opt[disabled]{cursor:default}
+@keyframes sacude{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{margin-top:16px;border-radius:16px;padding:14px 18px;animation:entra .35s both}
+.fb.si{background:#dff7ec;border:3px solid var(--ok)}.fb.no{background:#fde4e4;border:3px solid var(--bad)}
+.fb h3{margin:0 0 6px;font-size:1.15rem}
+.q-prog{height:12px;background:#e9e7ff;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.q-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--indigo));transition:width .4s}
+.final{text-align:center;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+.final .num{font-size:4rem;font-weight:900;color:var(--indigo);line-height:1}
+.final .msg{font-size:1.2rem;font-weight:700;margin:10px 0}
+.fallos{text-align:left;margin-top:16px}
+.fallos li{margin:8px 0}
+
+/* Ilustraciones: textos y animaciones */
+.sv-t{font:700 17px "Avenir Next","Segoe UI",system-ui,sans-serif;fill:#1b1b3a}
+.sv-s{font:600 14px "Avenir Next","Segoe UI",system-ui,sans-serif;fill:#3a3a5c}
+.sv-b{font-weight:800}
+.sv-w{fill:#fff}
+.sv-big{font:900 30px "Avenir Next","Segoe UI",system-ui,sans-serif;fill:#4f46e5}
+.sv-letter{font:900 72px "Avenir Next","Segoe UI",system-ui,sans-serif;fill:#fff}
+.sv-pulse{transform-box:fill-box;transform-origin:center;animation:pulso 2.4s ease-in-out infinite}
+.sv-pulse2{transform-box:fill-box;transform-origin:center;animation:pulso 1.8s ease-in-out infinite}
+@keyframes pulso{50%{transform:scale(1.07)}}
+.sv-float{animation:flota 3s ease-in-out infinite}
+.sv-float2{animation:flota 3.6s ease-in-out infinite reverse}
+@keyframes flota{50%{transform:translateY(-8px)}}
+.sv-dart{transform-box:fill-box;animation:dardo 3s ease-in-out infinite}
+@keyframes dardo{0%,100%{transform:translate(30px,-24px);opacity:.2}30%,70%{transform:none;opacity:1}}
+.sv-seq,.sv-seq3{transform-box:fill-box;transform-origin:center;animation:seq 6s ease-in-out infinite;opacity:.45}
+.sv-seq3{animation-duration:7s}
+.sv-seq2{transform-box:fill-box;transform-origin:center;animation:pulso 2s ease-in-out infinite}
+@keyframes seq{0%{opacity:.35;transform:scale(.94)}8%,22%{opacity:1;transform:scale(1.06)}30%,100%{opacity:.45;transform:scale(1)}}
+.sv-dash{stroke-dashoffset:0;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.sv-check{stroke-dasharray:40;stroke-dashoffset:40;animation:check 5s ease-in-out infinite}
+@keyframes check{0%{stroke-dashoffset:40}12%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:40}}
+.sv-wander{offset-path:path("M40 150 C70 90 90 190 120 130 S170 100 190 150");animation:wander 5s ease-in-out infinite alternate}
+@keyframes wander{from{offset-distance:0%}to{offset-distance:100%}}
+.sv-slide1{animation:desliza 4s ease-in-out infinite alternate}
+.sv-slide2{animation:desliza 4s ease-in-out .3s infinite alternate}
+.sv-slide3{animation:desliza 4s ease-in-out .6s infinite alternate}
+@keyframes desliza{from{transform:translateX(-30px);opacity:.6}to{transform:none;opacity:1}}
+.sv-grow{transform-box:fill-box;transform-origin:left;animation:crece 5s ease-in-out infinite alternate}
+@keyframes crece{from{transform:scaleX(.2)}to{transform:scaleX(2.3)}}
+.sv-pop{transform-box:fill-box;transform-origin:center;animation:pop 3s ease-in-out infinite}
+@keyframes pop{0%,100%{transform:scale(.7);opacity:.5}40%,70%{transform:scale(1);opacity:1}}
+.sv-bar{transform-box:fill-box;transform-origin:bottom;animation:barra 3.5s ease-in-out infinite alternate}
+@keyframes barra{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.sv-bub1{animation:bub 4s ease-in-out infinite}
+.sv-bub2{animation:bub 4s ease-in-out 1s infinite}
+@keyframes bub{0%,100%{opacity:.2;transform:translateY(8px)}30%,70%{opacity:1;transform:none}}
+.sv-alarm{transform-box:fill-box;transform-origin:center;animation:alarma .8s ease-in-out infinite alternate}
+@keyframes alarma{from{transform:rotate(-6deg) scale(1)}to{transform:rotate(6deg) scale(1.1)}}
+.sv-tilt{transform-box:view-box;transform-origin:320px 70px;animation:balanza 4s ease-in-out infinite alternate}
+@keyframes balanza{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+
+/* Responsivo */
+@media (max-width:900px){
+  html{font-size:18px}
+  .layout{grid-template-columns:1fr;padding:16px 12px 50px}
+  .menu-btn{display:block}
+  .side{position:fixed;inset:64px 10px auto 10px;z-index:30;max-height:calc(100vh - 80px);display:none}
+  .side.abierto{display:block}
+  .top h1 small{display:none}
+  .tabs{order:3;width:100%}
+  .tab{flex:1}
+  .side{inset:auto 10px auto 10px;top:120px}
+  .card{height:380px}
+  .hero h2{font-size:1.5rem}
+  .vs{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .tabs{gap:4px}.tab{padding:8px 10px;font-size:.8rem}
+  .cara .txt{font-size:1.15rem}.dorso .txt{font-size:1.05rem}
+  .q-text{font-size:1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .sv-check{stroke-dashoffset:0}.sv-seq,.sv-seq3{opacity:1}
+}
+
+/* ===== Interactivo: búsqueda, racha, examen, arrastrar, confeti ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.busca{display:flex;gap:8px;align-items:center;flex:1 1 260px;max-width:420px}
+.busca input{flex:1;min-width:0;font:inherit;padding:10px 14px;border-radius:999px;border:2px solid transparent;background:#fff;color:var(--ink)}
+.busca input:focus{border-color:var(--amber);outline:none;box-shadow:0 0 0 4px rgba(255,180,0,.45)}
+.racha{border:0;background:var(--amber);color:var(--ink);font:inherit;font-weight:800;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.racha:hover{transform:scale(1.06)}
+mark{background:#ffe27a;color:var(--ink);border-radius:4px;padding:0 2px}
+.res h3{color:var(--indigo);margin:22px 0 8px}
+.rs{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:2px solid #e0dcfa;border-radius:16px;padding:12px 16px;margin:8px 0;cursor:pointer;color:var(--ink);transition:.15s;animation:entra .35s both}
+.rs:hover{border-color:var(--indigo);transform:translateX(4px)}
+.rs b{display:block;margin-bottom:4px}.rs span{font-size:.92rem;color:#454568}
+.vacio-s{color:#5a5a7a}
+.modos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.modo{font:inherit;text-align:left;background:#fff;border:3px solid #d9d4f7;border-radius:var(--radius);padding:20px;cursor:pointer;display:grid;gap:8px;color:var(--ink);box-shadow:var(--shadow);transition:.2s;animation:entra .4s both}
+.modo.ex{border-color:var(--pink);animation-delay:.1s}
+.modo:hover{transform:translateY(-4px) rotate(-.4deg)}
+.modo .mi{font-size:2rem}.modo b{font-size:1.2rem}
+.timer{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:16px;padding:10px 16px;margin-bottom:14px;position:sticky;top:76px;z-index:5;box-shadow:var(--shadow)}
+.t-num{font:900 1.6rem/1 ui-monospace,Menlo,Consolas,monospace;min-width:4.2ch}
+.t-bar{flex:1;height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.t-bar i{display:block;height:100%;background:var(--teal);transition:width .25s linear,background .3s}
+.timer.aviso-t .t-bar i{background:var(--amber)}
+.timer.urgente{background:var(--bad);animation:latido 1s ease-in-out infinite}
+.timer.urgente .t-bar i{background:#fff}
+@keyframes latido{50%{transform:scale(1.02)}}
+.opt{animation:entra .35s both}
+.opt.elegida{border-color:var(--indigo);background:#e6e2ff}
+.opt.correcta{animation:acierto .5s}
+@keyframes acierto{40%{transform:scale(1.04)}}
+.final .pct{font-size:1.3rem;font-weight:800;color:var(--teal)}
+.final{animation:entra .5s both}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+.stile{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;text-align:center;animation:entra .45s both}
+.stile:nth-child(2){animation-delay:.06s}.stile:nth-child(3){animation-delay:.12s}.stile:nth-child(4){animation-delay:.18s}.stile:nth-child(5){animation-delay:.24s}
+.stile .si{font-size:1.8rem}.stile .sn{font-size:2rem;font-weight:900;color:var(--indigo)}.stile .st{font-weight:800}.stile .ss{font-size:.85rem;color:#5a5a7a;margin-top:4px}
+.dnd{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 26px 22px;margin-top:18px;border:3px dashed #cfcbe6}
+.dnd h3{color:var(--indigo);margin:18px 0 4px}.dnd-ayuda{margin:0 0 12px;color:#454568;font-size:.95rem}
+.dnd-lista{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.dnd-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:3px solid #d9d4f7;background:#faf9ff;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:border-color .15s,background .15s,box-shadow .15s}
+.dnd-item:hover{border-color:var(--indigo)}
+.dnd-item.sel{border-color:var(--pink);background:#ffe9f1;box-shadow:0 0 0 4px rgba(255,61,129,.25)}
+.dnd-item.arrastrando{position:relative;z-index:10;cursor:grabbing;box-shadow:0 14px 30px rgba(27,27,58,.3);transition:none;background:#fff}
+.dnd-item.ok{border-color:var(--ok);background:#dff7ec;animation:acierto .5s}
+.dnd-item.mal{border-color:var(--bad);background:#fde4e4;animation:sacude .4s}
+.dnd-n{flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--indigo);color:#fff;font-weight:800;display:grid;place-items:center}
+.dnd-t{flex:1;font-weight:800;font-size:1.1rem}.dnd-t small{display:block;font-weight:500;color:#5a5a7a}
+.dnd-g{color:#8a86b5;font-size:1.3rem}
+.dnd-fb{min-height:1.4em;font-weight:600;margin-top:10px}
+.confeti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100}
+.confeti i{position:absolute;top:-16px;width:10px;height:16px;opacity:0;animation:cae 3s ease-in forwards}
+@keyframes cae{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),105vh) rotate(var(--rot))}}
+@media (max-width:760px){.modos{grid-template-columns:1fr}.busca{flex-basis:100%;max-width:none}.timer{top:130px}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">☰ Temas</button>
+  <h1>Redacción de Literatura Científica<small>Repaso del examen final (P3) · Temas 6 y 7</small></h1>
+  <nav class="tabs" aria-label="Secciones">
+    <button class="tab" data-vista="temas">Temas</button>
+    <button class="tab" data-vista="flash">Flashcards</button>
+    <button class="tab" data-vista="quiz">Quiz</button>
+    <button class="tab" data-vista="stats">Progreso</button>
+  </nav>
+  <div class="busca"><label class="sr" for="q">Buscar en temas y flashcards</label><input id="q" type="search" placeholder="Buscar en todo (tecla /)" autocomplete="off"><button class="racha" id="racha" data-go="#/stats" aria-label="Racha de estudio">🔥 0</button></div>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Temas"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script>
+/* Contenido tomado solo de examen-redaccion-resumen.md */
+window.GRUPOS = [
+  { id: 'inicio', titulo: 'Empieza aquí' },
+  { id: 't6', titulo: 'Tema 6 · Artículo científico' },
+  { id: 't7', titulo: 'Tema 7 · Comunicación en salud' },
+  { id: 'extra', titulo: 'Ojo con esto' }
+];
+
+window.TEMAS = [
+  {
+    id: 'mas-cae', grupo: 'inicio', icono: '🎯', titulo: 'Lo que más cae', ilus: 'diana',
+    lema: 'Manda el apunte; la presentación lo cuenta a veces distinto.',
+    html: `
+<p class="nota">Orden de estudio: 1) esta tabla, 2) Tema 6, 3) Tema 7, 4) Contradicciones, 5) Flashcards y quiz. Fecha del plan: vie 2026-12-11.</p>
+<div class="tabla-wrap"><table>
+<thead><tr><th>#</th><th>Punto</th><th>Respuesta corta</th><th>Dónde cayó</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>IMRyD</td><td><b>I</b>ntroducción, <b>M</b>étodos, <b>R</b>esultados y <b>D</b>iscusión</td><td>Quiz 1, simulacro</td></tr>
+<tr><td>2</td><td>Resultados vs Discusión</td><td>Resultados <b>expone</b>; Discusión <b>interpreta y compara</b></td><td>Quiz 1 (P10), simulacro, refuerzo</td></tr>
+<tr><td>3</td><td>Tesis / informe interno</td><td><b>NO</b> son artículo</td><td>Simulacro (falló)</td></tr>
+<tr><td>4</td><td>Tipos de artículo</td><td><b>8</b>. Meta-análisis = sistemática + estadística</td><td>Simulacro (falló)</td></tr>
+<tr><td>5</td><td>Resumen</td><td><b>150 a 300</b> palabras</td><td>Simulacro (falló)</td></tr>
+<tr><td>6</td><td>Palabras clave</td><td><b>3 a 6</b>, tipo <b>MeSH</b></td><td>Simulacro (falló)</td></tr>
+<tr><td>7</td><td>Objetividad</td><td>Impersonal, sin exagerar, hallazgos <b>positivos y negativos</b></td><td>Simulacro (falló)</td></tr>
+<tr><td>8</td><td>Replicabilidad</td><td>Otro puede repetir el estudio; la garantiza <b>Materiales y métodos</b></td><td>Quiz 1 (P5, P6)</td></tr>
+<tr><td>9</td><td>Revisión preliminar</td><td>5 puntos: título, resumen, palabras clave, fuente, autoría</td><td>Simulacro (falló)</td></tr>
+<tr><td>10</td><td>Introducción</td><td>Contexto, antecedentes, justificación, objetivos. <b>Sin</b> métodos ni resultados</td><td>Quiz 1 (P3)</td></tr>
+<tr><td>11</td><td>Conclusión adecuada</td><td>Responde objetivos, se apoya en hallazgos, <b>sin afirmaciones sin respaldo</b></td><td>Quiz 1 (P1)</td></tr>
+<tr><td>12</td><td>Revisión por pares</td><td>Expertos evalúan calidad, rigor y aporte</td><td>Quiz 1 (P4)</td></tr>
+<tr><td>13</td><td>Comunicación en salud</td><td>Claridad, empatía, adaptar al receptor; alfabetización en salud</td><td>Quiz 4 (todo el quiz)</td></tr>
+<tr><td>14</td><td>SBAR</td><td><b>S</b>ituación, <b>A</b>ntecedentes, <b>E</b>valuación, <b>R</b>ecomendación</td><td>Apunte y presentación</td></tr>
+</tbody></table></div>
+<p class="nota">Dato del banco: en el simulacro del 2026-11-21 sacaste 4/12; fallaron tesis, meta-análisis, 8 tipos, resumen, palabras clave, objetividad, replicabilidad y revisión preliminar.</p>`
+  },
+
+  {
+    id: 'imryd', grupo: 't6', icono: '🧪', titulo: 'Definición, IMRyD y estilo', ilus: 'imryd',
+    lema: 'Iba, Miré, Registré y Dije.',
+    html: `
+<ul>
+<li><b>Artículo científico:</b> texto ordenado y <b>verificable</b> con objetivos, métodos, resultados y conclusiones de una investigación original, revisión o estudio teórico.</li>
+<li>Se publica en <b>revista indexada</b>, normalmente con <b>revisión por pares</b>.</li>
+<li><b>Tesis</b> e <b>informe interno</b> = <b>no</b> son artículos.</li>
+<li><b>IMRyD:</b> Introducción (¿qué y por qué?), Métodos (¿cómo?), Resultados (¿qué se encontró?), Discusión (¿qué significa?).</li>
+<li><b>Estilo:</b> claro, preciso, conciso. <b>Voz activa.</b> Evitar nominalización excesiva, jerga, acrónimos sin definir. Un concepto = un nombre. Norma de la revista (APA 7 ayuda a rastrear).</li>
+</ul>`
+  },
+
+  {
+    id: 'tipos', grupo: 't6', icono: '📚', titulo: 'Los 8 tipos de artículo', ilus: 'tipos',
+    lema: 'Contesta 8. Meta-análisis = sistemática + estadística.',
+    html: `
+<ol>
+<li><b>Investigación original</b> (el más común, IMRyD).</li>
+<li><b>Revisión</b> (narrativa o sistemática).</li>
+<li><b>Meta-análisis.</b></li>
+<li><b>Teórico o ensayo.</b></li>
+<li><b>Caso clínico.</b></li>
+<li><b>Comunicación breve.</b></li>
+<li><b>Opinión o carta al editor.</b></li>
+<li><b>Innovación o desarrollo tecnológico.</b></li>
+</ol>
+<div class="tabla-wrap"><table>
+<thead><tr><th>Revisión narrativa</th><th>Revisión sistemática</th><th>Meta-análisis</th></tr></thead>
+<tbody>
+<tr><td>Tema amplio, <b>sin</b> método estricto</td><td>Búsqueda y selección rigurosas, <b>criterios predefinidos</b></td><td>Sistemática <b>+ estadística</b>; evidencia superior</td></tr>
+<tr><td>"Pasear por la biblioteca"</td><td>"Buscar con lista exacta"</td><td>"Lista exacta + calculadora"</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Caso clínico</b> = uno o pocos pacientes, atípicos. <b>Comunicación breve</b> = resultados preliminares. <b>Carta al editor</b> = opinión argumentada, no investigación original.</li>
+</ul>`
+  },
+
+  {
+    id: 'caracteristicas', grupo: 't6', icono: '✅', titulo: 'Las 7 características', ilus: 'carac',
+    lema: 'Replicabilidad no es revisión por pares.',
+    html: `
+<ol>
+<li>Estructura formal (IMRyD).</li>
+<li>Claridad y precisión.</li>
+<li><b>Objetividad y neutralidad:</b> impersonal, sin exagerar, positivos <b>y</b> negativos, reconocer limitaciones.</li>
+<li>Fundamentación y fuentes: APA, Vancouver, Chicago; evitar plagio; Scopus, PubMed, Web of Science.</li>
+<li><b>Replicabilidad:</b> diseño, muestra, procedimientos, inclusión/exclusión, análisis. <b>Mayor transparencia metodológica = mayor posibilidad de confirmar o refutar</b> (frase que remarca el maestro).</li>
+<li><b>Revisión por pares:</b> se somete, filtro de expertos, validación.</li>
+<li>Contribución al conocimiento.</li>
+</ol>
+<ul>
+<li><b>3 pilares de las fuentes</b> (presentación): estándares de referencia, diálogo académico, fuentes rigurosas.</li>
+<li>Replicabilidad <b>no es</b> revisión por pares: una es describir bien; la otra es que expertos evalúen.</li>
+</ul>`
+  },
+
+  {
+    id: 'analisis', grupo: 't6', icono: '🔍', titulo: 'Cómo analizar un artículo', ilus: 'analisis',
+    lema: 'Calidad, validez y relevancia.',
+    html: `
+<ul>
+<li>Evalúa <b>calidad, validez y relevancia</b>.</li>
+<li><b>Revisión preliminar (5):</b> título, resumen, palabras clave, fuente (indexada, arbitrada, factor de impacto), autoría y filiación.</li>
+<li><b>6 criterios (apunte):</b> introducción, metodología, resultados, discusión, conclusiones, referencias.</li>
+<li>Metodología: diseño, muestra, procedimientos, análisis, sesgos, replicabilidad. Resultados: tablas, <b>p-valor</b>, intervalos de confianza.</li>
+<li>Referencias: <b>actualización, diversidad, formato</b>.</li>
+<li>Conclusión que generaliza de más = fallo.</li>
+</ul>
+<p class="nota">El número de criterios (6 o 7) depende de la fuente: mira "Contradicciones".</p>`
+  },
+
+  {
+    id: 'secciones', grupo: 't6', icono: '🥪', titulo: 'Las 11 secciones: 3 + 5 + 3', ilus: 'sandwich',
+    lema: 'Dibuja el sándwich de memoria.',
+    html: `
+<div class="tabla-wrap"><table>
+<thead><tr><th>Bloque</th><th>Secciones</th></tr></thead>
+<tbody>
+<tr><td><b>Metadatos</b></td><td>Título · Resumen · Palabras clave</td></tr>
+<tr><td><b>Cuerpo central</b></td><td>Introducción · Materiales y métodos · Resultados · Discusión · Conclusiones</td></tr>
+<tr><td><b>Complementos</b></td><td>Agradecimientos (opcional) · Referencias · Anexos (si aplican)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Título:</b> claro, conciso, con palabras clave, sin sensacionalismo.</li>
+<li><b>Resumen:</b> 150 a 300 palabras; objetivo, métodos, resultados, conclusión; suele ir también en inglés.</li>
+<li><b>Palabras clave:</b> 3 a 6; MeSH.</li>
+<li><b>Resultados:</b> sin interpretación subjetiva; tablas y figuras sin duplicar el texto.</li>
+<li><b>Conclusiones:</b> a veces van dentro de la Discusión (no es error).</li>
+</ul>`
+  },
+
+  {
+    id: 'resumen-intro-metodos', grupo: 't6', icono: '📝', titulo: 'Resumen, Introducción y Métodos', ilus: 'medidor',
+    lema: 'El resumen es la parte más consultada.',
+    html: `
+<h3>Resumen</h3>
+<ul>
+<li>Parte <b>más consultada</b>. Responde: propósito, metodología, hallazgos, implicaciones.</li>
+<li><b>Estructurado</b> (con títulos) o <b>no estructurado</b> (narrativo).</li>
+<li><b>Tiempos verbales:</b> <b>pasado</b> para métodos y resultados; <b>presente</b> para conclusiones generales.</li>
+<li><b>Mal resumen</b> = vago: sin diseño, sin datos, conclusión general.</li>
+<li><b>Reelaborar (apunte, 7 pasos):</b> lectura detallada, ideas principales, reformular/sintetizar, optimizar redacción, coherencia y cohesión, validar con lineamientos de la revista, revisión final. Copiar fragmentos <b>no</b> es reelaborar.</li>
+</ul>
+<h3>Introducción</h3>
+<ul>
+<li>Contexto, problema, antecedentes, <b>laguna de conocimiento</b>, justificación, objetivos (o hipótesis).</li>
+<li>Objetivos: <b>específicos, medibles, alcanzables.</b></li>
+<li>3 partes: contexto, antecedentes, objetivos/hipótesis.</li>
+<li><b>4 criterios (presentación):</b> rigor, pertinencia, coherencia, <b>delimitación</b> (sin métodos ni resultados adelantados).</li>
+</ul>
+<h3>Materiales y métodos</h3>
+<ul>
+<li>Cómo se hizo; da <b>transparencia y replicabilidad</b>.</li>
+<li>Incluye: tipo de estudio, inclusión/exclusión, equipos (marcas, modelos, dosis), temporalidad, recolección, control de variables externas, análisis (software, pruebas, significancia). Cualitativo: <b>codificación</b> y validez.</li>
+<li>No se interpreta aquí.</li>
+</ul>`
+  },
+
+  {
+    id: 'res-disc', grupo: 't6', icono: '⚖️', titulo: 'Resultados vs Discusión', ilus: 'resdisc',
+    lema: 'Resultados expone. Discusión interpreta.',
+    html: `
+<div class="tabla-wrap"><table>
+<thead><tr><th>Resultados</th><th>Discusión</th></tr></thead>
+<tbody>
+<tr><td>"¿Qué pasó?"</td><td>"¿Por qué pasó y qué hacemos con eso?"</td></tr>
+<tr><td>Datos objetivos, tablas, figuras</td><td>Interpreta, compara con estudios previos</td></tr>
+<tr><td>Sin valoraciones subjetivas</td><td>Hipótesis, validez, <b>limitaciones</b>, implicaciones</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Discusión en 4 pasos (apunte):</b> hallazgos principales, comparación con estudios previos, fortalezas y limitaciones, implicaciones y líneas futuras.</li>
+<li>Reconocer limitaciones <b>no</b> debilita: da credibilidad.</li>
+<li>Comparar con estudios previos sirve para ver <b>coincidencias, discrepancias y explicaciones fundamentadas</b> (Quiz 1, P10).</li>
+</ul>`
+  },
+
+  {
+    id: 'citas', grupo: 't6', icono: '🔗', titulo: 'Literatura citada', ilus: 'citas',
+    lema: 'Textual o parafraseada: las dos llevan referencia.',
+    html: `
+<ul>
+<li><b>Textual:</b> exacta, <b>entre comillas</b>. <b>Parafraseada:</b> palabras propias. <b>Ambas llevan referencia.</b></li>
+<li>Todo lo citado en el texto va en la lista final.</li>
+</ul>
+<div class="tabla-wrap"><table>
+<thead><tr><th>Estilo</th><th>Área</th></tr></thead>
+<tbody>
+<tr><td><b>APA</b></td><td>Ciencias sociales y de la salud</td></tr>
+<tr><td><b>Vancouver</b></td><td>Biomédico</td></tr>
+<tr><td><b>IEEE</b></td><td>Ingeniería y tecnología</td></tr>
+<tr><td><b>Chicago</b></td><td>Humanidades</td></tr>
+</tbody></table></div>
+<ul><li>Fuentes: revistas indexadas, libros académicos, documentos institucionales oficiales.</li></ul>`
+  },
+
+  {
+    id: 'com-salud', grupo: 't7', icono: '💬', titulo: 'Qué es y sus 7 características', ilus: 'bidir',
+    lema: 'Claridad, empatía y adecuación al receptor.',
+    html: `
+<ul>
+<li>Proceso <b>multidimensional:</b> transmisión, recepción y comprensión de información sobre <b>promoción, prevención, diagnóstico, tratamiento y rehabilitación</b>.</li>
+<li>Eficacia = <b>claridad del mensaje, empatía y adecuación</b> al receptor.</li>
+<li>Mejora adherencia terapéutica, reduce errores, decisión compartida, atención centrada en el paciente. Incluye lo no verbal y la tecnología.</li>
+<li><b>Escucha activa:</b> baja la ansiedad. Falta de claridad: malentendidos, desconfianza.</li>
+<li>Desafíos: barrera del idioma, <b>alfabetización en salud</b>, desinformación en redes.</li>
+</ul>
+<h3>Las 7 características</h3>
+<ol>
+<li>Claridad y precisión.</li>
+<li>Centrada en el paciente.</li>
+<li><b>Bidireccional</b> (el paciente también habla y es escuchado).</li>
+<li>Interdisciplinaria (historia clínica electrónica, reuniones clínicas).</li>
+<li><b>Ética y confidencialidad</b> (Ley General de Protección de Datos Personales de México; Reglamento General de Protección de Datos de Europa).</li>
+<li>Adaptable (edad, nivel educativo, idioma, creencias).</li>
+<li>Nuevas tecnologías (reto: información errónea).</li>
+</ol>`
+  },
+
+  {
+    id: 'tipos7', grupo: 't7', icono: '🧭', titulo: 'Los 7 tipos', ilus: 'tipos7',
+    lema: 'Pase de guardia = interprofesional.',
+    html: `
+<div class="tabla-wrap"><table>
+<thead><tr><th>Tipo</th><th>Idea</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td>Interpersonal</td><td>Profesional-paciente o entre colegas</td><td>Médico que escucha y explica</td></tr>
+<tr><td><b>Interprofesional</b></td><td>Entre profesiones distintas</td><td><b>Pase de guardia</b></td></tr>
+<tr><td><b>Salud pública</b></td><td><b>Masiva</b>, cambia conductas</td><td>Campaña de vacunación</td></tr>
+<tr><td>Educativa</td><td>Enseñar para <b>autocuidado</b></td><td>Enfermeros con pacientes con diabetes</td></tr>
+<tr><td>Digital</td><td>A distancia; reto: privacidad y confiabilidad</td><td>Telemedicina en zonas rurales</td></tr>
+<tr><td>Organizacional</td><td>Dentro de la institución: administrativa, operativa, clínica</td><td>Protocolos para emergencias</td></tr>
+<tr><td><b>De crisis</b></td><td>Emergencias sanitarias; clara y oportuna</td><td>COVID-19 (ejemplo del apunte)</td></tr>
+</tbody></table></div>
+<ul><li><b>Pase de guardia (presentación, 4 puntos):</b> estado del paciente, datos relevantes, riesgos y prioridades, plan de atención. <b>No</b> es SBAR.</li></ul>`
+  },
+
+  {
+    id: 'sbar', grupo: 't7', icono: '🚑', titulo: 'SBAR', ilus: 'sbar',
+    lema: 'Situación, Antecedentes, Evaluación, Recomendación.',
+    html: `
+<ul>
+<li><b>SBAR</b> (emergencias): Situación, Antecedentes, Evaluación, Recomendación.</li>
+<li>Sirve para comunicar rápido, preciso y estructurado.</li>
+<li>El <b>pase de guardia</b> (presentación) tiene 4 puntos distintos: estado del paciente, datos relevantes, riesgos y prioridades, plan de atención. <b>No se llama SBAR.</b></li>
+</ul>
+<p class="nota">Ambos tienen 4 partes, pero son distintos.</p>`
+  },
+
+  {
+    id: 'investigacion', grupo: 't7', icono: '🔬', titulo: 'Investigación en comunicación en salud', ilus: 'crisis',
+    lema: 'En crisis: rapidez, transparencia y coherencia.',
+    html: `
+<ul>
+<li>Campo <b>interdisciplinario</b>; enfoques <b>cualitativos</b> (percepciones) y <b>cuantitativos</b> (impacto).</li>
+<li><b>Apunte: 8 líneas.</b> Presentación: 5 (ver Contradicciones).</li>
+<li>Crisis: <b>rapidez, transparencia y coherencia</b>, fuentes oficiales.</li>
+<li>Capacitar en comunicación <b>reduce errores médicos</b> (según el apunte).</li>
+<li>Temas del Quiz 4: adaptar mensaje a la cultura, alfabetización, telemedicina (acceso, privacidad), desinformación, claridad = seguridad, comunicación empática = confianza y adherencia, campañas con canal inadecuado fallan aunque el contenido sea correcto.</li>
+</ul>`
+  },
+
+  {
+    id: 'contradicciones', grupo: 'extra', icono: '⚠️', titulo: 'Contradicciones entre fuentes', ilus: 'balanza',
+    lema: 'Confirma con tu maestra.',
+    html: `
+<p class="nota">Estas diferencias vienen del propio resumen. Se muestran como contradicciones, no se resuelven por mi cuenta.</p>
+<div class="contras">
+<article><h3>Criterios de análisis</h3><div class="vs"><div><small>Apunte</small>Revisión preliminar + <b>6</b> criterios</div><div><small>Presentación</small><b>7</b> criterios (la preliminar cuenta como el 1)</div></div><p>Mismo contenido contado distinto. Si dice "6", sin preliminar; si dice "7", con ella.</p></article>
+<article><h3>Tipos de artículo</h3><div class="vs"><div><small>Apunte</small><b>8</b></div><div><small>Presentación</small>Se salta el tipo 7 (carta al editor) y parece 7</div></div><p>Contesta <b>8</b>.</p></article>
+<article><h3>Pasos para reelaborar un resumen</h3><div class="vs"><div><small>Apunte</small><b>7</b></div><div><small>Presentación</small><b>5</b> (lectura, identificación, reformulación, optimización, cotejo final)</div></div><p>Sabe los 7, reconoce los 5.</p></article>
+<article><h3>Líneas de investigación (7.4)</h3><div class="vs"><div><small>Apunte</small><b>8</b></div><div><small>Presentación</small><b>5</b> (junta salud pública con digital; mete evaluación y tecnologías emergentes en crisis)</div></div><p>Mismo contenido agrupado distinto.</p></article>
+<article><h3>Pase de guardia vs SBAR</h3><div class="vs"><div><small>Apunte</small>Pase de guardia y SBAR por separado</div><div><small>Presentación</small>Pase de guardia = 4 puntos, <b>sin llamarlo SBAR</b></div></div><p>Ambos tienen 4 partes, pero son distintos.</p></article>
+<article><h3>PICO y PRISMA</h3><div class="vs"><div><small>Plan de estudio</small>Pregunta "probable" y lectura 5 con estrella</div><div><small>Apunte, presentaciones y guía</small><b>No</b> son tema</div></div><p>Dato: PICO = Paciente/Problema, Intervención, Comparación, Outcome; PRISMA 2020 = guía para reportar revisiones sistemáticas. Pregunta a tu maestra si entra.</p></article>
+<article><h3>Nombre de la M</h3><div class="vs"><div><small>6.2</small>"Metodología"</div><div><small>6.4</small>"Materiales y métodos"</div></div><p>Es la misma idea.</p></article>
+<article><h3>Sistemas de citación</h3><div class="vs"><div><small>6.2</small>APA, Vancouver, Chicago</div><div><small>6.4</small>Agrega <b>IEEE</b></div></div><p>Si es de Referencias, incluye IEEE.</p></article>
+<article><h3>Texto bajo "6.4.4 Resultados"</h3><div class="vs"><div><small>Habla de</small><b>interpretación</b></div><div><small>Pero</small>Resultados solo expone; interpretar es la Discusión (6.4.5)</div></div><p>Si pregunta cuál "solo expone": Resultados.</p></article>
+<article><h3>Ejemplo de crisis</h3><div class="vs"><div><small>Apunte</small>COVID-19</div><div><small>Presentación</small>No nombra COVID</div></div><p>Úsalo si te lo piden como ejemplo del apunte.</p></article>
+</div>
+<div class="aviso"><b>Dato sin confirmar:</b> no se encontró en la bóveda la <b>fecha, formato ni duración</b> del examen final (el plan dice que el examen final de P3 aún no aparecía en Blackboard). Revísalo en Blackboard.</div>`
+  }
+];
+
+</script>
+<script>
+window.CARDS=[
+ {
+  "id": 1,
+  "sec": "Las que más fallaste",
+  "q": "¿Una tesis o un informe interno son artículos científicos?",
+  "a": "No. El artículo se publica en revista, normalmente con revisión por pares."
+ },
+ {
+  "id": 2,
+  "sec": "Las que más fallaste",
+  "q": "¿Cuántos tipos de artículo lista el apunte?",
+  "a": "8: investigación original, revisión, meta-análisis, teórico o ensayo, caso clínico, comunicación breve, opinión o carta al editor, innovación o desarrollo tecnológico."
+ },
+ {
+  "id": 3,
+  "sec": "Las que más fallaste",
+  "q": "¿Qué agrega un meta-análisis a una revisión sistemática?",
+  "a": "Estadística para combinar resultados de varios estudios; nivel de evidencia superior."
+ },
+ {
+  "id": 4,
+  "sec": "Las que más fallaste",
+  "q": "¿Qué extensión tiene el resumen (abstract)?",
+  "a": "De 150 a 300 palabras, según la revista."
+ },
+ {
+  "id": 5,
+  "sec": "Las que más fallaste",
+  "q": "¿Cuántas palabras clave se piden y de qué vocabulario en salud?",
+  "a": "De 3 a 6, preferentemente MeSH."
+ },
+ {
+  "id": 6,
+  "sec": "Las que más fallaste",
+  "q": "¿Qué es la objetividad en un artículo?",
+  "a": "Tono impersonal, sin exagerar, con hallazgos positivos y negativos y limitaciones reconocidas."
+ },
+ {
+  "id": 7,
+  "sec": "Las que más fallaste",
+  "q": "¿Qué es la replicabilidad?",
+  "a": "Describir diseño, muestra, procedimientos y análisis tan bien que otro investigador pueda repetir el estudio."
+ },
+ {
+  "id": 8,
+  "sec": "Las que más fallaste",
+  "q": "¿Cuáles son los 5 puntos de la revisión preliminar?",
+  "a": "Título, resumen, palabras clave, fuente (indexada, arbitrada, factor de impacto) y autoría con filiación."
+ },
+ {
+  "id": 9,
+  "sec": "Las que más fallaste",
+  "q": "¿Qué significa IMRyD?",
+  "a": "Introducción, Métodos, Resultados y Discusión."
+ },
+ {
+  "id": 10,
+  "sec": "Las que más fallaste",
+  "q": "¿Qué sección solo expone datos y cuál los interpreta?",
+  "a": "Resultados expone; Discusión interpreta y compara con estudios previos."
+ },
+ {
+  "id": 11,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Qué diferencia hay entre revisión narrativa y sistemática?",
+  "a": "Narrativa: tema amplio, sin método estricto. Sistemática: búsqueda y selección rigurosas con criterios predefinidos."
+ },
+ {
+  "id": 12,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Qué es un caso clínico y qué es una comunicación breve?",
+  "a": "Caso clínico: uno o pocos pacientes, casos atípicos. Comunicación breve: resultados preliminares de una investigación en curso."
+ },
+ {
+  "id": 13,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Cuáles son las 7 características del artículo científico?",
+  "a": "Estructura formal, claridad y precisión, objetividad, fundamentación y fuentes, replicabilidad, revisión por pares y contribución al conocimiento."
+ },
+ {
+  "id": 14,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Qué frase del maestro resume la transparencia metodológica?",
+  "a": "Mayor transparencia metodológica = mayor posibilidad de confirmar o refutar hallazgos."
+ },
+ {
+  "id": 15,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Cuáles son las 3 etapas de la revisión por pares (presentación)?",
+  "a": "Se somete a revista indexada, filtro de expertos y validación."
+ },
+ {
+  "id": 16,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Cuáles son los 6 criterios de análisis del apunte y cuántos cuenta la presentación?",
+  "a": "Introducción, metodología, resultados, discusión, conclusiones y referencias (el apunte, tras la revisión preliminar). La presentación cuenta 7 porque suma la preliminar."
+ },
+ {
+  "id": 17,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Cómo se agrupan las 11 secciones en la presentación?",
+  "a": "Metadatos (título, resumen, palabras clave), cuerpo central (introducción, materiales y métodos, resultados, discusión, conclusiones) y complementos (agradecimientos, referencias, anexos)."
+ },
+ {
+  "id": 18,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Qué tiempos verbales usa el resumen?",
+  "a": "Pasado en métodos y resultados; presente en conclusiones generales."
+ },
+ {
+  "id": 19,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Qué NO debe llevar la introducción?",
+  "a": "Detalles metodológicos ni resultados adelantados."
+ },
+ {
+  "id": 20,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Cuáles son los 4 criterios de una introducción efectiva (presentación)?",
+  "a": "Rigor, pertinencia, coherencia y delimitación."
+ },
+ {
+  "id": 21,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Qué debe especificar Materiales y métodos?",
+  "a": "Tipo de estudio, criterios de inclusión y exclusión, equipos y sustancias, cuándo y cómo se recolectaron los datos, control de variables externas y análisis (software, pruebas, significancia; en cualitativo, codificación)."
+ },
+ {
+  "id": 22,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Qué sección garantiza la replicabilidad?",
+  "a": "Materiales y métodos, porque describe diseño, muestra, instrumentos y análisis."
+ },
+ {
+  "id": 23,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Qué hace una buena conclusión?",
+  "a": "Responde a los objetivos y se fundamenta en los hallazgos, sin afirmaciones no respaldadas ni generalizaciones excesivas."
+ },
+ {
+  "id": 24,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Parafrasear necesita referencia?",
+  "a": "Sí. La cita textual va entre comillas y la paráfrasis con palabras propias; ambas llevan referencia, y todo lo citado va en la lista final."
+ },
+ {
+  "id": 25,
+  "sec": "Tema 6: artículo científico",
+  "q": "¿Para qué área se usa cada estilo: APA, Vancouver, IEEE y Chicago?",
+  "a": "APA: ciencias sociales y de la salud. Vancouver: biomédico. IEEE: ingeniería y tecnología. Chicago: humanidades."
+ },
+ {
+  "id": 26,
+  "sec": "Tema 7: comunicación en salud",
+  "q": "¿Qué es la comunicación en salud?",
+  "a": "Proceso multidimensional de transmisión, recepción y comprensión de información sobre promoción, prevención, diagnóstico, tratamiento y rehabilitación; su eficacia depende de claridad, empatía y adecuación al receptor."
+ },
+ {
+  "id": 27,
+  "sec": "Tema 7: comunicación en salud",
+  "q": "¿Cuáles son las 7 características de la comunicación en salud?",
+  "a": "Claridad y precisión, centrada en el paciente, bidireccionalidad, interdisciplinariedad, ética y confidencialidad, adaptabilidad y nuevas tecnologías."
+ },
+ {
+  "id": 28,
+  "sec": "Tema 7: comunicación en salud",
+  "q": "¿Cuáles son los 7 tipos de comunicación en salud?",
+  "a": "Interpersonal, interprofesional, salud pública, educativa, digital, organizacional y de crisis."
+ },
+ {
+  "id": 29,
+  "sec": "Tema 7: comunicación en salud",
+  "q": "¿Qué significa SBAR y cuándo se usa?",
+  "a": "Situación, Antecedentes, Evaluación y Recomendación; en emergencias, para comunicar rápido, preciso y estructurado."
+ },
+ {
+  "id": 30,
+  "sec": "Tema 7: comunicación en salud",
+  "q": "¿Qué tipo de comunicación es el pase de guardia y qué 4 puntos lleva según la presentación?",
+  "a": "Interprofesional. Estado del paciente, datos relevantes, riesgos y prioridades, y plan de atención (no se llama SBAR)."
+ }
+];
+window.QUIZ=[
+ {
+  "n": 1,
+  "q": "una tesis de licenciatura es un artículo científico.",
+  "opts": [
+   "Verdadero",
+   "Falso"
+  ],
+  "vf": true,
+  "ans": 1,
+  "exp": "<b>Falso.</b> El artículo se publica en revista, normalmente con revisión por pares; la tesis y el informe interno no son artículos."
+ },
+ {
+  "n": 2,
+  "q": "¿Qué sección expone los hallazgos de forma objetiva, sin interpretación subjetiva?",
+  "opts": [
+   "Introducción",
+   "Discusión",
+   "Resultados",
+   "Conclusiones"
+  ],
+  "vf": false,
+  "ans": 2,
+  "exp": "<b>c) Resultados.</b> Solo expone datos; interpretar es de la Discusión."
+ },
+ {
+  "n": 3,
+  "q": "¿Cuántos tipos de artículo científico lista el apunte oficial?",
+  "opts": [
+   "6",
+   "7",
+   "8",
+   "11"
+  ],
+  "vf": false,
+  "ans": 2,
+  "exp": "<b>c) 8.</b> La presentación parece saltarse la carta al editor, pero el apunte manda: son 8."
+ },
+ {
+  "n": 4,
+  "q": "Un trabajo reúne cinco estudios sobre apósitos y combina sus resultados con técnicas estadísticas. ¿Qué tipo de artículo es?",
+  "opts": [
+   "Caso clínico",
+   "Revisión narrativa",
+   "Comunicación breve",
+   "Meta-análisis"
+  ],
+  "vf": false,
+  "ans": 3,
+  "exp": "<b>d) Meta-análisis.</b> Revisión sistemática más estadística."
+ },
+ {
+  "n": 5,
+  "q": "la revisión narrativa usa criterios de búsqueda y selección predefinidos y rigurosos.",
+  "opts": [
+   "Verdadero",
+   "Falso"
+  ],
+  "vf": true,
+  "ans": 1,
+  "exp": "<b>Falso.</b> La narrativa explora un tema amplio sin método estricto; la sistemática es la de criterios predefinidos."
+ },
+ {
+  "n": 6,
+  "q": "Un artículo dice \"creo que nuestro tratamiento es el mejor\" y solo reporta los casos que salieron bien. ¿Qué característica incumple?",
+  "opts": [
+   "Objetividad",
+   "Estructura formal",
+   "Contribución al conocimiento",
+   "Revisión por pares"
+  ],
+  "vf": false,
+  "ans": 0,
+  "exp": "<b>a) Objetividad.</b> Pide tono impersonal, sin exagerar y con hallazgos positivos y negativos."
+ },
+ {
+  "n": 7,
+  "q": "¿Qué sección garantiza la replicabilidad de un estudio?",
+  "opts": [
+   "Resumen",
+   "Materiales y métodos",
+   "Literatura citada",
+   "Introducción"
+  ],
+  "vf": false,
+  "ans": 1,
+  "exp": "<b>b) Materiales y métodos.</b> Describe diseño, muestra, instrumentos y análisis."
+ },
+ {
+  "n": 8,
+  "q": "la revisión preliminar de un artículo incluye calcular el p-valor y revisar el tamaño de la muestra.",
+  "opts": [
+   "Verdadero",
+   "Falso"
+  ],
+  "vf": true,
+  "ans": 1,
+  "exp": "<b>Falso.</b> La preliminar es título, resumen, palabras clave, fuente y autoría. Muestra y p-valor se ven después, en metodología y resultados."
+ },
+ {
+  "n": 9,
+  "q": "¿Qué extensión suele tener el resumen y cuántas palabras clave se recomiendan?",
+  "opts": [
+   "50 a 100 palabras y 10 palabras clave",
+   "400 a 500 palabras y 1 palabra clave",
+   "150 a 300 palabras y 3 a 6 palabras clave",
+   "1000 palabras y 20 palabras clave"
+  ],
+  "vf": false,
+  "ans": 2,
+  "exp": "<b>c)</b> Resumen de 150 a 300 palabras; palabras clave de 3 a 6, tipo MeSH."
+ },
+ {
+  "n": 10,
+  "q": "Agradecimientos y Anexos son secciones opcionales (\"si aplican\").",
+  "opts": [
+   "Verdadero",
+   "Falso"
+  ],
+  "vf": true,
+  "ans": 0,
+  "exp": "<b>Verdadero.</b> Agradecimientos es opcional y los anexos van si aplican."
+ },
+ {
+  "n": 11,
+  "q": "¿Qué NO debe incluir una introducción bien elaborada?",
+  "opts": [
+   "Contexto del problema",
+   "Objetivos del estudio",
+   "Antecedentes y justificación",
+   "Detalles metodológicos y resultados adelantados"
+  ],
+  "vf": false,
+  "ans": 3,
+  "exp": "<b>d)</b> La introducción no lleva detalles de métodos ni resultados adelantados."
+ },
+ {
+  "n": 12,
+  "q": "En un resumen bien redactado, ¿qué tiempo verbal se usa para los métodos y resultados, y cuál para las conclusiones generales?",
+  "opts": [
+   "Pasado; presente",
+   "Presente; pasado",
+   "Futuro; presente",
+   "Presente en todo"
+  ],
+  "vf": false,
+  "ans": 0,
+  "exp": "<b>a)</b> Pasado para métodos y resultados; presente para conclusiones generales."
+ },
+ {
+  "n": 13,
+  "q": "parafrasear una idea de otro autor no requiere referencia, porque está escrita con tus palabras.",
+  "opts": [
+   "Verdadero",
+   "Falso"
+  ],
+  "vf": true,
+  "ans": 1,
+  "exp": "<b>Falso.</b> La paráfrasis también lleva referencia."
+ },
+ {
+  "n": 14,
+  "q": "¿Qué estilo de citación se asocia con ingeniería y tecnología?",
+  "opts": [
+   "APA",
+   "Vancouver",
+   "IEEE",
+   "Chicago"
+  ],
+  "vf": false,
+  "ans": 2,
+  "exp": "<b>c) IEEE.</b> APA: ciencias sociales y de la salud. Vancouver: biomédico. Chicago: humanidades."
+ },
+ {
+  "n": 15,
+  "q": "reconocer las limitaciones del estudio en la Discusión debilita su credibilidad.",
+  "opts": [
+   "Verdadero",
+   "Falso"
+  ],
+  "vf": true,
+  "ans": 1,
+  "exp": "<b>Falso.</b> Reconocer limitaciones da credibilidad y orienta estudios futuros."
+ },
+ {
+  "n": 16,
+  "q": "¿Qué significa SBAR y para qué situación se menciona en el apunte?",
+  "opts": [
+   "Situación, Antecedentes, Evaluación, Recomendación; comunicación en emergencias",
+   "Síntesis, Balance, Análisis, Resultado; redacción de artículos",
+   "Situación, Base, Acción, Respuesta; campañas de salud pública",
+   "Salud, Bienestar, Atención, Rehabilitación; educación para el autocuidado"
+  ],
+  "vf": false,
+  "ans": 0,
+  "exp": "<b>a)</b> Situación, Antecedentes, Evaluación, Recomendación; el apunte lo usa para emergencias."
+ },
+ {
+  "n": 17,
+  "q": "El pase de guardia entre turnos de enfermería es un ejemplo de comunicación:",
+  "opts": [
+   "De salud pública",
+   "Educativa",
+   "De crisis",
+   "Interprofesional"
+  ],
+  "vf": false,
+  "ans": 3,
+  "exp": "<b>d) Interprofesional.</b> Es entre profesionales distintos, para dar continuidad y evitar errores."
+ },
+ {
+  "n": 18,
+  "q": "la bidireccionalidad en la comunicación en salud significa que el paciente también expresa sus dudas y es escuchado.",
+  "opts": [
+   "Verdadero",
+   "Falso"
+  ],
+  "vf": true,
+  "ans": 0,
+  "exp": "<b>Verdadero.</b> Flujo en ambas direcciones: informar y escuchar activamente."
+ },
+ {
+  "n": 19,
+  "q": "Una campaña masiva de vacunación en televisión y redes sociales es comunicación:",
+  "opts": [
+   "Interpersonal",
+   "De salud pública",
+   "Organizacional",
+   "Interprofesional"
+  ],
+  "vf": false,
+  "ans": 1,
+  "exp": "<b>b) Salud pública.</b> Es masiva y busca influir en el comportamiento de la población."
+ },
+ {
+  "n": 20,
+  "q": "¿Cuál NO es una de las 7 características de la comunicación en salud?",
+  "opts": [
+   "Adaptabilidad",
+   "Ética y confidencialidad",
+   "Replicabilidad",
+   "Bidireccionalidad"
+  ],
+  "vf": false,
+  "ans": 2,
+  "exp": "<b>c) Replicabilidad.</b> Es característica del artículo científico, no de la comunicación en salud. Las 7 de comunicación: claridad y precisión, centrada en el paciente, bidireccionalidad, interdisciplinariedad, ética y confidencialidad, adaptabilidad y nuevas tecnologías."
+ }
+];
+
+</script>
+<script>
+/* Ilustraciones SVG animadas (animación por CSS, ver css/estilos.css) */
+(function () {
+  var W = 'viewBox="0 0 640 260" role="img" xmlns="http://www.w3.org/2000/svg"';
+  function svg(label, inner) { return '<svg ' + W + ' aria-label="' + label + '">' + inner + '</svg>'; }
+  function t(x, y, s, cls, anchor) { return '<text x="' + x + '" y="' + y + '" class="' + (cls || 'sv-t') + '" text-anchor="' + (anchor || 'middle') + '">' + s + '</text>'; }
+  function box(x, y, w, h, fill, cls, extra) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="16" fill="' + fill + '" class="' + (cls || '') + '" ' + (extra || '') + '/>'; }
+
+  var I = {};
+
+  I.diana = function () {
+    var r = '';
+    [110, 80, 50, 22].forEach(function (R, i) {
+      r += '<circle cx="320" cy="130" r="' + R + '" fill="' + ['#ffe08a', '#ff8fb1', '#7cd8cf', '#4f46e5'][i] + '" class="sv-pulse" style="animation-delay:' + (i * .15) + 's"/>';
+    });
+    r += '<g class="sv-dart"><line x1="320" y1="130" x2="470" y2="30" stroke="#1b1b3a" stroke-width="6" stroke-linecap="round"/><polygon points="470,30 490,20 480,42" fill="#ff3d81"/></g>';
+    r += t(130, 70, 'IMRyD', 'sv-big sv-float') + t(130, 200, '8 tipos', 'sv-big sv-float2') + t(520, 220, '150-300', 'sv-big sv-float');
+    return svg('Diana con los puntos que más caen', r);
+  };
+
+  I.imryd = function () {
+    var cols = ['#4f46e5', '#00b3a4', '#ffb400', '#ff3d81'], L = ['I', 'M', 'R', 'D'], Q = ['¿qué y por qué?', '¿cómo?', '¿qué se encontró?', '¿qué significa?'], N = ['Introducción', 'Métodos', 'Resultados', 'Discusión'], V = ['Iba', 'Miré', 'Registré', 'Dije'];
+    var r = '';
+    for (var i = 0; i < 4; i++) {
+      var x = 30 + i * 150;
+      r += '<g class="sv-seq" style="animation-delay:' + (i * 1.5) + 's">' + box(x, 40, 130, 130, cols[i]) +
+        t(x + 65, 108, L[i], 'sv-letter') + '</g>' +
+        t(x + 65, 196, N[i], 'sv-t sv-b') + t(x + 65, 220, Q[i], 'sv-s') + t(x + 65, 28, V[i], 'sv-s sv-b');
+      if (i < 3) r += '<path d="M' + (x + 134) + ' 105 l12 0" stroke="#1b1b3a" stroke-width="4" marker-end="url(#ah)"/>';
+    }
+    r = '<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1b1b3a"/></marker></defs>' + r;
+    return svg('IMRyD en cuatro bloques que se iluminan en orden', r);
+  };
+
+  I.tipos = function () {
+    var r = '';
+    // narrativa: puntos que deambulan
+    r += box(20, 30, 190, 200, '#e8f7f5') + t(115, 56, 'Narrativa', 'sv-t sv-b') + t(115, 214, 'Pasear por la biblioteca', 'sv-s');
+    r += '<path d="M40 150 C70 90 90 190 120 130 S170 100 190 150" fill="none" stroke="#00b3a4" stroke-width="3" stroke-dasharray="6 6" class="sv-dash"/>';
+    r += '<circle r="9" fill="#00b3a4" class="sv-wander"/>';
+    // sistematica: checks
+    r += box(225, 30, 190, 200, '#fff3d1') + t(320, 56, 'Sistemática', 'sv-t sv-b') + t(320, 214, 'Buscar con lista exacta', 'sv-s');
+    for (var i = 0; i < 4; i++) {
+      r += '<rect x="255" y="' + (78 + i * 30) + '" width="22" height="22" rx="5" fill="#fff" stroke="#b27a00" stroke-width="2"/>' +
+        '<path d="M259 ' + (89 + i * 30) + ' l6 7 l11 -14" fill="none" stroke="#b27a00" stroke-width="4" stroke-linecap="round" class="sv-check" style="animation-delay:' + (i * .6) + 's"/>' +
+        '<rect x="290" y="' + (86 + i * 30) + '" width="90" height="7" rx="3" fill="#e2c46b"/>';
+    }
+    // meta
+    r += box(430, 30, 190, 200, '#ffe3ee') + t(525, 56, 'Meta-análisis', 'sv-t sv-b') + t(525, 214, 'Lista exacta + calculadora', 'sv-s');
+    for (var j = 0; j < 3; j++) {
+      r += '<path d="M458 ' + (98 + j * 26) + ' l6 7 l11 -14" fill="none" stroke="#c2185b" stroke-width="4" stroke-linecap="round"/>' +
+        '<rect x="485" y="' + (92 + j * 26) + '" width="60" height="7" rx="3" fill="#f08cb0"/>';
+    }
+    r += '<g class="sv-pulse2"><rect x="560" y="120" width="46" height="60" rx="8" fill="#1b1b3a"/><text x="583" y="160" text-anchor="middle" font-size="30" font-weight="800" fill="#ffb400">Σ</text></g>';
+    return svg('Revisión narrativa, sistemática y meta-análisis', r);
+  };
+
+  I.carac = function () {
+    var r = '';
+    r += box(20, 20, 290, 220, '#e9e7ff') + t(165, 48, 'Replicabilidad', 'sv-t sv-b') + t(165, 224, 'Describir tan bien que otro lo repite', 'sv-s');
+    r += '<rect x="45" y="80" width="70" height="90" rx="8" fill="#fff" stroke="#4f46e5" stroke-width="3"/><rect x="58" y="98" width="44" height="6" fill="#4f46e5"/><rect x="58" y="114" width="44" height="6" fill="#4f46e5"/><rect x="58" y="130" width="30" height="6" fill="#4f46e5"/>';
+    r += '<path d="M125 125 H205" stroke="#4f46e5" stroke-width="4" stroke-dasharray="8 6" class="sv-dash"/>';
+    r += '<circle cx="245" cy="105" r="22" fill="#4f46e5"/><rect x="220" y="130" width="50" height="40" rx="14" fill="#4f46e5"/>';
+    r += '<path d="M232 100 l10 10 l16 -20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" class="sv-check"/>';
+    r += box(330, 20, 290, 220, '#ffe9d6') + t(475, 48, 'Revisión por pares', 'sv-t sv-b') + t(475, 224, 'Expertos evalúan calidad y rigor', 'sv-s');
+    r += '<rect x="352" y="80" width="70" height="90" rx="8" fill="#fff" stroke="#e8590c" stroke-width="3"/><rect x="365" y="98" width="44" height="6" fill="#e8590c"/><rect x="365" y="114" width="44" height="6" fill="#e8590c"/>';
+    for (var i = 0; i < 3; i++) {
+      r += '<g class="sv-seq2" style="animation-delay:' + (i * .7) + 's"><circle cx="' + (480 + i * 44) + '" cy="110" r="17" fill="#e8590c"/><rect x="' + (463 + i * 44) + '" y="130" width="34" height="30" rx="10" fill="#e8590c"/></g>';
+    }
+    r += '<path d="M430 125 H455" stroke="#e8590c" stroke-width="4" stroke-dasharray="6 5" class="sv-dash"/>';
+    return svg('Replicabilidad frente a revisión por pares', r);
+  };
+
+  I.analisis = function () {
+    var items = ['Título', 'Resumen', 'Palabras clave', 'Fuente', 'Autoría y filiación'], r = '';
+    r += t(320, 30, 'Revisión preliminar: 5 puntos', 'sv-t sv-b');
+    items.forEach(function (s, i) {
+      var y = 52 + i * 38;
+      r += '<rect x="150" y="' + y + '" width="30" height="30" rx="7" fill="#fff" stroke="#4f46e5" stroke-width="3"/>' +
+        '<path d="M155 ' + (y + 16) + ' l8 9 l14 -18" fill="none" stroke="#00b3a4" stroke-width="5" stroke-linecap="round" class="sv-check" style="animation-delay:' + (i * .8) + 's"/>' +
+        t(200, y + 23, s, 'sv-t', 'start');
+    });
+    return svg('Lista de 5 puntos de la revisión preliminar', r);
+  };
+
+  I.sandwich = function () {
+    var r = '';
+    r += '<g class="sv-slide1">' + box(130, 20, 380, 56, '#ffb400') + t(320, 56, 'Metadatos: Título · Resumen · Palabras clave', 'sv-t sv-b') + '</g>';
+    r += '<g class="sv-slide2">' + box(100, 86, 440, 84, '#00b3a4') + t(320, 116, 'Cuerpo central (5)', 'sv-t sv-b sv-w') + t(320, 148, 'Introducción · Mat. y métodos · Resultados · Discusión · Conclusiones', 'sv-s sv-w') + '</g>';
+    r += '<g class="sv-slide3">' + box(130, 180, 380, 56, '#ffb400') + t(320, 216, 'Complementos: Agradecimientos · Referencias · Anexos', 'sv-t sv-b') + '</g>';
+    r += t(60, 52, '3', 'sv-big'); r += t(60, 140, '5', 'sv-big'); r += t(60, 220, '3', 'sv-big');
+    return svg('Sándwich de 3 + 5 + 3 secciones', r);
+  };
+
+  I.medidor = function () {
+    var r = '';
+    r += t(320, 36, 'Resumen: palabras', 'sv-t sv-b');
+    r += '<rect x="50" y="60" width="540" height="34" rx="17" fill="#e9e7ff"/>';
+    r += '<rect x="200" y="60" width="180" height="34" rx="17" fill="#00b3a4" opacity=".35"/>';
+    r += '<rect x="50" y="60" width="150" height="34" rx="17" fill="#4f46e5" class="sv-grow"/>';
+    r += t(200, 120, '150', 'sv-t sv-b') + t(380, 120, '300', 'sv-t sv-b') + t(290, 150, 'zona correcta: 150 a 300 palabras', 'sv-s');
+    r += t(160, 200, 'Palabras clave: 3 a 6 (MeSH)', 'sv-t sv-b');
+    for (var i = 0; i < 6; i++) {
+      r += '<rect x="' + (300 + i * 50) + '" y="178" width="42" height="32" rx="16" fill="' + (i < 3 ? '#ff3d81' : '#ffb400') + '" class="sv-pop" style="animation-delay:' + (i * .3) + 's"/>';
+    }
+    r += t(320, 242, 'Pasado: métodos y resultados · Presente: conclusiones generales', 'sv-s');
+    return svg('Medidor de extensión del resumen', r);
+  };
+
+  I.resdisc = function () {
+    var r = '';
+    r += box(20, 20, 270, 220, '#fff3d1') + t(155, 48, 'Resultados', 'sv-t sv-b') + t(155, 74, '¿Qué pasó?', 'sv-s');
+    [60, 110, 80, 140].forEach(function (h, i) {
+      r += '<rect x="' + (50 + i * 55) + '" y="' + (220 - h) + '" width="38" height="' + h + '" rx="6" fill="#ffb400" class="sv-bar" style="animation-delay:' + (i * .25) + 's"/>';
+    });
+    r += '<path d="M295 130 H345" stroke="#1b1b3a" stroke-width="5" marker-end="url(#ah2)" class="sv-float"/><defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1b1b3a"/></marker></defs>';
+    r += box(350, 20, 270, 220, '#ffe3ee') + t(485, 48, 'Discusión', 'sv-t sv-b') + t(485, 74, '¿Por qué pasó?', 'sv-s');
+    r += '<g class="sv-float2"><ellipse cx="485" cy="130" rx="78" ry="38" fill="#fff" stroke="#c2185b" stroke-width="3"/>' + t(485, 125, 'compara con', 'sv-s') + t(485, 145, 'estudios previos', 'sv-s') + '</g>';
+    r += '<circle cx="430" cy="185" r="7" fill="#fff" stroke="#c2185b" stroke-width="3"/><circle cx="418" cy="205" r="4" fill="#fff" stroke="#c2185b" stroke-width="3"/>';
+    r += t(485, 224, 'limitaciones = credibilidad', 'sv-s');
+    return svg('Resultados exponen, Discusión interpreta', r);
+  };
+
+  I.citas = function () {
+    var r = '';
+    r += box(20, 30, 220, 80, '#e8f7f5') + t(130, 62, 'Textual', 'sv-t sv-b') + t(130, 90, '"entre comillas"', 'sv-s');
+    r += box(20, 140, 220, 80, '#fff3d1') + t(130, 172, 'Parafraseada', 'sv-t sv-b') + t(130, 200, 'palabras propias', 'sv-s');
+    r += '<path d="M245 70 C290 70 290 125 330 125" fill="none" stroke="#1b1b3a" stroke-width="4" stroke-dasharray="7 6" class="sv-dash"/>';
+    r += '<path d="M245 180 C290 180 290 135 330 135" fill="none" stroke="#1b1b3a" stroke-width="4" stroke-dasharray="7 6" class="sv-dash"/>';
+    r += '<g class="sv-pulse2">' + box(335, 95, 130, 70, '#4f46e5') + t(400, 138, 'Referencia', 'sv-t sv-b sv-w') + '</g>';
+    r += '<path d="M470 130 H505" stroke="#1b1b3a" stroke-width="4" marker-end="url(#ah3)"/><defs><marker id="ah3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1b1b3a"/></marker></defs>';
+    r += box(510, 40, 110, 180, '#ffe3ee');
+    r += t(565, 70, 'Lista final', 'sv-s sv-b');
+    for (var i = 0; i < 4; i++) r += '<rect x="525" y="' + (90 + i * 28) + '" width="80" height="8" rx="4" fill="#f08cb0" class="sv-pop" style="animation-delay:' + (i * .35) + 's"/>';
+    return svg('Cita textual y paráfrasis llevan referencia y van a la lista final', r);
+  };
+
+  function person(x, c) { return '<circle cx="' + x + '" cy="110" r="26" fill="' + c + '"/><rect x="' + (x - 34) + '" y="142" width="68" height="62" rx="22" fill="' + c + '"/>'; }
+  I.bidir = function () {
+    var r = '';
+    r += person(110, '#4f46e5') + person(530, '#00b3a4');
+    r += t(110, 232, 'Profesional', 'sv-s') + t(530, 232, 'Paciente', 'sv-s');
+    r += '<g class="sv-bub1">' + box(165, 40, 130, 46, '#e9e7ff') + t(230, 70, 'explica', 'sv-t sv-b') + '</g>';
+    r += '<g class="sv-bub2">' + box(345, 120, 130, 46, '#d7f5f1') + t(410, 150, 'pregunta', 'sv-t sv-b') + '</g>';
+    r += '<g class="sv-bub1" style="animation-delay:2s">' + box(165, 170, 130, 46, '#e9e7ff') + t(230, 200, 'escucha', 'sv-t sv-b') + '</g>';
+    r += '<path d="M180 118 H460" stroke="#1b1b3a" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" class="sv-dash"/>';
+    r += t(320, 22, 'Bidireccional', 'sv-t sv-b');
+    return svg('Comunicación en ambos sentidos entre profesional y paciente', r);
+  };
+
+  I.tipos7 = function () {
+    var N = ['Interpersonal', 'Interprofesional', 'Salud pública', 'Educativa', 'Digital', 'Organizacional', 'De crisis'], cols = ['#4f46e5', '#ff3d81', '#00b3a4', '#ffb400', '#7c3aed', '#e8590c', '#c2185b'], r = '';
+    r += '<circle cx="320" cy="130" r="42" fill="#1b1b3a"/>' + t(320, 126, 'Comunicación', 'sv-s sv-w') + t(320, 146, 'en salud', 'sv-s sv-w');
+    N.forEach(function (n, i) {
+      var a = (i / 7) * Math.PI * 2 - Math.PI / 2, x = 320 + Math.cos(a) * 190, y = 130 + Math.sin(a) * 92;
+      r += '<line x1="320" y1="130" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#bbb" stroke-width="2"/>';
+      r += '<g class="sv-seq3" style="animation-delay:' + (i * 1) + 's"><rect x="' + (x - 62).toFixed(1) + '" y="' + (y - 18).toFixed(1) + '" width="124" height="36" rx="18" fill="' + cols[i] + '"/>' + t(x.toFixed(1), (y + 6).toFixed(1), n, 'sv-s sv-w sv-b') + '</g>';
+    });
+    return svg('Los siete tipos de comunicación en salud', r);
+  };
+
+  I.sbar = function () {
+    var L = ['S', 'B', 'A', 'R'], N = ['Situación', 'Antecedentes', 'Evaluación', 'Recomendación'], c = ['#ff3d81', '#ffb400', '#00b3a4', '#4f46e5'], r = '';
+    for (var i = 0; i < 4; i++) {
+      var x = 30 + i * 150;
+      r += '<g class="sv-seq" style="animation-delay:' + (i * 1.5) + 's"><circle cx="' + (x + 65) + '" cy="100" r="58" fill="' + c[i] + '"/>' + t(x + 65, 122, L[i], 'sv-letter') + '</g>' + t(x + 65, 200, N[i], 'sv-t sv-b');
+    }
+    r += t(320, 238, 'Emergencias: rápido, preciso y estructurado', 'sv-s');
+    return svg('SBAR: Situación, Antecedentes, Evaluación, Recomendación', r);
+  };
+
+  I.crisis = function () {
+    var N = ['Rapidez', 'Transparencia', 'Coherencia'], c = ['#ff3d81', '#ffb400', '#00b3a4'], r = '';
+    r += '<g class="sv-alarm"><path d="M320 24 L372 114 H268 Z" fill="#ff3d81"/><rect x="316" y="55" width="8" height="32" rx="4" fill="#fff"/><circle cx="320" cy="100" r="5" fill="#fff"/></g>';
+    N.forEach(function (n, i) {
+      r += '<g class="sv-seq3" style="animation-delay:' + (i * 1.2) + 's"><rect x="' + (50 + i * 195) + '" y="150" width="170" height="64" rx="18" fill="' + c[i] + '"/>' + t(135 + i * 195, 190, n, 'sv-t sv-b') + '</g>';
+    });
+    r += t(320, 244, 'Fuentes oficiales · Crisis', 'sv-s');
+    return svg('Comunicación de crisis: rapidez, transparencia y coherencia', r);
+  };
+
+  I.balanza = function () {
+    var r = '<line x1="320" y1="70" x2="320" y2="220" stroke="#1b1b3a" stroke-width="8"/><rect x="250" y="216" width="140" height="14" rx="7" fill="#1b1b3a"/>';
+    r += '<g class="sv-tilt"><line x1="130" y1="70" x2="510" y2="70" stroke="#1b1b3a" stroke-width="8" stroke-linecap="round"/>' +
+      '<rect x="80" y="100" width="130" height="60" rx="14" fill="#4f46e5"/>' + t(145, 138, 'Apunte', 'sv-t sv-b sv-w') +
+      '<rect x="430" y="100" width="130" height="60" rx="14" fill="#ff3d81"/>' + t(495, 138, 'Presentación', 'sv-s sv-b sv-w') +
+      '<line x1="145" y1="70" x2="145" y2="100" stroke="#1b1b3a" stroke-width="3"/><line x1="495" y1="70" x2="495" y2="100" stroke="#1b1b3a" stroke-width="3"/></g>';
+    r += t(320, 40, '¿6 o 7? ¿8 o 7? ¿7 o 5?', 'sv-t sv-b');
+    return svg('Balanza entre apunte y presentación', r);
+  };
+
+  window.ILUS = I;
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var main = document.getElementById('main');
+  var side = document.getElementById('side');
+  var menuBtn = document.getElementById('menuBtn');
+  var KEY_FC = 'redaccion-p3-flashcards-v1', KEY_Q = 'redaccion-p3-quiz-mejor-v1';
+
+  /* Almacenamiento seguro (file:// puede fallar en algunos navegadores) */
+  var mem = {};
+  function load(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return mem[k] || def; } }
+  function save(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin persistencia */ } }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- Estadísticas y racha (localStorage) ---------- */
+  var KEY_ST = 'redaccion-p3-stats-v1';
+  function fecha(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function stats() {
+    var s = load(KEY_ST, null) || {};
+    return { intentos: s.intentos || 0, aciertos: s.aciertos || 0, preguntas: s.preguntas || 0, examenes: s.examenes || 0, ultimo: (s.ultimo === undefined ? null : s.ultimo), racha: s.racha || 0, mejorRacha: s.mejorRacha || 0, dia: s.dia || null };
+  }
+  function rachaVigente(s) {
+    if (!s.dia) return 0;
+    var a = new Date(); a.setDate(a.getDate() - 1);
+    return (s.dia === fecha(new Date()) || s.dia === fecha(a)) ? s.racha : 0;
+  }
+  function tocaDia() {
+    var s = stats(), h = fecha(new Date());
+    if (s.dia !== h) { s.racha = rachaVigente(s) + 1; s.dia = h; if (s.racha > s.mejorRacha) s.mejorRacha = s.racha; save(KEY_ST, s); }
+    pintaRacha();
+  }
+  function pintaRacha() { var r = document.getElementById('racha'); if (r) r.textContent = '🔥 ' + rachaVigente(stats()); }
+  function cuentaCards() {
+    var e = estados(), k = 0, r = 0;
+    CARDS.forEach(function (c) { if (e[c.id] === 'know') k++; else if (e[c.id] === 'review') r++; });
+    return { know: k, rev: r };
+  }
+  function registraQuiz(pts, examen) {
+    var s = stats(); s.intentos++; s.aciertos += pts; s.preguntas += QUIZ.length; s.ultimo = pts; if (examen) s.examenes++;
+    save(KEY_ST, s); tocaDia();
+  }
+
+  /* ---------- Confeti (solo CSS + DOM) ---------- */
+  function confeti() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.createElement('div'); box.className = 'confeti'; box.setAttribute('aria-hidden', 'true');
+    var col = ['#4f46e5', '#ff3d81', '#ffb400', '#00b3a4', '#7c3aed'];
+    for (var i = 0; i < 80; i++) {
+      var p = document.createElement('i');
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = col[i % col.length];
+      p.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+      p.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+      p.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+      p.style.animationDelay = (Math.random() * .6) + 's';
+      if (i % 3 === 0) p.style.borderRadius = '50%';
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 4800);
+  }
+
+  /* ---------- Búsqueda ---------- */
+  function norm(t) { return String(t).split('').map(function (c) { return c.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }).join('').toLowerCase(); }
+  var textoTema = {};
+  function textoDe(t) {
+    if (!textoTema[t.id]) { var d = document.createElement('div'); d.innerHTML = t.html; textoTema[t.id] = (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+    return textoTema[t.id];
+  }
+  function marca(texto, q) {
+    var n = norm(texto), nq = norm(q), out = '', pos = 0, i;
+    while ((i = n.indexOf(nq, pos)) >= 0 && nq) { out += esc(texto.slice(pos, i)) + '<mark>' + esc(texto.slice(i, i + nq.length)) + '</mark>'; pos = i + nq.length; }
+    return out + esc(texto.slice(pos));
+  }
+  function recorte(texto, q) {
+    var i = norm(texto).indexOf(norm(q)); if (i < 0) return texto.slice(0, 150);
+    var a = Math.max(0, i - 60), b = Math.min(texto.length, i + q.length + 90);
+    return (a > 0 ? '…' : '') + texto.slice(a, b) + (b < texto.length ? '…' : '');
+  }
+  var busq = '', prevHash = '#/temas/mas-cae';
+  function vistaBuscar(el) {
+    var q = busq.trim(), nq = norm(q), h = '<section class="hero"><div class="kick">Búsqueda</div><h2>🔎 “' + esc(q) + '”</h2><p>Temas y flashcards que contienen ese texto.</p></section>';
+    var rt = TEMAS.filter(function (t) { return norm(t.titulo + ' ' + t.lema + ' ' + textoDe(t)).indexOf(nq) >= 0; });
+    var rc = CARDS.filter(function (c) { return norm(c.q + ' ' + c.a).indexOf(nq) >= 0; });
+    h += '<div class="res" aria-live="polite"><h3>Temas (' + rt.length + ')</h3>';
+    rt.forEach(function (t) { h += '<button class="rs" data-bt="' + t.id + '"><b>' + t.icono + ' ' + marca(t.titulo, q) + '</b><span>' + marca(recorte(textoDe(t), q), q) + '</span></button>'; });
+    if (!rt.length) h += '<p class="vacio-s">Ningún tema coincide.</p>';
+    h += '<h3>Flashcards (' + rc.length + ')</h3>';
+    rc.forEach(function (c) { h += '<button class="rs" data-bc="' + c.id + '"><b>' + marca(c.q, q) + '</b><span>' + marca(c.a, q) + '</span></button>'; });
+    if (!rc.length) h += '<p class="vacio-s">Ninguna flashcard coincide.</p>';
+    el.innerHTML = h + '</div>';
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      var inp = document.getElementById('q');
+      if (b.dataset.bt) { busq = ''; inp.value = ''; go('#/temas/' + b.dataset.bt); }
+      else if (b.dataset.bc) { var id = +b.dataset.bc; fc.filtro = 'todas'; fc.pos = Math.max(0, fc.orden.indexOf(id)); fc.volteada = false; busq = ''; inp.value = ''; go('#/flash'); }
+    });
+  }
+
+  /* ---------- Navegación ---------- */
+  var temaIdx = {};
+  TEMAS.forEach(function (t, i) { temaIdx[t.id] = i; });
+
+  function buildSide() {
+    var h = '';
+    GRUPOS.forEach(function (g) {
+      h += '<h2>' + esc(g.titulo) + '</h2>';
+      TEMAS.filter(function (t) { return t.grupo === g.id; }).forEach(function (t) {
+        h += '<button data-tema="' + t.id + '"><span class="ic" aria-hidden="true">' + t.icono + '</span><span>' + esc(t.titulo) + '</span></button>';
+      });
+    });
+    side.innerHTML = h;
+  }
+
+  var rutaActual = null;
+  function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+
+  function render() {
+    var parts = (location.hash || '#/temas/mas-cae').replace(/^#\/?/, '').split('/');
+    var vista = parts[0] || 'temas', id = parts[1];
+    if (['temas', 'flash', 'quiz', 'stats', 'buscar'].indexOf(vista) < 0) vista = 'temas';
+    if (vista === 'buscar' && busq.trim().length < 2) vista = 'temas';
+    if (vista === 'temas' && !(id in temaIdx)) id = 'mas-cae';
+    var key = vista + '/' + (id || '');
+    var first = rutaActual === null;
+    var old = main.firstElementChild;
+    function pinta() {
+      main.innerHTML = '';
+      var div = document.createElement('div');
+      div.className = 'vista';
+      main.appendChild(div);
+      if (vista === 'temas') vistaTema(div, id);
+      else if (vista === 'flash') vistaFlash(div);
+      else if (vista === 'stats') vistaStats(div);
+      else if (vista === 'buscar') vistaBuscar(div);
+      else vistaQuiz(div);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    var prevKey = rutaActual;
+    rutaActual = key;
+    document.querySelectorAll('.tab').forEach(function (b) { if (b.dataset.vista === vista) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    side.querySelectorAll('button').forEach(function (b) { if (vista === 'temas' && b.dataset.tema === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    side.classList.remove('abierto'); menuBtn.setAttribute('aria-expanded', 'false');
+    document.title = (vista === 'temas' ? TEMAS[temaIdx[id]].titulo : vista === 'flash' ? 'Flashcards' : vista === 'stats' ? 'Progreso' : vista === 'buscar' ? 'Búsqueda' : 'Quiz') + ' · Redacción científica P3';
+    pintaRacha();
+    if (old && !first && !(vista === 'buscar' && String(prevKey).indexOf('buscar') === 0)) { old.classList.add('sale'); setTimeout(pinta, 180); } else pinta();
+  }
+
+  /* ---------- Vista de tema ---------- */
+  function vistaTema(el, id) {
+    var i = temaIdx[id], t = TEMAS[i], prev = TEMAS[i - 1], next = TEMAS[i + 1];
+    var g = GRUPOS.filter(function (x) { return x.id === t.grupo; })[0];
+    el.innerHTML =
+      '<section class="hero"><div class="kick">' + esc(g.titulo) + ' · ' + (i + 1) + ' de ' + TEMAS.length + '</div><h2>' + t.icono + ' ' + esc(t.titulo) + '</h2><p>' + esc(t.lema) + '</p></section>' +
+      '<div class="ilus">' + ILUS[t.ilus]() + '</div>' +
+      '<section class="cont">' + t.html + '</section>' +
+      '<div class="pager">' +
+      (prev ? '<button class="btn sec" data-go="#/temas/' + prev.id + '">← ' + esc(prev.titulo) + '</button>' : '<span></span>') +
+      (next ? '<button class="btn" data-go="#/temas/' + next.id + '">' + esc(next.titulo) + ' →</button>' : '<button class="btn" data-go="#/flash">Ir a flashcards →</button>') +
+      '</div>';
+    if (DND[t.id]) { var host = document.createElement('section'); host.className = 'dnd'; el.insertBefore(host, el.querySelector('.pager')); montarDnd(host, DND[t.id]); }
+    main.focus({ preventScroll: true });
+  }
+
+  /* ---------- Arrastrar y soltar (ratón, táctil, clic y teclado) ---------- */
+  var DND = {
+    sbar: { id: 'sbar', titulo: 'Ordena las 4 partes de SBAR', ayuda: 'Arrastra cada parte a su lugar (o haz clic en una y luego en el lugar al que va). Con teclado: Enter para elegir, flechas para mover.', items: [['Situación', ''], ['Antecedentes', ''], ['Evaluación', ''], ['Recomendación', '']], sigla: 'SBAR' },
+    imryd: { id: 'imryd', titulo: 'Ordena las secciones del IMRyD', ayuda: 'Arrastra cada sección a su lugar (o haz clic en una y luego en el lugar al que va). Con teclado: Enter para elegir, flechas para mover.', items: [['Introducción', '¿qué y por qué?'], ['Métodos', '¿cómo?'], ['Resultados', '¿qué se encontró?'], ['Discusión', '¿qué significa?']], sigla: 'IMRyD' }
+  };
+  function barajado(n) {
+    var a = [], i, tries = 0; for (i = 0; i < n; i++) a.push(i);
+    do { a.sort(function () { return Math.random() - .5; }); tries++; } while (tries < 20 && a.every(function (v, k) { return v === k; }));
+    return a;
+  }
+  function montarDnd(host, cfg) {
+    var order = barajado(cfg.items.length), sel = -1, estado = {}, msg = '';
+    function pinta(foco) {
+      var h = '<h3>🧩 ' + esc(cfg.titulo) + '</h3><p class="dnd-ayuda">' + esc(cfg.ayuda) + '</p><ol class="dnd-lista">';
+      order.forEach(function (id, pos) {
+        var it = cfg.items[id];
+        h += '<li class="dnd-item' + (sel === pos ? ' sel' : '') + (estado[pos] ? ' ' + estado[pos] : '') + '" tabindex="0" role="button" aria-pressed="' + (sel === pos) + '" data-pos="' + pos + '" aria-label="Posición ' + (pos + 1) + ': ' + esc(it[0]) + '"><span class="dnd-n">' + (pos + 1) + '</span><span class="dnd-t">' + esc(it[0]) + (it[1] ? '<small>' + esc(it[1]) + '</small>' : '') + '</span><span class="dnd-g" aria-hidden="true">⠿</span></li>';
+      });
+      h += '</ol><div class="fc-acciones"><button class="btn" data-d="check">Comprobar</button><button class="btn sec" data-d="mezcla">Mezclar</button></div><div class="dnd-fb" role="status">' + msg + '</div>';
+      host.innerHTML = h;
+      if (foco != null) { var f = host.querySelector('[data-pos="' + foco + '"]'); if (f) f.focus(); }
+    }
+    function mover(de, a) {
+      if (de === a || a < 0 || a >= order.length) return;
+      var x = order.splice(de, 1)[0]; order.splice(a, 0, x); estado = {}; msg = ''; sel = -1; pinta(a);
+    }
+    var drag = null;
+    host.addEventListener('pointerdown', function (ev) {
+      var li = ev.target.closest('.dnd-item'); if (!li || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+      drag = { li: li, pos: +li.dataset.pos, x: ev.clientX, y: ev.clientY, on: false, id: ev.pointerId };
+      try { li.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura */ }
+    });
+    host.addEventListener('pointermove', function (ev) {
+      if (!drag || ev.pointerId !== drag.id) return;
+      var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (!drag.on && Math.abs(dx) + Math.abs(dy) > 8) { drag.on = true; drag.li.classList.add('arrastrando'); }
+      if (drag.on) { drag.li.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(1.04)'; ev.preventDefault(); }
+    });
+    function suelta(ev, cancel) {
+      if (!drag || ev.pointerId !== drag.id) return;
+      var d = drag; drag = null;
+      if (!d.on) return; // fue un clic: lo maneja el evento click
+      d.li.style.pointerEvents = 'none';
+      var under = cancel ? null : document.elementFromPoint(ev.clientX, ev.clientY);
+      var t = under && under.closest ? under.closest('.dnd-item') : null;
+      d.li.style.pointerEvents = ''; d.li.style.transform = ''; d.li.classList.remove('arrastrando');
+      host._noclick = true; setTimeout(function () { host._noclick = false; }, 0);
+      if (t && host.contains(t)) mover(d.pos, +t.dataset.pos);
+    }
+    host.addEventListener('pointerup', function (ev) { suelta(ev, false); });
+    host.addEventListener('pointercancel', function (ev) { suelta(ev, true); });
+    host.addEventListener('click', function (ev) {
+      if (host._noclick) return;
+      var b = ev.target.closest('[data-d]');
+      if (b) {
+        if (b.dataset.d === 'mezcla') { order = barajado(order.length); sel = -1; estado = {}; msg = ''; pinta(); }
+        else {
+          var bien = 0; estado = {};
+          order.forEach(function (id, pos) { if (id === pos) { estado[pos] = 'ok'; bien++; } else estado[pos] = 'mal'; });
+          msg = bien === order.length ? '<b>¡Correcto!</b> Orden: ' + cfg.items.map(function (x) { return esc(x[0]); }).join(' → ') + ' (' + esc(cfg.sigla) + ').' : 'Vas ' + bien + ' de ' + order.length + ' en su lugar. Intenta mover las que están en rojo.';
+          if (bien === order.length) tocaDia();
+          sel = -1; pinta();
+        }
+        return;
+      }
+      var li = ev.target.closest('.dnd-item'); if (!li) return;
+      var pos = +li.dataset.pos;
+      if (sel < 0) { sel = pos; estado = {}; pinta(pos); }
+      else if (sel === pos) { sel = -1; pinta(pos); }
+      else mover(sel, pos);
+    });
+    host.addEventListener('keydown', function (ev) {
+      var li = ev.target.closest && ev.target.closest('.dnd-item'); if (!li) return;
+      var pos = +li.dataset.pos;
+      if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') {
+        ev.preventDefault(); var a = pos + (ev.key === 'ArrowUp' ? -1 : 1);
+        if (sel === pos) mover(pos, a); else { var f = host.querySelector('[data-pos="' + a + '"]'); if (f) f.focus(); }
+      } else if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault(); sel = (sel === pos) ? -1 : pos; pinta(pos);
+      }
+    });
+    pinta();
+  }
+
+  /* ---------- Flashcards ---------- */
+  var fc = { filtro: 'todas', pos: 0, volteada: false, orden: CARDS.map(function (c) { return c.id; }) };
+  function estados() { return load(KEY_FC, {}); }
+  function cardById(id) { return CARDS.filter(function (c) { return c.id === id; })[0]; }
+  function lista() {
+    var e = estados();
+    return fc.orden.filter(function (id) {
+      var s = e[id];
+      if (fc.filtro === 'todas') return true;
+      if (fc.filtro === 'sin') return !s;
+      return s === fc.filtro;
+    });
+  }
+
+  function vistaFlash(el) {
+    function pinta() {
+      var e = estados(), L = lista(), total = CARDS.length;
+      var know = CARDS.filter(function (c) { return e[c.id] === 'know'; }).length;
+      var rev = CARDS.filter(function (c) { return e[c.id] === 'review'; }).length;
+      if (fc.pos >= L.length) fc.pos = Math.max(0, L.length - 1);
+      var h = '<section class="hero"><div class="kick">Flashcards</div><h2>🃏 ' + total + ' tarjetas</h2><p>Lee la pregunta, contesta en voz alta y luego voltea la tarjeta.</p></section>';
+      h += '<div class="fc-bar" role="group" aria-label="Filtro">';
+      [['todas', 'Todas (' + total + ')'], ['sin', 'Sin marcar (' + (total - know - rev) + ')'], ['review', 'Repasar (' + rev + ')'], ['know', 'Lo sé (' + know + ')']].forEach(function (f) {
+        h += '<button class="chip" data-f="' + f[0] + '" aria-pressed="' + (fc.filtro === f[0]) + '">' + f[1] + '</button>';
+      });
+      h += '<button class="chip" data-a="mezclar">🔀 Mezclar</button><button class="chip" data-a="reset">Borrar progreso</button></div>';
+      h += '<div class="prog" aria-label="Progreso"><i class="k" style="width:' + (know / total * 100) + '%"></i><i class="r" style="width:' + (rev / total * 100) + '%"></i></div>';
+      h += '<div class="stats">Lo sé: <b>' + know + '</b> · Repasar: <b>' + rev + '</b> · Pendientes: <b>' + (total - know - rev) + '</b>. El progreso se guarda en este navegador.</div>';
+      if (!L.length) {
+        h += '<div class="vacio"><h3>No hay tarjetas en este filtro</h3><p>Cambia el filtro para seguir.</p></div>';
+      } else {
+        var c = cardById(L[fc.pos]), s = e[c.id] || '';
+        h += '<div class="stats" aria-live="polite">Tarjeta <b>' + (fc.pos + 1) + '</b> de ' + L.length + (s ? '<span class="badge ' + s + '">' + (s === 'know' ? 'Lo sé' : 'Repasar') + '</span>' : '') + '</div>';
+        h += '<div class="scene"><button class="card' + (fc.volteada ? ' volteada' : '') + '" id="card" data-estado="' + s + '" aria-label="Tarjeta. Pulsa para voltear">' +
+          '<span class="cara frente"><span class="tag">' + esc(c.sec) + ' · pregunta</span><span class="txt">' + esc(c.q) + '</span><span class="hint">Clic, Enter o espacio para voltear</span></span>' +
+          '<span class="cara dorso" aria-hidden="' + (!fc.volteada) + '"><span class="tag">Respuesta</span><span class="txt">' + esc(c.a) + '</span></span></button></div>';
+        h += '<div class="fc-acciones"><button class="btn sec" data-a="prev">← Anterior</button>' +
+          '<button class="btn rev" data-a="review">Repasar</button><button class="btn ok" data-a="know">Lo sé</button>' +
+          '<button class="btn sec" data-a="next">Siguiente →</button></div>';
+      }
+      el.innerHTML = h;
+    }
+    function marcar(s) {
+      var L = lista(); if (!L.length) return;
+      var e = estados(); e[L[fc.pos]] = s; save(KEY_FC, e); tocaDia();
+      fc.volteada = false;
+      var antes = L.length, nueva = lista().length;
+      if (nueva === antes) fc.pos = (fc.pos + 1) % nueva; // sigue en lista: avanza
+      pinta();
+    }
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      if (b.id === 'card') { fc.volteada = !fc.volteada; b.classList.toggle('volteada', fc.volteada); b.querySelector('.dorso').setAttribute('aria-hidden', String(!fc.volteada)); return; }
+      if (b.dataset.f) { fc.filtro = b.dataset.f; fc.pos = 0; fc.volteada = false; pinta(); return; }
+      var a = b.dataset.a, L = lista();
+      if (a === 'next') { fc.pos = L.length ? (fc.pos + 1) % L.length : 0; fc.volteada = false; pinta(); }
+      else if (a === 'prev') { fc.pos = L.length ? (fc.pos - 1 + L.length) % L.length : 0; fc.volteada = false; pinta(); }
+      else if (a === 'know' || a === 'review') marcar(a);
+      else if (a === 'mezclar') { fc.orden = fc.orden.slice().sort(function () { return Math.random() - .5; }); fc.pos = 0; fc.volteada = false; pinta(); }
+      else if (a === 'reset') { if (confirm('¿Borrar todo el progreso de las flashcards?')) { save(KEY_FC, {}); fc.pos = 0; fc.volteada = false; pinta(); } }
+    });
+    pinta();
+  }
+
+  /* ---------- Quiz (práctica y modo examen de 20 minutos) ---------- */
+  var QUIZ_SEG = 20 * 60, BUEN_PUNTAJE = 14;
+  var qz = null, timerId = null;
+  function nuevoQuiz() { pararTimer(); qz = { i: 0, resp: [], listo: false, fin: false, modo: null, limite: 0, inicio: 0, usado: 0, agotado: false, guardado: false, avisos: {}, repinta: null }; }
+  function pararTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+  function fmtT(s) { s = Math.max(0, s); return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2); }
+  function finalizar(agotado) {
+    if (qz.fin) return;
+    qz.fin = true; qz.agotado = !!agotado; pararTimer();
+    if (qz.modo === 'examen') qz.usado = Math.min(QUIZ_SEG, Math.round((Date.now() - qz.inicio) / 1000));
+  }
+  function tick() {
+    var t = document.getElementById('timer');
+    if (!qz || qz.fin || qz.modo !== 'examen' || !t) { pararTimer(); return; }
+    var resta = Math.ceil((qz.limite - Date.now()) / 1000);
+    if (resta <= 0) { finalizar(true); if (qz.repinta) qz.repinta(); return; }
+    t.textContent = fmtT(resta);
+    var bar = document.getElementById('tbar'); if (bar) bar.style.width = (resta / QUIZ_SEG * 100) + '%';
+    var box = document.getElementById('tbox'); if (box) box.className = 'timer' + (resta <= 60 ? ' urgente' : resta <= 300 ? ' aviso-t' : '');
+    var live = document.getElementById('tlive');
+    if (live) { if (resta <= 300 && !qz.avisos[300]) { qz.avisos[300] = 1; live.textContent = 'Quedan 5 minutos.'; } if (resta <= 60 && !qz.avisos[60]) { qz.avisos[60] = 1; live.textContent = 'Queda 1 minuto.'; } }
+  }
+  function vistaQuiz(el) {
+    if (!qz) nuevoQuiz();
+    if (qz.modo === 'examen' && !qz.fin && Date.now() >= qz.limite) finalizar(true);
+    function pinta() {
+      var mejor = load(KEY_Q, null), h, ex = qz.modo === 'examen';
+      if (qz.modo === null) {
+        var s0 = stats();
+        h = '<section class="hero"><div class="kick">Quiz</div><h2>❓ ' + QUIZ.length + ' preguntas tipo examen</h2><p>Elige cómo quieres practicar.' + (mejor !== null ? ' Tu mejor: ' + mejor + '/' + QUIZ.length + '.' : '') + '</p></section>';
+        h += '<div class="modos"><button class="modo" data-a="practica"><span class="mi">📖</span><b>Práctica</b><span>Ves la respuesta y la explicación después de cada pregunta. Sin límite de tiempo.</span></button>' +
+          '<button class="modo ex" data-a="examen"><span class="mi">⏱️</span><b>Modo examen · 20 min</b><span>Temporizador con barra de tiempo. No ves las respuestas hasta el final. Si se acaba el tiempo, se califica lo contestado.</span></button></div>';
+        el.innerHTML = h; return;
+      }
+      if (qz.fin) {
+        var pts = qz.resp.filter(function (r, i) { return r === QUIZ[i].ans; }).length;
+        if (mejor === null || pts > mejor) { mejor = pts; save(KEY_Q, pts); }
+        var primera = !qz.guardado;
+        if (primera) { qz.guardado = true; registraQuiz(pts, ex); }
+        var sin = QUIZ.length - qz.resp.filter(function (r) { return r !== undefined && r !== null; }).length;
+        var msg = pts >= 18 ? 'Ya estás listo. Repasa solo las flashcards falladas.' : pts >= 14 ? 'Vuelve al resumen en los temas fallados y repite el quiz en 2 días.' : 'Lee el resumen completo, haz las flashcards y vuelve a intentarlo.';
+        h = '<div class="final"><div class="kick">' + (ex ? (qz.agotado ? 'Se acabó el tiempo' : 'Examen terminado') : 'Puntaje final') + '</div><div class="num">' + pts + ' / ' + QUIZ.length + '</div><div class="pct">' + Math.round(pts / QUIZ.length * 100) + '% de acierto</div><div class="msg">' + msg + '</div>';
+        if (ex) h += '<p>Tiempo usado: <b>' + fmtT(qz.usado) + '</b> de ' + fmtT(QUIZ_SEG) + (sin ? ' · Sin contestar: <b>' + sin + '</b>' : '') + '</p>';
+        h += '<p>Mejor puntaje en este navegador: <b>' + mejor + ' / ' + QUIZ.length + '</b></p>';
+        var fallos = QUIZ.filter(function (q, i) { return qz.resp[i] !== q.ans; });
+        if (fallos.length) {
+          h += '<div class="fallos"><h3>Para repasar (' + fallos.length + ')</h3><ul>';
+          fallos.forEach(function (q) { h += '<li><b>' + q.n + '.</b> ' + esc(q.q) + '<br><small>' + q.exp + '</small></li>'; });
+          h += '</ul></div>';
+        } else h += '<p><b>Sin errores. Perfecto.</b></p>';
+        h += '<div class="fc-acciones"><button class="btn" data-a="otra">Intentar de nuevo</button><button class="btn sec" data-go="#/stats">Ver mi progreso</button><button class="btn sec" data-go="#/temas/mas-cae">Volver a los temas</button></div></div>';
+        el.innerHTML = h;
+        if (primera && pts >= BUEN_PUNTAJE) confeti();
+        return;
+      }
+      var q = QUIZ[qz.i], r = qz.resp[qz.i], listo = qz.listo && !ex;
+      var hecho = ex ? qz.resp.filter(function (x) { return x !== undefined && x !== null; }).length : qz.i + (qz.listo ? 1 : 0);
+      h = '<section class="hero"><div class="kick">' + (ex ? 'Modo examen' : 'Quiz') + '</div><h2>' + (ex ? '⏱️ Examen de 20 minutos' : '❓ ' + QUIZ.length + ' preguntas tipo examen') + '</h2><p>' + (ex ? 'Sin respuestas hasta el final. Puedes dejar una en blanco.' : 'Contesta sin mirar el resumen. La respuesta se muestra solo después de elegir.' + (mejor !== null ? ' Tu mejor: ' + mejor + '/' + QUIZ.length + '.' : '')) + '</p></section>';
+      h += '<div style="height:16px"></div>';
+      if (ex) h += '<div class="timer" id="tbox"><span class="t-ic" aria-hidden="true">⏱️</span><span class="t-num" id="timer" role="timer" aria-label="Tiempo restante">' + fmtT(Math.ceil((qz.limite - Date.now()) / 1000)) + '</span><div class="t-bar" aria-hidden="true"><i id="tbar" style="width:' + (Math.max(0, qz.limite - Date.now()) / 1000 / QUIZ_SEG * 100) + '%"></i></div></div><div class="sr" id="tlive" aria-live="assertive"></div>';
+      h += '<div class="q-card"><div class="q-prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + QUIZ.length + '" aria-valuenow="' + hecho + '"><i style="width:' + (hecho / QUIZ.length * 100) + '%"></i></div>';
+      h += '<div class="q-top"><span>Pregunta ' + (qz.i + 1) + ' de ' + QUIZ.length + '</span>' + (ex ? '<span>Contestadas: ' + hecho + '</span>' : '<span>Aciertos: ' + qz.resp.filter(function (x, i) { return x === QUIZ[i].ans; }).length + '</span>') + '</div>';
+      h += '<div class="q-text">' + (q.vf ? '<span class="vf-tag">Falso o verdadero</span>' : '') + esc(q.q) + '</div><div class="opts" role="group" aria-label="Opciones">';
+      q.opts.forEach(function (o, k) {
+        var cls = '';
+        if (listo) { if (k === q.ans) cls = ' correcta'; else if (k === r) cls = ' incorrecta'; }
+        else if (ex && k === r) cls = ' elegida';
+        h += '<button class="opt' + cls + '" style="animation-delay:' + (k * 60) + 'ms" data-k="' + k + '"' + (listo ? ' disabled' : '') + '><span class="l">' + (q.vf ? (k === 0 ? 'V' : 'F') : 'abcd'[k].toUpperCase()) + '</span><span>' + esc(o) + '</span></button>';
+      });
+      h += '</div>';
+      if (listo) {
+        var ok = r === q.ans;
+        h += '<div class="fb ' + (ok ? 'si' : 'no') + '" role="status"><h3>' + (ok ? '¡Correcto!' : 'No es esa') + '</h3><div>' + q.exp + '</div></div>';
+        h += '<div class="fc-acciones"><button class="btn" data-a="sig">' + (qz.i === QUIZ.length - 1 ? 'Ver puntaje final' : 'Siguiente →') + '</button></div>';
+      } else if (ex) {
+        h += '<div class="fc-acciones">' + (qz.i > 0 ? '<button class="btn sec" data-a="ant">← Anterior</button>' : '') + '<button class="btn" data-a="sig">' + (qz.i === QUIZ.length - 1 ? 'Terminar examen' : 'Siguiente →') + '</button></div>';
+      }
+      h += '</div>';
+      el.innerHTML = h;
+      var f = el.querySelector('.fb'); if (f) f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (ex && !timerId) timerId = setInterval(tick, 250);
+    }
+    qz.repinta = pinta;
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      var ex = qz.modo === 'examen';
+      if (b.dataset.a === 'practica' || b.dataset.a === 'examen') {
+        nuevoQuiz(); qz.repinta = pinta; qz.modo = b.dataset.a;
+        if (qz.modo === 'examen') { qz.inicio = Date.now(); qz.limite = qz.inicio + QUIZ_SEG * 1000; }
+        pinta(); return;
+      }
+      if (qz.fin && b.dataset.a !== 'otra') return;
+      if (b.classList.contains('opt') && !qz.fin) {
+        if (ex) { qz.resp[qz.i] = +b.dataset.k; pinta(); }
+        else if (!qz.listo) { qz.resp[qz.i] = +b.dataset.k; qz.listo = true; pinta(); }
+      }
+      else if (b.dataset.a === 'sig') { if (qz.i === QUIZ.length - 1) finalizar(false); else { qz.i++; qz.listo = false; } pinta(); }
+      else if (b.dataset.a === 'ant') { if (qz.i > 0) qz.i--; pinta(); }
+      else if (b.dataset.a === 'otra') { nuevoQuiz(); qz.repinta = pinta; pinta(); }
+    });
+    pinta();
+  }
+
+  /* ---------- Progreso ---------- */
+  function vistaStats(el) {
+    var s = stats(), c = cuentaCards(), total = CARDS.length, mejor = load(KEY_Q, null);
+    var pct = s.preguntas ? Math.round(s.aciertos / s.preguntas * 100) : null;
+    var h = '<section class="hero"><div class="kick">Progreso</div><h2>📈 Tu avance</h2><p>Todo se guarda solo en este navegador.</p></section><div class="sgrid">';
+    function tile(ic, n, t, sub) { return '<div class="stile"><div class="si">' + ic + '</div><div class="sn">' + n + '</div><div class="st">' + t + '</div>' + (sub ? '<div class="ss">' + sub + '</div>' : '') + '</div>'; }
+    var rv = rachaVigente(s);
+    h += tile('🔥', rv, rv === 1 ? 'día de racha' : 'días de racha', 'Mejor racha: ' + s.mejorRacha);
+    h += tile('✅', c.know + ' / ' + total, 'flashcards “Lo sé”', 'Por repasar: ' + c.rev);
+    h += tile('🎯', pct === null ? '—' : pct + '%', 'acierto en el quiz', s.preguntas ? s.aciertos + ' de ' + s.preguntas + ' preguntas' : 'Aún sin intentos');
+    h += tile('🏆', mejor === null ? '—' : mejor + ' / ' + QUIZ.length, 'mejor puntaje', s.ultimo === null ? '' : 'Último: ' + s.ultimo + ' / ' + QUIZ.length);
+    h += tile('📝', s.intentos, s.intentos === 1 ? 'quiz terminado' : 'quizzes terminados', 'En modo examen: ' + s.examenes);
+    h += '</div><div class="prog" aria-label="Flashcards"><i class="k" style="width:' + (c.know / total * 100) + '%"></i><i class="r" style="width:' + (c.rev / total * 100) + '%"></i></div>';
+    h += '<p class="stats">La racha cuenta los días seguidos en que marcas una flashcard, terminas un quiz o ordenas bien SBAR o IMRyD.</p>';
+    h += '<div class="fc-acciones"><button class="btn" data-go="#/quiz">Hacer un quiz</button><button class="btn sec" data-a="reset">Borrar estadísticas</button></div>';
+    el.innerHTML = h;
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-a="reset"]'); if (!b) return;
+      if (confirm('¿Borrar estadísticas y racha? (Las flashcards marcadas no se borran.)')) { save(KEY_ST, {}); localStorageSafeRemove(KEY_Q); pintaRacha(); render(); }
+    });
+  }
+  function localStorageSafeRemove(k) { mem[k] = null; try { localStorage.removeItem(k); } catch (e) { /* sin persistencia */ } }
+
+  /* ---------- Eventos globales ---------- */
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-go]'); if (b) { go(b.dataset.go); return; }
+    var s = ev.target.closest('[data-tema]'); if (s) { go('#/temas/' + s.dataset.tema); return; }
+    var t = ev.target.closest('.tab'); if (t) { go(t.dataset.vista === 'temas' ? '#/temas/' + (rutaActual && rutaActual.indexOf('temas/') === 0 ? rutaActual.split('/')[1] : 'mas-cae') : '#/' + t.dataset.vista); }
+  });
+  menuBtn.addEventListener('click', function () { var o = side.classList.toggle('abierto'); menuBtn.setAttribute('aria-expanded', String(o)); });
+  window.addEventListener('hashchange', render);
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    var card = document.getElementById('card');
+    if (card && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { var a = e.key === 'ArrowRight' ? 'next' : 'prev'; var btn = main.querySelector('[data-a="' + a + '"]'); if (btn) btn.click(); }
+  });
+
+  var qInp = document.getElementById('q');
+  qInp.addEventListener('input', function () {
+    busq = qInp.value;
+    var enBusq = rutaActual && rutaActual.indexOf('buscar') === 0;
+    if (busq.trim().length < 2) { if (enBusq) go(prevHash); return; }
+    if (!enBusq) prevHash = location.hash || '#/temas/mas-cae';
+    go('#/buscar');
+  });
+  qInp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { qInp.value = ''; busq = ''; if (rutaActual && rutaActual.indexOf('buscar') === 0) go(prevHash); qInp.blur(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === '/' && !(e.target.closest && e.target.closest('input,textarea'))) { e.preventDefault(); qInp.focus(); } });
+
+  buildSide();
+  pintaRacha();
+  render();
+})();
+
+</script>
+</body>
+</html>
