@@ -256,6 +256,45 @@ mark{background:#ffe27a;color:var(--ink);border-radius:4px;padding:0 2px}
 @keyframes cae{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),105vh) rotate(var(--rot))}}
 @media (max-width:760px){.modos{grid-template-columns:1fr}.busca{flex-basis:100%;max-width:none}.timer{top:130px}}
 
+/* ===== Módulo Artículo (subrayar y preguntas guía) ===== */
+.art-aviso{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:#fff3cd;border:2px solid var(--amber);font-size:.95rem}
+.art-barra{position:sticky;top:76px;z-index:12;margin-top:16px;padding:12px 14px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:2px solid #e4e0f7}
+.art-cats{display:flex;flex-wrap:wrap;gap:8px}
+.cat{font:inherit;font-weight:700;font-size:.88rem;color:var(--ink);border:2px solid;border-radius:999px;padding:7px 14px;cursor:pointer;transition:transform .1s}
+.cat:hover{transform:translateY(-2px)}
+.art-acc{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px;justify-content:space-between}
+.art-acc .btn{padding:8px 14px;font-size:.85rem}
+.art-msg{font-size:.9rem;color:#454568;flex:1;min-width:200px}
+.art{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 28px 22px;margin-top:16px}
+.art-sec{padding:8px 0 4px;border-bottom:1px dashed #d9d4f7}
+.art-sec:last-child{border-bottom:0}
+.art-sec h3{margin:8px 0 2px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--indigo)}
+.art-txt{margin:0 0 8px;font-size:1.05rem;line-height:1.75;user-select:text;-webkit-user-select:text}
+.art-tit{font-size:1.35rem;font-weight:800;line-height:1.35}
+mark.hl{color:var(--ink);padding:1px 2px;border-radius:4px;border-bottom:3px solid;cursor:pointer}
+.art-bloque{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 26px 22px;margin-top:18px}
+.art-bloque h3{color:var(--indigo);margin:18px 0 4px}
+.art-cuenta{font-weight:700;margin:12px 0}
+.pg{border:2px solid #e4e0f7;border-radius:16px;margin:0 0 14px;padding:10px 16px 14px;display:grid;gap:8px}
+.pg legend{font-weight:800;padding:0 8px}
+.pg legend small{font-weight:500;color:#5a5a7a}
+.pg-n{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--indigo);color:#fff;font-size:.9rem;margin-right:4px}
+.pg .opt{font:inherit;text-align:left;border:3px solid #d9d4f7;background:#faf9ff;color:var(--ink);border-radius:14px;padding:10px 14px;cursor:pointer}
+.pg .opt:hover:not(:disabled){border-color:var(--indigo)}
+.pg .opt.ok{border-color:var(--ok);background:#dff7ec}
+.pg .opt.mal{border-color:var(--bad);background:#fde4e4}
+.pg .opt:disabled{cursor:default;color:var(--ink)}
+.pg-fb{font-size:.95rem}.pg-fb .si{color:var(--ok)}.pg-fb .no{color:var(--bad)}
+.pg-tip{display:block;margin-top:4px;color:#454568}
+.res-cat h4{margin:14px 0 4px;display:flex;align-items:center;gap:8px}
+.res-cat h4 small{font-weight:500;color:#5a5a7a}
+.res-cat .dot{width:1rem;height:1rem;border-radius:50%;border:2px solid;display:inline-block}
+.res-cat ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.res-cat li{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;background:#faf9ff;border-radius:12px;padding:8px 12px}
+.res-cat li small{color:#5a5a7a}
+.res-cat .x{flex:none;border:0;background:#fde4e4;color:var(--bad);font:inherit;font-weight:800;border-radius:8px;width:2rem;height:2rem;cursor:pointer}
+@media (max-width:760px){.art-barra{position:static}.art{padding:8px 16px 16px}.art-bloque{padding:6px 16px 18px}}
+
 </style>
 </head>
 <body>
@@ -267,6 +306,7 @@ mark{background:#ffe27a;color:var(--ink);border-radius:4px;padding:0 2px}
     <button class="tab" data-vista="temas">Temas</button>
     <button class="tab" data-vista="flash">Flashcards</button>
     <button class="tab" data-vista="quiz">Quiz</button>
+    <button class="tab" data-vista="articulo">Artículo</button>
     <button class="tab" data-vista="stats">Progreso</button>
   </nav>
   <div class="busca"><label class="sr" for="q">Buscar en temas y flashcards</label><input id="q" type="search" placeholder="Buscar en todo (tecla /)" autocomplete="off"><button class="racha" id="racha" data-go="#/stats" aria-label="Racha de estudio">🔥 0</button></div>
@@ -1184,6 +1224,185 @@ window.QUIZ=[
 
 </script>
 <script>
+/* Módulo "Artículo": leer, subrayar por categoría y responder preguntas guía.
+   Texto 100 % ficticio (ejemplo didáctico). Sin librerías ni fetch. */
+(function () {
+  'use strict';
+  var KEY_H = 'redaccion-p3-articulo-subrayados-v1', KEY_R = 'redaccion-p3-articulo-respuestas-v1';
+  var mem = {};
+  function load(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return mem[k] || def; } }
+  function save(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin persistencia */ } }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var CATS = [
+    { id: 'autor', n: 'Autor', c: '#bfdcff', b: '#1d5fb8' },
+    { id: 'idea', n: 'Idea principal', c: '#ffd9a8', b: '#b35c00' },
+    { id: 'objetivo', n: 'Objetivo', c: '#e3d1ff', b: '#6d34c9' },
+    { id: 'metodo', n: 'Método', c: '#b8efe6', b: '#007a6e' },
+    { id: 'resultado', n: 'Resultado', c: '#c9f2c0', b: '#2a7d1c' },
+    { id: 'conclusion', n: 'Conclusión', c: '#ffc7dc', b: '#c2185b' },
+    { id: 'dato', n: 'Dato clave', c: '#fff0a0', b: '#8a6d00' }
+  ];
+  var CAT = {}; CATS.forEach(function (c) { CAT[c.id] = c; });
+
+  var SECS = [
+    { id: 'titulo', t: 'Título', x: 'Efecto de una capacitación breve sobre el lavado de manos en estudiantes de enfermería: ejemplo didáctico' },
+    { id: 'autores', t: 'Autores', x: 'Ana Ejemplo Pérez (Escuela de Enfermería Ficticia) y Luis Modelo Ramos (Hospital Escuela Imaginario). Autora de correspondencia: Ana Ejemplo Pérez.' },
+    { id: 'resumen', t: 'Resumen', x: 'Este ejemplo didáctico plantea que una capacitación breve con práctica guiada mejora el lavado de manos de estudiantes de enfermería. Se observó a un grupo antes y después de la capacitación (datos ficticios). El cumplimiento de los pasos subió de [ejemplo: 50 %] a [ejemplo: 80 %]. Se concluye que la práctica guiada es útil, aunque este texto no es un estudio real.' },
+    { id: 'intro', t: 'Introducción', x: 'La higiene de manos es una medida básica para prevenir infecciones asociadas a la atención en salud. Sin embargo, el cumplimiento de la técnica completa suele ser irregular en quienes están aprendiendo. La práctica guiada se propone aquí solo como situación ilustrativa.' },
+    { id: 'objetivo', t: 'Objetivo', x: 'Evaluar si una capacitación breve con práctica guiada aumenta el cumplimiento de los pasos del lavado de manos en estudiantes de enfermería de primer semestre.' },
+    { id: 'metodos', t: 'Métodos', x: 'Estudio cuasiexperimental de un solo grupo, con medición antes y después. Participaron [ejemplo: 40] estudiantes ficticios. Una persona observadora registró con una lista de cotejo cuántos pasos de la técnica se cumplían. Luego se impartió una sesión de [ejemplo: 30 minutos] con práctica guiada y se repitió la observación.' },
+    { id: 'resultados', t: 'Resultados', x: 'El cumplimiento promedio pasó de [ejemplo: 50 %] antes a [ejemplo: 80 %] después de la capacitación. El paso omitido con más frecuencia fue el lavado de pulgares [ejemplo: 25 de 40 estudiantes]. Todas las cifras son inventadas para practicar.' },
+    { id: 'discusion', t: 'Discusión', x: 'Los resultados ilustrativos sugieren que la práctica guiada mejora el cumplimiento de la técnica. Una limitación es que no hubo grupo de comparación, por lo que otros factores pudieron influir. Se concluye que conviene repetir la capacitación y probarla con un grupo control.' },
+    { id: 'refs', t: 'Referencias', x: '[Ejemplo] Apellido, N., y Apellido, M. (Año). Título de la referencia ficticia. Revista Imaginaria, 1(1), 1-10. Formato APA solo ilustrativo; no corresponde a una fuente real.' }
+  ];
+
+  /* Preguntas guía: se contestan después de leer. Clave y explicación salen al responder. */
+  var PREG = [
+    { id: 'p1', sec: 'autores', cat: 'autor', q: '¿Quiénes son los autores del artículo?', o: ['Ana Ejemplo Pérez y Luis Modelo Ramos', 'Los 40 estudiantes que participaron', 'La Escuela de Enfermería Ficticia como institución'], a: 0, e: 'Los autores son las personas que escribieron y firman el trabajo. Los participantes son la muestra, y la institución es la afiliación.' },
+    { id: 'p2', sec: 'resumen', cat: 'idea', q: '¿Cuál es la idea principal del artículo?', o: ['El lavado de manos se enseñó en 1980', 'Una capacitación breve con práctica guiada mejora el lavado de manos', 'Los estudiantes de enfermería no se lavan las manos'], a: 1, e: 'La idea principal es lo central que plantea el texto; suele aparecer en el título, el resumen y el objetivo.' },
+    { id: 'p3', sec: 'objetivo', cat: 'objetivo', q: '¿Cuál es el objetivo?', o: ['Comparar dos marcas de jabón', 'Describir la historia de la higiene de manos', 'Evaluar si la capacitación aumenta el cumplimiento de los pasos del lavado'], a: 2, e: 'El objetivo empieza con un verbo en infinitivo (evaluar) e indica qué se quiere lograr o saber.' },
+    { id: 'p4', sec: 'metodos', cat: 'metodo', q: '¿Qué método se usó?', o: ['Estudio de un solo grupo medido antes y después, con lista de cotejo', 'Una encuesta telefónica a pacientes', 'Una revisión de literatura sin datos propios'], a: 0, e: 'El método dice cómo se hizo: diseño, participantes e instrumento (aquí, observación con lista de cotejo).' },
+    { id: 'p5', sec: 'resultados', cat: 'resultado', q: '¿Qué resultado principal se reporta (cifras de ejemplo)?', o: ['El cumplimiento bajó después de la capacitación', 'El cumplimiento subió de [ejemplo: 50 %] a [ejemplo: 80 %]', 'No hubo cambio en el cumplimiento'], a: 1, e: 'Los resultados solo describen lo encontrado, sin interpretarlo. La interpretación va en la discusión.' },
+    { id: 'p6', sec: 'discusion', cat: 'conclusion', q: '¿Cuál es la conclusión y qué limitación se menciona?', o: ['Conviene repetirla con grupo control; la limitación es no tener grupo de comparación', 'La capacitación no sirve; la limitación es el jabón', 'Todo está comprobado; no hay limitaciones'], a: 0, e: 'La conclusión responde al objetivo, y las limitaciones muestran con honestidad hasta dónde llegan los resultados.' },
+    { id: 'p7', sec: 'resultados', cat: 'dato', q: '¿Cuál fue el paso omitido con más frecuencia (dato clave)?', o: ['El enjuague final', 'El secado con toalla', 'El lavado de pulgares'], a: 2, e: 'Un dato clave es una cifra o hecho concreto que sostiene los resultados; conviene subrayarlo para citarlo después.' }
+  ];
+
+  var hl = load(KEY_H, []), resp = load(KEY_R, {}), catAct = null, uid = Date.now();
+  var raiz = null;
+
+  function secPorId(id) { return SECS.filter(function (s) { return s.id === id; })[0]; }
+
+  /* ---- Texto con subrayados ---- */
+  function htmlTexto(s) {
+    var m = hl.filter(function (h) { return h.s === s.id; }).sort(function (a, b) { return a.a - b.a; });
+    var out = '', pos = 0;
+    m.forEach(function (h) {
+      out += esc(s.x.slice(pos, h.a));
+      out += '<mark class="hl" data-id="' + h.id + '" data-cat="' + h.c + '" style="background:' + CAT[h.c].c + ';border-bottom-color:' + CAT[h.c].b + '" title="' + esc(CAT[h.c].n) + ' (clic para quitar)">' + esc(s.x.slice(h.a, h.b)) + '</mark>';
+      pos = h.b;
+    });
+    return out + esc(s.x.slice(pos));
+  }
+  function pintaTexto(id) {
+    var p = raiz.querySelector('[data-txt="' + id + '"]'); if (p) p.innerHTML = htmlTexto(secPorId(id));
+  }
+  function pintaTodoTexto() { SECS.forEach(function (s) { pintaTexto(s.id); }); }
+
+  /* ---- Resumen automático ---- */
+  function pintaResumen() {
+    var box = raiz.querySelector('#art-res'); if (!box) return;
+    var h = '', total = hl.length;
+    CATS.forEach(function (c) {
+      var l = hl.filter(function (x) { return x.c === c.id; });
+      h += '<div class="res-cat"><h4><i class="dot" style="background:' + c.c + ';border-color:' + c.b + '"></i>' + esc(c.n) + ' <small>(' + l.length + ')</small></h4>';
+      if (!l.length) h += '<p class="vacio-s">Aún no marcaste nada como “' + esc(c.n) + '”.</p>';
+      else {
+        h += '<ul>';
+        l.forEach(function (x) {
+          var s = secPorId(x.s);
+          h += '<li><span>“' + esc(s.x.slice(x.a, x.b)) + '” <small>· ' + esc(s.t) + '</small></span><button class="x" data-del="' + x.id + '" aria-label="Quitar subrayado">×</button></li>';
+        });
+        h += '</ul>';
+      }
+      h += '</div>';
+    });
+    box.innerHTML = '<p class="art-cuenta" aria-live="polite">' + total + ' subrayado' + (total === 1 ? '' : 's') + ' en total.</p>' + h;
+    var c = raiz.querySelector('#art-cont'); if (c) c.textContent = total;
+  }
+
+  /* ---- Aplicar subrayado a la selección ---- */
+  function aplica(catId) {
+    var sel = window.getSelection(), msg = raiz.querySelector('#art-msg');
+    function aviso(t) { msg.textContent = t; }
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) { aviso('Primero selecciona un texto del artículo y luego elige la categoría.'); return; }
+    var r = sel.getRangeAt(0);
+    var p = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode;
+    p = p.closest ? p.closest('[data-txt]') : null;
+    if (!p || !p.contains(r.endContainer)) { aviso('Selecciona dentro de una sola sección del artículo.'); return; }
+    var pre = document.createRange(); pre.selectNodeContents(p); pre.setEnd(r.startContainer, r.startOffset);
+    var a = pre.toString().length, txt = r.toString(), b = a + txt.length;
+    while (a < b && /\s/.test(p.textContent.charAt(a))) a++;
+    while (b > a && /\s/.test(p.textContent.charAt(b - 1))) b--;
+    if (b - a < 2) { aviso('La selección es muy corta.'); return; }
+    var sid = p.getAttribute('data-txt');
+    hl = hl.filter(function (h) { return !(h.s === sid && h.a < b && h.b > a); }); /* reemplaza lo que se traslape */
+    hl.push({ id: 'h' + (++uid), s: sid, a: a, b: b, c: catId });
+    save(KEY_H, hl);
+    sel.removeAllRanges();
+    pintaTexto(sid); pintaResumen();
+    aviso('Marcado como “' + CAT[catId].n + '”.');
+  }
+
+  /* ---- Preguntas ---- */
+  function htmlPreguntas() {
+    var h = '';
+    PREG.forEach(function (q, i) {
+      var r = resp[q.id], hecho = r !== undefined && r !== null;
+      h += '<fieldset class="pg" data-q="' + q.id + '"><legend><span class="pg-n">' + (i + 1) + '</span> ' + esc(q.q) + ' <small>(' + esc(secPorId(q.sec).t) + ')</small></legend>';
+      q.o.forEach(function (o, k) {
+        var cl = 'opt';
+        if (hecho) { if (k === q.a) cl += ' ok'; else if (k === r) cl += ' mal'; }
+        h += '<button type="button" class="' + cl + '" data-q="' + q.id + '" data-k="' + k + '"' + (hecho ? ' disabled' : '') + '>' + esc(o) + '</button>';
+      });
+      h += '<div class="pg-fb" aria-live="polite">';
+      if (hecho) h += (r === q.a ? '<b class="si">¡Correcto!</b> ' : '<b class="no">No exactamente.</b> La clave es: <b>' + esc(q.o[q.a]) + '</b>. ') + esc(q.e) + ' <span class="pg-tip">Categoría para subrayar: <b>' + esc(CAT[q.cat].n) + '</b>.</span>';
+      h += '</div></fieldset>';
+    });
+    return h;
+  }
+  function puntaje() { var n = 0; PREG.forEach(function (q) { if (resp[q.id] === q.a) n++; }); return n; }
+  function pintaPreguntas() {
+    var box = raiz.querySelector('#art-preg'); if (!box) return;
+    var hechas = PREG.filter(function (q) { return resp[q.id] !== undefined && resp[q.id] !== null; }).length;
+    box.innerHTML = htmlPreguntas();
+    raiz.querySelector('#art-score').textContent = hechas ? 'Aciertos: ' + puntaje() + ' de ' + PREG.length + ' (contestadas ' + hechas + ')' : 'Aún no contestas ninguna.';
+  }
+
+  /* ---- Vista ---- */
+  window.vistaArticulo = function (el) {
+    raiz = el;
+    var h = '<section class="hero"><div class="kick">Práctica de lectura</div><h2>📄 Lee y subraya un artículo</h2><p>Lee el mini artículo, subraya autores, idea principal, objetivo y más, y responde las preguntas guía.</p></section>';
+    h += '<p class="art-aviso" role="note"><b>Ejemplo didáctico:</b> el texto es inventado para practicar. No es un estudio real y sus cifras no son datos reales.</p>';
+    h += '<div class="art-barra" role="toolbar" aria-label="Categorías para subrayar"><div class="art-cats">';
+    CATS.forEach(function (c) { h += '<button type="button" class="cat" data-cat="' + c.id + '" style="background:' + c.c + ';border-color:' + c.b + '">' + esc(c.n) + '</button>'; });
+    h += '</div><div class="art-acc"><span id="art-msg" class="art-msg" aria-live="polite">Selecciona un texto y elige una categoría.</span>';
+    h += '<button type="button" class="btn sec" data-a="limpiar">Limpiar todo (<span id="art-cont">0</span>)</button></div></div>';
+    h += '<article class="art">';
+    SECS.forEach(function (s) {
+      h += '<section class="art-sec"><h3>' + esc(s.t) + '</h3><p class="art-txt' + (s.id === 'titulo' ? ' art-tit' : '') + '" data-txt="' + s.id + '"></p></section>';
+    });
+    h += '</article>';
+    h += '<section class="art-bloque"><h3>🧭 Preguntas guía</h3><p class="dnd-ayuda">Contéstalas al terminar de leer. La clave aparece cuando respondes.</p><div id="art-preg"></div><p id="art-score" class="art-cuenta"></p><button type="button" class="btn sec" data-a="reiniciar">Reiniciar preguntas</button></section>';
+    h += '<section class="art-bloque"><h3>📝 Resumen de tus subrayados</h3><div id="art-res"></div></section>';
+    el.innerHTML = h;
+    pintaTodoTexto(); pintaPreguntas(); pintaResumen();
+
+    /* Los botones no deben quitar la selección */
+    el.querySelector('.art-barra').addEventListener('mousedown', function (e) { if (e.target.closest('.cat')) e.preventDefault(); });
+    el.addEventListener('click', function (e) {
+      var b;
+      if ((b = e.target.closest('.cat'))) { aplica(b.dataset.cat); return; }
+      if ((b = e.target.closest('[data-del]'))) { hl = hl.filter(function (x) { return x.id !== b.dataset.del; }); save(KEY_H, hl); pintaTodoTexto(); pintaResumen(); return; }
+      if ((b = e.target.closest('mark.hl'))) {
+        var s = window.getSelection(); if (s && !s.isCollapsed) return;
+        hl = hl.filter(function (x) { return x.id !== b.dataset.id; }); save(KEY_H, hl); pintaTodoTexto(); pintaResumen(); return;
+      }
+      if ((b = e.target.closest('[data-a="limpiar"]'))) {
+        if (hl.length && confirm('¿Borrar todos tus subrayados?')) { hl = []; save(KEY_H, hl); pintaTodoTexto(); pintaResumen(); }
+        return;
+      }
+      if ((b = e.target.closest('[data-a="reiniciar"]'))) { resp = {}; save(KEY_R, resp); pintaPreguntas(); return; }
+      if ((b = e.target.closest('button.opt'))) {
+        resp[b.dataset.q] = +b.dataset.k; save(KEY_R, resp); pintaPreguntas();
+        var nuevo = raiz.querySelector('fieldset[data-q="' + b.dataset.q + '"] .pg-fb'); if (nuevo && nuevo.scrollIntoView) nuevo.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  };
+})();
+
+</script>
+<script>
 (function () {
   'use strict';
   var main = document.getElementById('main');
@@ -1304,7 +1523,7 @@ window.QUIZ=[
   function render() {
     var parts = (location.hash || '#/temas/mas-cae').replace(/^#\/?/, '').split('/');
     var vista = parts[0] || 'temas', id = parts[1];
-    if (['temas', 'flash', 'quiz', 'stats', 'buscar'].indexOf(vista) < 0) vista = 'temas';
+    if (['temas', 'flash', 'quiz', 'stats', 'buscar', 'articulo'].indexOf(vista) < 0) vista = 'temas';
     if (vista === 'buscar' && busq.trim().length < 2) vista = 'temas';
     if (vista === 'temas' && !(id in temaIdx)) id = 'mas-cae';
     var key = vista + '/' + (id || '');
@@ -1319,6 +1538,7 @@ window.QUIZ=[
       else if (vista === 'flash') vistaFlash(div);
       else if (vista === 'stats') vistaStats(div);
       else if (vista === 'buscar') vistaBuscar(div);
+      else if (vista === 'articulo') window.vistaArticulo(div);
       else vistaQuiz(div);
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -1327,7 +1547,7 @@ window.QUIZ=[
     document.querySelectorAll('.tab').forEach(function (b) { if (b.dataset.vista === vista) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     side.querySelectorAll('button').forEach(function (b) { if (vista === 'temas' && b.dataset.tema === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     side.classList.remove('abierto'); menuBtn.setAttribute('aria-expanded', 'false');
-    document.title = (vista === 'temas' ? TEMAS[temaIdx[id]].titulo : vista === 'flash' ? 'Flashcards' : vista === 'stats' ? 'Progreso' : vista === 'buscar' ? 'Búsqueda' : 'Quiz') + ' · Redacción científica P3';
+    document.title = (vista === 'temas' ? TEMAS[temaIdx[id]].titulo : vista === 'flash' ? 'Flashcards' : vista === 'stats' ? 'Progreso' : vista === 'articulo' ? 'Artículo' : vista === 'buscar' ? 'Búsqueda' : 'Quiz') + ' · Redacción científica P3';
     pintaRacha();
     if (old && !first && !(vista === 'buscar' && String(prevKey).indexOf('buscar') === 0)) { old.classList.add('sale'); setTimeout(pinta, 180); } else pinta();
   }
