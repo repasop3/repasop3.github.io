@@ -295,6 +295,16 @@ mark.hl{color:var(--ink);padding:1px 2px;border-radius:4px;border-bottom:3px sol
 .res-cat .x{flex:none;border:0;background:#fde4e4;color:var(--bad);font:inherit;font-weight:800;border-radius:8px;width:2rem;height:2rem;cursor:pointer}
 @media (max-width:760px){.art-barra{position:static}.art{padding:8px 16px 16px}.art-bloque{padding:6px 16px 18px}}
 
+/* Quiz corto por tema */
+.qt{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 26px 22px;margin-top:22px}
+.qt>h3{color:var(--indigo);margin:18px 0 4px}
+.qt-q{border:2px solid #e4e0f7;border-radius:16px;margin:0 0 14px;padding:10px 16px 14px;min-width:0}
+.qt-q legend{font-weight:800;padding:0 8px;font-size:1.05rem}
+.qt-q .opts{margin-top:6px}
+.qt-final{margin:14px 0;padding:14px 18px;border-radius:16px;background:#efecff;border:3px solid var(--indigo);font-size:1.1rem;text-align:center}
+.qt-cuenta{font-weight:700;color:#454568}
+@media (max-width:760px){.qt{padding:6px 14px 18px}}
+
 </style>
 </head>
 <body>
@@ -1029,6 +1039,101 @@ window.QUIZ=[
 
 </script>
 <script>
+/* Quiz corto por tema. Contenido tomado solo de examen-redaccion-resumen.md
+   (preguntas distintas a las del quiz general de 20). Cada pregunta: q, o (opciones), a (índice correcto), e (explicación). */
+(function () {
+  var VF = ['Verdadero', 'Falso'];
+  window.QUIZ_TEMAS = {
+    'mas-cae': [
+      { q: '¿Cuál de estos textos NO es un artículo científico?', o: ['Un meta-análisis', 'Un informe interno', 'Un caso clínico', 'Una carta al editor'], a: 1, e: 'Tesis e informe interno no son artículo. Los otros tres están entre los 8 tipos.' },
+      { q: '¿Qué sección interpreta los datos y los compara con estudios previos?', o: ['Resultados', 'Introducción', 'Discusión', 'Materiales y métodos'], a: 2, e: 'Resultados expone; la Discusión interpreta y compara.' },
+      { q: '¿Cuántos puntos tiene la revisión preliminar de un artículo?', o: ['3', '5', '7', '11'], a: 1, e: 'Cinco: título, resumen, palabras clave, fuente y autoría.' },
+      { q: 'Si el apunte y la presentación se contradicen, ¿cuál manda para el examen?', o: ['La presentación', 'El apunte', 'El que tenga más páginas', 'Ninguno; hay que adivinar'], a: 1, e: 'En el resumen: manda el apunte; la presentación lo cuenta a veces distinto.' }
+    ],
+    'imryd': [
+      { q: '¿Qué significan las siglas IMRyD?', o: ['Introducción, Métodos, Resultados y Discusión', 'Idea, Material, Revisión y Diseño', 'Introducción, Muestra, Referencias y Datos', 'Investigación, Método, Redacción y Difusión'], a: 0, e: 'Introducción, Métodos, Resultados y Discusión. Truco: Iba, Miré, Registré y Dije.' },
+      { q: '¿Qué pregunta responde la sección de Métodos?', o: ['¿Qué y por qué?', '¿Cómo?', '¿Qué se encontró?', '¿Qué significa?'], a: 1, e: 'Introducción: ¿qué y por qué? Métodos: ¿cómo? Resultados: ¿qué se encontró? Discusión: ¿qué significa?' },
+      { q: 'El estilo recomendado para un artículo es claro, preciso y conciso, y prefiere la voz activa.', o: VF, a: 0, e: 'Verdadero. También se evitan la nominalización excesiva, la jerga y los acrónimos sin definir.', vf: 1 },
+      { q: 'Según la regla de estilo, ¿cuántos nombres debe tener un mismo concepto?', o: ['Uno', 'Dos, para variar', 'Todos los sinónimos posibles', 'Los que quiera el autor'], a: 0, e: 'Un concepto = un nombre.' }
+    ],
+    'tipos': [
+      { q: 'Se describen uno o pocos pacientes atípicos. ¿Qué tipo de artículo es?', o: ['Revisión sistemática', 'Caso clínico', 'Teórico o ensayo', 'Meta-análisis'], a: 1, e: 'Caso clínico = uno o pocos pacientes, atípicos.' },
+      { q: '¿Qué tipo de artículo presenta resultados preliminares?', o: ['Comunicación breve', 'Caso clínico', 'Revisión narrativa', 'Innovación tecnológica'], a: 0, e: 'Comunicación breve = resultados preliminares.' },
+      { q: '¿Qué revisión se parece a "pasear por la biblioteca"?', o: ['Meta-análisis', 'Revisión sistemática', 'Revisión narrativa', 'Investigación original'], a: 2, e: 'La narrativa abarca un tema amplio sin método estricto. La sistemática es "buscar con lista exacta".' },
+      { q: 'La carta al editor es una investigación original.', o: VF, a: 1, e: 'Falso. Es una opinión argumentada, no investigación original.', vf: 1 }
+    ],
+    'caracteristicas': [
+      { q: '¿Qué característica consiste en que expertos evalúen el artículo como filtro de calidad?', o: ['Replicabilidad', 'Revisión por pares', 'Estructura formal', 'Claridad y precisión'], a: 1, e: 'La revisión por pares es el filtro de expertos y la validación.' },
+      { q: 'Según el maestro, mayor transparencia metodológica significa...', o: ['Un artículo más corto', 'Más posibilidad de confirmar o refutar el estudio', 'Menos necesidad de referencias', 'Menos revisión por pares'], a: 1, e: 'Mayor transparencia metodológica = mayor posibilidad de confirmar o refutar.' },
+      { q: '¿Cuál NO es uno de los 3 pilares de las fuentes de la presentación?', o: ['Estándares de referencia', 'Diálogo académico', 'Fuentes rigurosas', 'Estilo literario libre'], a: 3, e: 'Los 3 pilares son estándares de referencia, diálogo académico y fuentes rigurosas.' },
+      { q: 'La replicabilidad es lo mismo que la revisión por pares.', o: VF, a: 1, e: 'Falso. Una es describir bien el estudio para que otro lo repita; la otra es que expertos lo evalúen.', vf: 1 }
+    ],
+    'analisis': [
+      { q: 'En la revisión preliminar, ¿qué se revisa de la fuente?', o: ['Si es indexada, arbitrada y su factor de impacto', 'El color de la portada', 'El número de páginas', 'El idioma de los agradecimientos'], a: 0, e: 'Fuente: indexada, arbitrada, factor de impacto.' },
+      { q: '¿Qué se revisa en las referencias de un artículo?', o: ['Actualización, diversidad y formato', 'Solo que sean muchas', 'Solo que estén en inglés', 'Que no se repitan los autores'], a: 0, e: 'Referencias: actualización, diversidad y formato.' },
+      { q: '¿Dónde se revisan las tablas, el p-valor y los intervalos de confianza?', o: ['En los resultados', 'En el título', 'En los agradecimientos', 'En las palabras clave'], a: 0, e: 'Resultados: tablas, p-valor e intervalos de confianza.' },
+      { q: 'Una conclusión que generaliza de más es un fallo del artículo.', o: VF, a: 0, e: 'Verdadero. La conclusión debe apoyarse en los hallazgos.', vf: 1 }
+    ],
+    'secciones': [
+      { q: '¿Cuál de estas secciones pertenece al cuerpo central (el bloque de 5)?', o: ['Resumen', 'Discusión', 'Agradecimientos', 'Anexos'], a: 1, e: 'Cuerpo central: Introducción, Materiales y métodos, Resultados, Discusión y Conclusiones.' },
+      { q: 'Que las Conclusiones vayan dentro de la Discusión es un error.', o: VF, a: 1, e: 'Falso. A veces van dentro de la Discusión y no es error.', vf: 1 },
+      { q: '¿Qué debe evitar un buen título?', o: ['Las palabras clave', 'El sensacionalismo', 'Ser claro', 'Ser conciso'], a: 1, e: 'El título es claro, conciso, con palabras clave y sin sensacionalismo.' },
+      { q: 'En Resultados, las tablas y figuras deben...', o: ['Repetir todo el texto', 'Usarse sin duplicar el texto', 'Reemplazar los datos', 'Evitarse siempre'], a: 1, e: 'Tablas y figuras sin duplicar el texto.' }
+    ],
+    'resumen-intro-metodos': [
+      { q: '¿Cómo es un resumen estructurado?', o: ['Narrativo, sin títulos', 'Con títulos internos', 'De un solo renglón', 'Solo con cifras'], a: 1, e: 'Estructurado = con títulos; no estructurado = narrativo.' },
+      { q: '¿Qué hace "malo" a un resumen?', o: ['Ser vago: sin diseño, sin datos y con conclusión general', 'Estar en pasado', 'Incluir los métodos', 'Tener propósito claro'], a: 0, e: 'Un mal resumen es vago: sin diseño, sin datos, conclusión general.' },
+      { q: 'Los objetivos de la introducción deben ser...', o: ['Amplios y ambiguos', 'Específicos, medibles y alcanzables', 'Solo una hipótesis', 'Los resultados esperados'], a: 1, e: 'Objetivos: específicos, medibles, alcanzables.' },
+      { q: '¿Qué NO se hace en Materiales y métodos?', o: ['Describir la recolección de datos', 'Indicar criterios de inclusión y exclusión', 'Interpretar los resultados', 'Explicar el análisis'], a: 2, e: 'En Métodos se describe cómo se hizo; no se interpreta aquí.' },
+      { q: 'Copiar fragmentos del texto original cuenta como reelaborar un resumen.', o: VF, a: 1, e: 'Falso. Reelaborar implica reformular y sintetizar, no copiar.', vf: 1 }
+    ],
+    'res-disc': [
+      { q: '¿Cuál es el primer paso de la Discusión (apunte)?', o: ['Hallazgos principales', 'Líneas futuras', 'Fortalezas y limitaciones', 'Referencias'], a: 0, e: 'Los 4 pasos: hallazgos principales, comparación con estudios previos, fortalezas y limitaciones, implicaciones y líneas futuras.' },
+      { q: '¿Qué sección responde "¿por qué pasó y qué hacemos con eso?"', o: ['Resultados', 'Métodos', 'Introducción', 'Discusión'], a: 3, e: 'Resultados: ¿qué pasó? Discusión: ¿por qué pasó y qué hacemos con eso?' },
+      { q: 'Comparar con estudios previos sirve para ver...', o: ['Solo quién tiene la razón', 'Coincidencias, discrepancias y explicaciones fundamentadas', 'Cuántas referencias hay', 'Cómo copiar los métodos'], a: 1, e: 'Se buscan coincidencias, discrepancias y explicaciones fundamentadas.' },
+      { q: 'Los Resultados deben incluir valoraciones subjetivas del autor.', o: VF, a: 1, e: 'Falso. Los Resultados son datos objetivos, sin valoraciones subjetivas.', vf: 1 }
+    ],
+    'citas': [
+      { q: '¿Cómo se escribe una cita textual?', o: ['Con palabras propias', 'Exacta y entre comillas', 'Sin referencia', 'Solo en nota al pie sin texto'], a: 1, e: 'Textual: exacta, entre comillas. Parafraseada: palabras propias. Ambas llevan referencia.' },
+      { q: '¿Qué estilo de citación se asocia con lo biomédico?', o: ['APA', 'Vancouver', 'IEEE', 'Chicago'], a: 1, e: 'Vancouver = biomédico. APA: sociales y salud. IEEE: ingeniería. Chicago: humanidades.' },
+      { q: 'Una fuente citada en el texto puede omitirse de la lista final.', o: VF, a: 1, e: 'Falso. Todo lo citado en el texto va en la lista final.', vf: 1 },
+      { q: '¿Cuál es una fuente adecuada según el apunte?', o: ['Una revista indexada', 'Una publicación anónima en redes', 'Un rumor de pasillo', 'Un foro sin autor'], a: 0, e: 'Fuentes: revistas indexadas, libros académicos y documentos institucionales oficiales.' }
+    ],
+    'com-salud': [
+      { q: 'La eficacia de la comunicación en salud depende de...', o: ['Claridad del mensaje, empatía y adecuación al receptor', 'Usar mucha jerga', 'Hablar rápido', 'Evitar escuchar'], a: 0, e: 'Eficacia = claridad del mensaje, empatía y adecuación al receptor.' },
+      { q: '¿Qué efecto tiene la escucha activa?', o: ['Baja la ansiedad', 'Genera desconfianza', 'Hace perder tiempo', 'Aumenta los errores'], a: 0, e: 'La escucha activa baja la ansiedad; la falta de claridad causa malentendidos y desconfianza.' },
+      { q: '¿Qué ejemplo corresponde a la característica interdisciplinaria?', o: ['Una receta sin explicar', 'Historia clínica electrónica y reuniones clínicas', 'Un cartel sin texto', 'Un chisme entre colegas'], a: 1, e: 'Interdisciplinaria: historia clínica electrónica y reuniones clínicas.' },
+      { q: '¿Cuál es un desafío de la comunicación en salud?', o: ['La alfabetización en salud', 'Tener demasiados pacientes sanos', 'Contar con buena tecnología', 'Que el paciente hable'], a: 0, e: 'Desafíos: barrera del idioma, alfabetización en salud y desinformación en redes.' }
+    ],
+    'tipos7': [
+      { q: 'Enfermeros enseñan a pacientes con diabetes a cuidarse. ¿Qué tipo es?', o: ['Educativa', 'De crisis', 'Organizacional', 'Digital'], a: 0, e: 'Educativa: enseñar para el autocuidado.' },
+      { q: 'La telemedicina en zonas rurales es comunicación...', o: ['Interpersonal', 'Digital', 'De salud pública', 'Interprofesional'], a: 1, e: 'Digital: a distancia; el reto es la privacidad y la confiabilidad.' },
+      { q: 'Los protocolos para emergencias dentro de una institución son comunicación...', o: ['Organizacional', 'Educativa', 'De crisis', 'Interpersonal'], a: 0, e: 'Organizacional: dentro de la institución (administrativa, operativa, clínica).' },
+      { q: '¿Qué tipo se usa en emergencias sanitarias y debe ser clara y oportuna?', o: ['Educativa', 'Interpersonal', 'De crisis', 'Organizacional'], a: 2, e: 'De crisis. El apunte da el ejemplo de la COVID-19.' }
+    ],
+    'sbar': [
+      { q: '¿Qué parte de SBAR va justo después de la Situación?', o: ['Recomendación', 'Antecedentes', 'Evaluación', 'Ninguna'], a: 1, e: 'El orden es Situación, Antecedentes, Evaluación y Recomendación.' },
+      { q: '¿Con qué parte termina SBAR?', o: ['Situación', 'Antecedentes', 'Evaluación', 'Recomendación'], a: 3, e: 'SBAR cierra con la Recomendación.' },
+      { q: '¿Cuál NO es uno de los 4 puntos del pase de guardia?', o: ['Estado del paciente', 'Riesgos y prioridades', 'Plan de atención', 'Referencias en APA'], a: 3, e: 'Pase de guardia: estado del paciente, datos relevantes, riesgos y prioridades, plan de atención.' },
+      { q: 'La presentación llama SBAR al pase de guardia.', o: VF, a: 1, e: 'Falso. Ambos tienen 4 partes, pero son distintos; la presentación no lo llama SBAR.', vf: 1 }
+    ],
+    'investigacion': [
+      { q: '¿Qué estudian los enfoques cualitativos en comunicación en salud?', o: ['Percepciones', 'Solo el impacto en cifras', 'Precios', 'Inventarios'], a: 0, e: 'Cualitativos: percepciones. Cuantitativos: impacto.' },
+      { q: '¿Qué se pide a la comunicación en una crisis?', o: ['Rapidez, transparencia y coherencia', 'Ser larga y detallada', 'Esperar a tener todo perfecto', 'Usar rumores de redes'], a: 0, e: 'Crisis: rapidez, transparencia y coherencia, con fuentes oficiales.' },
+      { q: 'Según el apunte, capacitar en comunicación reduce errores médicos.', o: VF, a: 0, e: 'Verdadero (según el apunte).', vf: 1 },
+      { q: '¿Cuántas líneas de investigación lista el apunte?', o: ['3', '5', '8', '11'], a: 2, e: 'El apunte: 8. La presentación agrupa en 5.' }
+    ],
+    'contradicciones': [
+      { q: 'El apunte cuenta la revisión preliminar más cuántos criterios de análisis?', o: ['4', '6', '7', '11'], a: 1, e: 'Apunte: preliminar + 6. Presentación: 7 (cuenta la preliminar como el 1). Es el mismo contenido.' },
+      { q: '¿Cuántos pasos para reelaborar un resumen da el apunte y cuántos la presentación?', o: ['7 y 5', '5 y 7', '8 y 4', '6 y 6'], a: 0, e: 'Apunte: 7 pasos. Presentación: 5. Sabe los 7 y reconoce los 5.' },
+      { q: 'PRISMA 2020 es...', o: ['Un tipo de artículo', 'Una guía para reportar revisiones sistemáticas', 'Un sistema de citación', 'Una sección del IMRyD'], a: 1, e: 'PRISMA 2020 = guía para reportar revisiones sistemáticas. PICO y PRISMA no son tema en el apunte; pregunta a tu maestra si entran.' },
+      { q: '¿Qué ejemplo de comunicación de crisis da el apunte?', o: ['La COVID-19', 'Una campaña de reciclaje', 'Una carta de agradecimiento', 'Un cartel de dieta'], a: 0, e: 'El apunte usa la COVID-19; la presentación no la nombra.' }
+    ]
+  };
+})();
+
+</script>
+<script>
 /* Ilustraciones SVG animadas (animación por CSS, ver css/estilos.css) */
 (function () {
   var W = 'viewBox="0 0 640 260" role="img" xmlns="http://www.w3.org/2000/svg"';
@@ -1565,7 +1670,58 @@ window.QUIZ=[
       (next ? '<button class="btn" data-go="#/temas/' + next.id + '">' + esc(next.titulo) + ' →</button>' : '<button class="btn" data-go="#/flash">Ir a flashcards →</button>') +
       '</div>';
     if (DND[t.id]) { var host = document.createElement('section'); host.className = 'dnd'; el.insertBefore(host, el.querySelector('.pager')); montarDnd(host, DND[t.id]); }
+    if (window.QUIZ_TEMAS && QUIZ_TEMAS[t.id]) { var qh = document.createElement('section'); qh.className = 'qt'; el.insertBefore(qh, el.querySelector('.pager')); montarQuizTema(qh, t.id); }
     main.focus({ preventScroll: true });
+  }
+
+  /* ---------- Quiz corto por tema ---------- */
+  var KEY_QT = 'redaccion-p3-quiz-temas-v1';
+  function resumenQT() {
+    var d = load(KEY_QT, null) || {}, hechos = 0, ac = 0, pr = 0;
+    Object.keys(d).forEach(function (k) { if (d[k] && d[k].n) { hechos++; ac += d[k].mejor; pr += d[k].n; } });
+    return { hechos: hechos, ac: ac, pr: pr, total: Object.keys(window.QUIZ_TEMAS || {}).length };
+  }
+  function montarQuizTema(host, id) {
+    var P = QUIZ_TEMAS[id], resp = [], guardado = false;
+    function pinta() {
+      var d = load(KEY_QT, null) || {}, prev = d[id], hechas = resp.filter(function (x) { return x !== undefined; }).length;
+      var pts = resp.filter(function (r, i) { return r === P[i].a; }).length;
+      var h = '<h3>🧠 Quiz del tema</h3><p class="dnd-ayuda">' + P.length + ' preguntas cortas. La respuesta y la explicación aparecen cuando contestas.' + (prev ? ' Tu mejor: <b>' + prev.mejor + '/' + prev.n + '</b>.' : '') + '</p>';
+      P.forEach(function (q, i) {
+        var r = resp[i], listo = r !== undefined;
+        h += '<fieldset class="qt-q"><legend><span class="pg-n">' + (i + 1) + '</span>' + (q.vf ? '<span class="vf-tag">Falso o verdadero</span> ' : '') + esc(q.q) + '</legend><div class="opts">';
+        q.o.forEach(function (o, k) {
+          var cls = listo ? (k === q.a ? ' correcta' : k === r ? ' incorrecta' : '') : '';
+          h += '<button type="button" class="opt' + cls + '" data-q="' + i + '" data-k="' + k + '"' + (listo ? ' disabled' : '') + '><span class="l">' + (q.vf ? (k === 0 ? 'V' : 'F') : 'ABCD'[k]) + '</span><span>' + esc(o) + '</span></button>';
+        });
+        h += '</div>';
+        if (listo) h += '<div class="fb ' + (r === q.a ? 'si' : 'no') + '" role="status"><h3>' + (r === q.a ? '¡Correcto!' : 'No es esa') + '</h3><div>' + esc(q.e) + '</div></div>';
+        h += '</fieldset>';
+      });
+      if (hechas === P.length) {
+        var pc = Math.round(pts / P.length * 100);
+        h += '<div class="qt-final"><b>Puntaje del tema: ' + pts + ' / ' + P.length + '</b> (' + pc + '%)<br>' + (pts === P.length ? 'Tema dominado.' : 'Repasa el tema y vuelve a intentarlo.') + '</div><div class="fc-acciones"><button type="button" class="btn sec" data-qa="otra">Repetir quiz del tema</button></div>';
+      } else h += '<p class="qt-cuenta" aria-live="polite">Contestadas: ' + hechas + ' de ' + P.length + '</p>';
+      host.innerHTML = h;
+    }
+    host.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      if (b.dataset.qa === 'otra') { resp = []; guardado = false; pinta(); return; }
+      if (!b.classList.contains('opt') || b.disabled) return;
+      var i = +b.dataset.q; if (resp[i] !== undefined) return;
+      resp[i] = +b.dataset.k;
+      var hechas = resp.filter(function (x) { return x !== undefined; }).length;
+      if (hechas === P.length && !guardado) {
+        guardado = true;
+        var pts = resp.filter(function (r, j) { return r === P[j].a; }).length;
+        var d = load(KEY_QT, null) || {}, p = d[id] || { mejor: 0, intentos: 0 };
+        d[id] = { n: P.length, ultimo: pts, mejor: Math.max(p.mejor, pts), intentos: p.intentos + 1 };
+        save(KEY_QT, d); tocaDia();
+      }
+      pinta();
+      var fb = host.querySelectorAll('.qt-q')[i].querySelector('.fb'); if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+    pinta();
   }
 
   /* ---------- Arrastrar y soltar (ratón, táctil, clic y teclado) ---------- */
@@ -1831,13 +1987,15 @@ window.QUIZ=[
     h += tile('🎯', pct === null ? '—' : pct + '%', 'acierto en el quiz', s.preguntas ? s.aciertos + ' de ' + s.preguntas + ' preguntas' : 'Aún sin intentos');
     h += tile('🏆', mejor === null ? '—' : mejor + ' / ' + QUIZ.length, 'mejor puntaje', s.ultimo === null ? '' : 'Último: ' + s.ultimo + ' / ' + QUIZ.length);
     h += tile('📝', s.intentos, s.intentos === 1 ? 'quiz terminado' : 'quizzes terminados', 'En modo examen: ' + s.examenes);
+    var qt = resumenQT();
+    h += tile('🧠', qt.hechos + ' / ' + qt.total, 'quizzes de tema hechos', qt.pr ? 'Mejor acierto: ' + Math.round(qt.ac / qt.pr * 100) + '% (' + qt.ac + ' de ' + qt.pr + ')' : 'Al final de cada tema');
     h += '</div><div class="prog" aria-label="Flashcards"><i class="k" style="width:' + (c.know / total * 100) + '%"></i><i class="r" style="width:' + (c.rev / total * 100) + '%"></i></div>';
-    h += '<p class="stats">La racha cuenta los días seguidos en que marcas una flashcard, terminas un quiz o ordenas bien SBAR o IMRyD.</p>';
+    h += '<p class="stats">La racha cuenta los días seguidos en que marcas una flashcard, terminas un quiz (general o de tema) o ordenas bien SBAR o IMRyD.</p>';
     h += '<div class="fc-acciones"><button class="btn" data-go="#/quiz">Hacer un quiz</button><button class="btn sec" data-a="reset">Borrar estadísticas</button></div>';
     el.innerHTML = h;
     el.addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-a="reset"]'); if (!b) return;
-      if (confirm('¿Borrar estadísticas y racha? (Las flashcards marcadas no se borran.)')) { save(KEY_ST, {}); localStorageSafeRemove(KEY_Q); pintaRacha(); render(); }
+      if (confirm('¿Borrar estadísticas y racha? (Las flashcards marcadas no se borran.)')) { save(KEY_ST, {}); localStorageSafeRemove(KEY_Q); localStorageSafeRemove(KEY_QT); pintaRacha(); render(); }
     });
   }
   function localStorageSafeRemove(k) { mem[k] = null; try { localStorage.removeItem(k); } catch (e) { /* sin persistencia */ } }
