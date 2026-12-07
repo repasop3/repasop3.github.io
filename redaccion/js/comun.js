@@ -10,6 +10,30 @@
     document.body.appendChild(a);
   }
   if(document.body)boton();else document.addEventListener('DOMContentLoaded',boton);
+
+  /* Menú de temas + anterior/siguiente */
+  var base=href.replace(/index\.html$/,'');
+  var TEMAS=[['Redacción','redaccion/index.html',''],['Fundamentos de Enfermería','fundamentos.html',''],['Historia de la Enfermería','historia.html',''],['Bases filosóficas','bases.html',''],['Corazón y ciclo cardíaco','corazon.html','Anatomía'],['ECG y conducción','ecg.html','Anatomía'],['Nefrología','nefrologia.html','Anatomía'],['Inmunológico','inmunologia.html','Anatomía']];
+  var actual=-1,ruta=location.pathname;
+  TEMAS.forEach(function(t,i){var f=t[1].split('/').pop();if(ruta.slice(-f.length)===f&&(t[1].indexOf('redaccion/')!==0||ruta.indexOf('/redaccion/')>-1))actual=i});
+  function menu(){
+    if(document.querySelector('.menu-temas'))return;
+    var b=document.createElement('button');b.className='menu-temas';b.type='button';b.setAttribute('aria-expanded','false');b.innerHTML='Temas <span aria-hidden="true">▾</span>';
+    var m=document.createElement('nav');m.className='menu-temas-lista';m.hidden=true;m.setAttribute('aria-label','Temas del Parcial 3');
+    var h='',g='';
+    TEMAS.forEach(function(t,i){if(t[2]!==g){g=t[2];if(g)h+='<p>'+g+'</p>'}h+='<a href="'+base+t[1]+'"'+(i===actual?' aria-current="page"':'')+'>'+t[0]+'</a>'});
+    m.innerHTML=h;
+    b.onclick=function(e){e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))};
+    document.addEventListener('click',function(){m.hidden=true;b.setAttribute('aria-expanded','false')});
+    document.body.appendChild(b);document.body.appendChild(m);
+    if(actual>-1){
+      var f=document.createElement('nav');f.className='nav-temas';f.setAttribute('aria-label','Tema anterior y siguiente');
+      var a=TEMAS[actual-1],n=TEMAS[actual+1];
+      f.innerHTML=(a?'<a class="ant" href="'+base+a[1]+'">‹ '+a[0]+'</a>':'<span></span>')+(n?'<a class="sig" href="'+base+n[1]+'">'+n[0]+' ›</a>':'<a class="sig" href="'+base+'index.html">Volver al inicio ›</a>');
+      document.body.appendChild(f);
+    }
+  }
+  if(document.body)menu();else document.addEventListener('DOMContentLoaded',menu);
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
   window.Repaso={montar:function(box,P){
     var i=0,fallos=[],aciertos={},total={};
