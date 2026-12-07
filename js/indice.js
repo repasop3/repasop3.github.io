@@ -15,6 +15,15 @@
   var Y = '<path class="b" d="M12 6.4v-2.3M10.5 2.4L12 4.1l1.5-1.7"/>';
 
   var ICONS = {
+    doc: '<path d="M6 3h9l4 4v14H6z"/><path class="b" d="M9 11h7M9 14.5h7M9 18h4"/>',
+    capas: '<path d="M12 3l9 5-9 5-9-5z"/><path class="b" d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/>',
+    checklist: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path class="b" d="M7.5 8.5l1.6 1.6 2.6-3M13.5 9h3.5M7.5 15l1.6 1.6 2.6-3M13.5 15.5H17"/>',
+    esquema: '<rect x="3" y="3.5" width="18" height="5" rx="1.2"/><rect x="3" y="11" width="8" height="9.5" rx="1.2"/><path class="b" d="M14.5 12h6.5M14.5 15.5H21M14.5 19H21"/>',
+    grafica: '<path d="M4 20V4M4 20h16"/><path class="b" d="M7.5 16v-4M12 16V8M16.5 16v-6.5"/>',
+    lupa: '<circle cx="10.5" cy="10.5" r="6"/><path class="b" d="M15 15l5.5 5.5M8 10.5h5M10.5 8v5"/>',
+    comillas: '<path d="M5 6h6v6a5 5 0 01-4 4.9M13 6h6v6a5 5 0 01-4 4.9"/><path class="b" d="M5 20h14"/>',
+    docok: '<path d="M6 3h9l4 4v14H6z"/><path class="b" d="M9 14l2.2 2.2L15.5 11"/>',
+    sbar: '<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.4"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.4"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.4"/><rect class="b" x="13" y="13" width="7.5" height="7.5" rx="1.4"/>',
     nodo: '<circle cx="12" cy="12" r="8"/><circle class="b" cx="12" cy="12" r="2.6"/>',
     libro: '<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path class="b" d="M4 20.5A2.5 2.5 0 006.5 23H20v-5M9 8h7"/>',
     target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle class="b" cx="12" cy="12" r="1.5"/><path class="b" d="M12 12l7-7M16 3.2l.4 3.4 3.4.4"/>',
@@ -97,6 +106,15 @@
   /* ---------- Reglas: palabras clave del subtema -> icono (se evalúan en orden, sobre texto sin acentos) ---------- */
   var RULES = [
     [/^repaso/, 'target'],
+    [/que es un articulo/, 'doc'],
+    [/^tipos de articulo/, 'capas'],
+    [/^caracteristicas/, 'checklist'],
+    [/^secciones$/, 'esquema'],
+    [/resultados y discusion/, 'grafica'],
+    [/como analizarlo/, 'lupa'],
+    [/citas y referencias/, 'comillas'],
+    [/articulo de ejemplo/, 'docok'],
+    [/^sbar/, 'sbar'],
     [/cadena epidemiolog/, 'cadena'],
     [/iaas|infecciones asociadas|nosocomial/, 'bacteria'],
     [/higiene de manos|lavado de manos/, 'manos'],
