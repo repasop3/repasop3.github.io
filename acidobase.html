@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equilibrio ácido-base · Anatomía y Fisiología · Parcial 3</title>
+<link rel="stylesheet" href="css/comun.css?v=7">
+<link rel="stylesheet" href="css/celula.css">
+<style>dd{margin:0 0 14px 0}dt{margin-top:10px}</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="top">
+  <h1>Equilibrio ácido-base</h1>
+  <p>Cómo el organismo mantiene el pH de la sangre y qué ocurre cuando se altera.</p>
+</header>
+
+<nav class="idx" aria-label="Índice">
+  <ol>
+    <li><a href="#s1">Ácido, base y pH</a></li>
+    <li><a href="#s2">Amortiguadores (buffers)</a></li>
+    <li><a href="#s3">Regulación respiratoria</a></li>
+    <li><a href="#s4">Regulación renal</a></li>
+    <li><a href="#s5">Las cuatro alteraciones</a></li>
+    <li><a href="#s6">Compensación</a></li>
+    <li><a href="#s7">Situaciones asociadas</a></li>
+    <li><a href="#s8">Casos clínicos</a></li>
+    <li><a href="#s9">Preguntas clave</a></li>
+    <li><a href="#repaso-sec">Repaso</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>Ácido, base y pH</h2>
+  <ul>
+    <li><strong>Ácido:</strong> sustancia que libera hidrogeniones (H⁺). <strong>Base:</strong> sustancia que los acepta o los neutraliza (ej. HCO₃⁻).</li>
+    <li><strong>pH:</strong> mide la concentración de H⁺. Escala inversa: <strong>más H⁺ = pH más bajo</strong> (más ácido).</li>
+    <li><strong>pH arterial normal: 7.35 a 7.45</strong> (ligeramente alcalino). Es un rango muy estrecho: fuera de él las enzimas y las proteínas dejan de funcionar bien.</li>
+  </ul>
+
+  <figure class="dg">
+    <svg viewBox="0 0 440 150" role="img" aria-label="Escala de pH: por debajo de 7.35 acidosis, de 7.35 a 7.45 normal, por encima de 7.45 alcalosis">
+      <defs><marker id="pa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6270"/></marker></defs>
+      <g font-size="13">
+        <rect x="20" y="40" width="150" height="34" fill="#fbe4e8" stroke="#d63a5a"/>
+        <rect x="170" y="40" width="100" height="34" fill="#dcf3ef" stroke="#00796f" stroke-width="2"/>
+        <rect x="270" y="40" width="150" height="34" fill="#e4eefb" stroke="#3a6fd6"/>
+        <text x="95" y="62" text-anchor="middle">Acidosis</text>
+        <text x="220" y="62" text-anchor="middle" font-weight="700">Normal</text>
+        <text x="345" y="62" text-anchor="middle">Alcalosis</text>
+        <text x="170" y="94" text-anchor="middle" class="t2">7.35</text>
+        <text x="270" y="94" text-anchor="middle" class="t2">7.45</text>
+        <path d="M170 28H30" stroke="#5b6270" stroke-width="1.5" marker-end="url(#pa)"/>
+        <text x="100" y="22" text-anchor="middle" class="t2">pH &lt; 7.35 · más H⁺</text>
+        <path d="M270 28H410" stroke="#5b6270" stroke-width="1.5" marker-end="url(#pa)"/>
+        <text x="340" y="22" text-anchor="middle" class="t2">pH &gt; 7.45 · menos H⁺</text>
+        <text x="220" y="124" text-anchor="middle" class="t2">Incompatible con la vida: pH &lt; 6.8 o &gt; 7.8 (aprox.)</text>
+      </g>
+    </svg>
+    <figcaption>Un pH bajo (acidemia) significa exceso de H⁺ en la sangre.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Variable</th><th>Valor normal</th></tr>
+    <tr><td><strong>pH</strong></td><td>7.35 – 7.45</td></tr>
+    <tr><td><strong>PaCO₂</strong> (componente respiratorio)</td><td>35 – 45 mmHg</td></tr>
+    <tr><td><strong>HCO₃⁻</strong> (componente metabólico)</td><td>22 – 26 mEq/L</td></tr>
+  </table>
+  <p class="nota">Valores estándar de gasometría arterial; cada laboratorio puede variar un poco.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Amortiguadores (buffers)</h2>
+  <p>Un <strong>amortiguador</strong> es un sistema que neutraliza cambios bruscos de pH. Actúa en <strong>segundos</strong>: es la primera línea de defensa.</p>
+  <ul>
+    <li><strong>Sistema bicarbonato–ácido carbónico:</strong> el principal de la sangre. Si sobran H⁺, el HCO₃⁻ los capta; si faltan, el H₂CO₃ los libera.</li>
+    <li>Otros: proteínas (incluida la hemoglobina) y fosfatos.</li>
+    <li>Relación normal <strong>HCO₃⁻ : H₂CO₃ ≈ 20 : 1</strong>. El pH depende de esa proporción, no de un valor aislado.</li>
+    <li>El buffer solo <strong>disminuye</strong> el cambio; no elimina el ácido. Eso lo hacen pulmón y riñón.</li>
+  </ul>
+
+  <figure class="dg">
+    <svg viewBox="0 0 460 210" role="img" aria-label="Ecuación CO2 más agua en equilibrio con ácido carbónico, que a su vez se disocia en H más y bicarbonato; el pulmón controla el CO2 y el riñón el bicarbonato y el H más">
+      <defs><marker id="ba" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00796f"/></marker></defs>
+      <g font-size="14">
+        <rect x="8" y="40" width="108" height="36" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><text x="62" y="63" text-anchor="middle">CO₂ + H₂O</text>
+        <rect x="176" y="40" width="94" height="36" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><text x="223" y="63" text-anchor="middle">H₂CO₃</text>
+        <rect x="330" y="40" width="122" height="36" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><text x="391" y="63" text-anchor="middle">H⁺ + HCO₃⁻</text>
+        <path d="M118 52H174" stroke="#00796f" stroke-width="2" marker-end="url(#ba)"/>
+        <path d="M174 64H120" stroke="#00796f" stroke-width="2" marker-end="url(#ba)"/>
+        <path d="M272 52H328" stroke="#00796f" stroke-width="2" marker-end="url(#ba)"/>
+        <path d="M328 64H274" stroke="#00796f" stroke-width="2" marker-end="url(#ba)"/>
+        <text x="146" y="34" text-anchor="middle" class="t2" font-size="11">anhidrasa</text>
+        <text x="146" y="86" text-anchor="middle" class="t2" font-size="11">carbónica</text>
+        <path d="M62 80V122" stroke="#5b6270" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M391 80V122" stroke="#5b6270" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="8" y="124" width="108" height="30" rx="6" fill="#e4eefb" stroke="#3a6fd6"/><text x="62" y="144" text-anchor="middle">Pulmón</text>
+        <rect x="330" y="124" width="122" height="30" rx="6" fill="#fff4dc" stroke="#c98a00"/><text x="391" y="144" text-anchor="middle">Riñón</text>
+        <text x="62" y="172" text-anchor="middle" class="t2" font-size="12">elimina CO₂</text>
+        <text x="62" y="188" text-anchor="middle" class="t2" font-size="12">(minutos)</text>
+        <text x="391" y="172" text-anchor="middle" class="t2" font-size="12">excreta H⁺ y maneja HCO₃⁻</text>
+        <text x="391" y="188" text-anchor="middle" class="t2" font-size="12">(horas a días)</text>
+        <text x="223" y="130" text-anchor="middle" class="t2" font-size="12">Más CO₂ → más H⁺ (acidifica)</text>
+        <text x="223" y="148" text-anchor="middle" class="t2" font-size="12">Menos CO₂ → menos H⁺ (alcaliniza)</text>
+      </g>
+    </svg>
+    <figcaption>CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻. La reacción corre en ambos sentidos.</figcaption>
+  </figure>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Regulación respiratoria</h2>
+  <ul>
+    <li>El metabolismo produce CO₂ continuamente; el pulmón lo elimina. El CO₂ funciona como <strong>ácido</strong> (forma H₂CO₃ y libera H⁺).</li>
+    <li>Los quimiorreceptores detectan el cambio de pH/CO₂ y el centro respiratorio del bulbo ajusta la ventilación.</li>
+    <li><strong>pH baja → respira más rápido y profundo</strong> → sale más CO₂ → el pH sube.</li>
+    <li><strong>pH sube → respira más lento</strong> → se retiene CO₂ → el pH baja.</li>
+    <li>Respuesta en <strong>minutos</strong>: más lenta que el buffer, más rápida que el riñón. Corrige parcialmente, no por completo.</li>
+    <li>La <strong>PaCO₂</strong> (35–45 mmHg) es el reflejo del componente respiratorio.</li>
+  </ul>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Regulación renal</h2>
+  <ul>
+    <li>El riñón es el regulador <strong>lento pero potente</strong> (horas a días). Elimina el ácido fijo que el pulmón no puede.</li>
+    <li><strong>Excreta H⁺</strong> en la orina (con amortiguadores urinarios, como el fosfato y el amonio).</li>
+    <li><strong>Reabsorbe HCO₃⁻</strong> filtrado y puede <strong>generar HCO₃⁻ nuevo</strong>.</li>
+    <li>En acidosis: más excreción de H⁺, más HCO₃⁻ conservado. En alcalosis: se elimina HCO₃⁻ por la orina.</li>
+    <li>El <strong>HCO₃⁻</strong> (22–26 mEq/L) es el reflejo del componente metabólico.</li>
+  </ul>
+  <table>
+    <tr><th></th><th>Buffer</th><th>Pulmón</th><th>Riñón</th></tr>
+    <tr><td><strong>Rapidez</strong></td><td>Segundos</td><td>Minutos</td><td>Horas a días</td></tr>
+    <tr><td><strong>Qué maneja</strong></td><td>Capta o libera H⁺</td><td>CO₂ (ácido volátil)</td><td>H⁺ y HCO₃⁻</td></tr>
+  </table>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Las cuatro alteraciones</h2>
+  <p>Primero se mira <strong>el pH</strong> (acidosis o alcalosis) y después <strong>qué variable cambió primero</strong>: PaCO₂ (respiratoria) o HCO₃⁻ (metabólica).</p>
+  <table>
+    <tr><th>Alteración</th><th>Cambio primario</th><th>Ejemplo</th></tr>
+    <tr><td><strong>Acidosis respiratoria</strong></td><td>↑ PaCO₂ (&gt; 45)</td><td>Hipoventilación</td></tr>
+    <tr><td><strong>Alcalosis respiratoria</strong></td><td>↓ PaCO₂ (&lt; 35)</td><td>Hiperventilación</td></tr>
+    <tr><td><strong>Acidosis metabólica</strong></td><td>↓ HCO₃⁻ (&lt; 22)</td><td>Diarrea intensa o falla renal</td></tr>
+    <tr><td><strong>Alcalosis metabólica</strong></td><td>↑ HCO₃⁻ (&gt; 26)</td><td>Vómitos persistentes</td></tr>
+  </table>
+  <p class="nota">Los ejemplos son orientativos. La gasometría se interpreta con pH, PaCO₂, HCO₃⁻, contexto clínico y posible compensación; un dato aislado no basta.</p>
+
+  <div class="clave">
+    <p><strong>ROME</strong>: <strong>R</strong>espiratorio <strong>O</strong>puesto, <strong>M</strong>etabólico <strong>E</strong>quivalente.</p>
+    <ul>
+      <li><strong>Respiratorio, Opuesto:</strong> pH y PaCO₂ van en direcciones contrarias (pH ↓ con CO₂ ↑ = acidosis respiratoria).</li>
+      <li><strong>Metabólico, Equivalente:</strong> pH y HCO₃⁻ van en la misma dirección (pH ↓ con HCO₃⁻ ↓ = acidosis metabólica).</li>
+    </ul>
+  </div>
+
+  <h3>Cómo distinguir respiratoria de metabólica</h3>
+  <ol>
+    <li>pH &lt; 7.35 = acidosis; pH &gt; 7.45 = alcalosis.</li>
+    <li>Si la PaCO₂ explica el pH (dirección opuesta) = <strong>respiratoria</strong>.</li>
+    <li>Si el HCO₃⁻ explica el pH (misma dirección) = <strong>metabólica</strong>.</li>
+  </ol>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>Compensación fisiológica</h2>
+  <p>Compensar es que el <strong>otro sistema</strong> mueva su variable en el mismo sentido para devolver el pH hacia lo normal. Compensa el sistema que <em>no</em> originó el problema.</p>
+  <table>
+    <tr><th>Problema primario</th><th>Quién compensa</th><th>Cómo</th></tr>
+    <tr><td><strong>Respiratorio</strong> (CO₂)</td><td>Riñón (lento: días)</td><td>Acidosis: retiene HCO₃⁻ y excreta H⁺. Alcalosis: elimina HCO₃⁻.</td></tr>
+    <tr><td><strong>Metabólico</strong> (HCO₃⁻)</td><td>Pulmón (rápido: minutos)</td><td>Acidosis: hiperventila, baja el CO₂. Alcalosis: hipoventila, sube el CO₂.</td></tr>
+  </table>
+  <ul>
+    <li><strong>Sin compensar:</strong> solo cambia la variable primaria. <strong>Parcial:</strong> las dos cambian y el pH sigue anormal. <strong>Completa:</strong> el pH vuelve al rango normal (sin sobrecorregir).</li>
+    <li>Pista: si el pH ya volvió al rango normal, se inclina hacia el lado de la alteración primaria (7.35–7.39 acidosis; 7.41–7.45 alcalosis). La compensación no sobrecorrige.</li>
+    <li>Ejemplo de acidosis metabólica: respiración rápida y profunda (<strong>Kussmaul</strong>).</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>Situaciones asociadas</h2>
+  <table>
+    <tr><th>Situación</th><th>Qué pasa</th><th>Alteración</th></tr>
+    <tr><td><strong>Hipoventilación</strong> (EPOC, sedantes u opioides, obesidad grave)</td><td>Se retiene CO₂</td><td>Acidosis respiratoria</td></tr>
+    <tr><td><strong>Hiperventilación</strong> (ansiedad, dolor, fiebre)</td><td>Se elimina CO₂ de más</td><td>Alcalosis respiratoria</td></tr>
+    <tr><td><strong>Vómitos persistentes</strong></td><td>Se pierde HCl del estómago (H⁺) y queda HCO₃⁻ de más</td><td>Alcalosis metabólica</td></tr>
+    <tr><td><strong>Diarrea intensa</strong></td><td>Se pierde HCO₃⁻ con las heces</td><td>Acidosis metabólica</td></tr>
+    <tr><td><strong>Alteración renal</strong> (falla renal)</td><td>No se excretan H⁺ ni se regenera HCO₃⁻</td><td>Acidosis metabólica</td></tr>
+  </table>
+  <ul>
+    <li><strong>Acidosis respiratoria:</strong> somnolencia, cefalea, confusión.</li>
+    <li><strong>Alcalosis respiratoria:</strong> mareo, hormigueo en manos y alrededor de la boca, calambres.</li>
+    <li><strong>Acidosis metabólica:</strong> respiración rápida y profunda, náusea, debilidad.</li>
+    <li><strong>Alcalosis metabólica:</strong> hipoventilación compensatoria, calambres; suele acompañarse de pérdida de potasio.</li>
+  </ul>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>Casos clínicos cortos</h2>
+  <table>
+    <tr><th>Caso</th><th>Interpretación</th></tr>
+    <tr><td>Paciente con EPOC, somnoliento. pH 7.30, PaCO₂ 62, HCO₃⁻ 25.</td><td>pH ↓ y CO₂ ↑ (opuestos): <strong>acidosis respiratoria</strong> sin compensar.</td></tr>
+    <tr><td>Joven en crisis de ansiedad, hormigueo en manos. pH 7.52, PaCO₂ 28, HCO₃⁻ 23.</td><td>pH ↑ y CO₂ ↓: <strong>alcalosis respiratoria</strong>.</td></tr>
+    <tr><td>Diarrea de tres días, respiración profunda. pH 7.30, PaCO₂ 28, HCO₃⁻ 14.</td><td>pH ↓ y HCO₃⁻ ↓: <strong>acidosis metabólica</strong>; el CO₂ bajo es compensación pulmonar parcial.</td></tr>
+    <tr><td>Vómitos persistentes. pH 7.50, PaCO₂ 48, HCO₃⁻ 34.</td><td>pH ↑ y HCO₃⁻ ↑: <strong>alcalosis metabólica</strong>; el CO₂ alto es compensación pulmonar (hipoventilación).</td></tr>
+    <tr><td>Falla renal crónica. pH 7.32, PaCO₂ 30, HCO₃⁻ 15.</td><td><strong>Acidosis metabólica</strong> con compensación respiratoria parcial.</td></tr>
+  </table>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>Preguntas clave</h2>
+  <dl>
+    <dt><strong>¿Qué significa que el pH sanguíneo esté por debajo del intervalo normal?</strong></dt>
+    <dd>pH &lt; 7.35 = <strong>acidosis</strong>: hay exceso de H⁺ en la sangre. Se debe a más CO₂ (respiratoria) o a menos HCO₃⁻ (metabólica).</dd>
+    <dt><strong>¿Cómo se distingue una alteración respiratoria de una metabólica?</strong></dt>
+    <dd>Por la variable que cambia primero: <strong>PaCO₂</strong> = respiratoria; <strong>HCO₃⁻</strong> = metabólica. ROME ayuda a confirmarlo con el pH.</dd>
+    <dt><strong>¿Qué ocurre con el CO₂ durante la hiperventilación?</strong></dt>
+    <dd>Se elimina más rápido de lo que se produce: la PaCO₂ <strong>baja</strong>, hay menos H₂CO₃ y H⁺, el pH sube (alcalosis respiratoria).</dd>
+    <dt><strong>¿Por qué los vómitos persistentes pueden favorecer una alcalosis metabólica?</strong></dt>
+    <dd>Se pierde ácido clorhídrico (H⁺) del estómago. Al faltar H⁺, el HCO₃⁻ queda en exceso y el pH sube.</dd>
+    <dt><strong>¿Cómo participan pulmones y riñones en la compensación?</strong></dt>
+    <dd>Los <strong>pulmones</strong> ajustan el CO₂ en minutos (compensan lo metabólico). Los <strong>riñones</strong> ajustan H⁺ y HCO₃⁻ en días (compensan lo respiratorio).</dd>
+  </dl>
+</section>
+
+<section id="repaso-sec">
+  <h2>Repaso</h2>
+  <div id="repaso"></div>
+</section>
+
+</main>
+<script src="js/comun.js?v=7" data-inicio="index.html"></script>
+<script src="js/acidobase.js"></script>
+</body>
+</html>

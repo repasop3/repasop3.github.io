@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El ECG · Anatomía y Fisiología · Parcial 3</title>
 <link rel="stylesheet" href="css/corazon-simple.css">
-<link rel="stylesheet" href="css/comun.css?v=5">
+<link rel="stylesheet" href="css/comun.css?v=7">
 </head>
 <body class="ecg">
 <main id="main">
@@ -30,6 +30,14 @@
     <li>Registra la <strong>actividad eléctrica</strong> del corazón desde la piel.</li>
     <li>Cada latido empieza con una chispa en el nodo SA y esa chispa es la que se ve en el monitor.</li>
   </ul>
+  <p class="idea"><strong>Apoyo del sistema de conducción</strong> (el ECG detallado es ampliación; la guía del profesor pide el sistema de conducción, que está en <a href="corazon.html#conduccion">El corazón</a>):</p>
+  <div class="tabla"><table>
+    <tr><th>Camino del impulso</th><th>Qué se ve en el ECG</th></tr>
+    <tr><td><strong>Nodo SA</strong> → aurículas</td><td>Onda P</td></tr>
+    <tr><td><strong>Nodo AV</strong> (pausa)</td><td>Intervalo PR</td></tr>
+    <tr><td><strong>Haz de His</strong> → <strong>fibras de Purkinje</strong> → ventrículos</td><td>Complejo QRS</td></tr>
+    <tr><td>Recuperación de los ventrículos</td><td>Onda T</td></tr>
+  </table></div>
   <p class="idea"><strong>Ojo:</strong> el ECG no mide el bombeo. Puede haber actividad eléctrica sin pulso (AESP). Siempre se confirma con el pulso y con el paciente.</p>
 </section>
 
@@ -137,10 +145,16 @@
 </section>
 </main>
 <footer>Material de estudio. Se trata al paciente, no al monitor.</footer>
-<script src="js/comun.js?v=5" data-inicio="index.html"></script>
+<script src="js/comun.js?v=7" data-inicio="index.html"></script>
 <script>
 (function () {
   var PREGUNTAS = [
+    {t:"Conducción y ECG",q:"¿Qué parte del ECG corresponde al paso del impulso de las aurículas a los ventrículos, con la pausa del nodo AV?",
+     o:["El intervalo PR", "La onda P", "El complejo QRS", "La onda T"],c:0,
+     r:"SA → onda P (aurículas). Nodo AV → intervalo PR. His y Purkinje → QRS. Recuperación ventricular → T.",a:"#que-es"},
+    {t:"Conducción y ECG",q:"El impulso baja por el haz de His y las fibras de Purkinje hacia los ventrículos. ¿Qué se registra en el ECG?",
+     o:["La onda P", "El intervalo PR", "El complejo QRS", "La onda T"],c:2,
+     r:"La despolarización ventricular, por las fibras de Purkinje, produce el QRS.",a:"#que-es"},
     {t:"Qué es el ECG",q:"¿Qué registra el electrocardiograma?",
      o:["La actividad eléctrica del corazón", "La fuerza con que bombea el corazón", "La presión arterial", "El flujo de sangre por las coronarias"],c:0,
      r:"El ECG muestra la electricidad, no el bombeo. Por eso se confirma siempre con el pulso (AESP).",a:"#que-es"},
