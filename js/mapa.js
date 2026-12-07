@@ -15,7 +15,7 @@
   var HEX = ['#8b85ff', '#ff6fa8', '#ffc247', '#2fd8c6', '#b18cff', '#cdd8ff'];
 
   var MATERIAS = [
-    { corto: 'Redacción', largo: 'Redacción de Literatura Científica', c: 0, lado: 'der', href: 'redaccion/index.html',
+    { corto: 'Redacción', largo: 'Redacción · examen ya aplicado', c: 0, lado: 'der', href: 'redaccion/index.html',
       subs: ['Tipos de artículo', 'IMRyD', 'Resumen', 'Discusión', 'Comunicación en salud'] },
     { corto: 'Fundamentos', largo: 'Fundamentos de Enfermería I', c: 1, lado: 'abj', href: 'fundamentos.html',
       subs: ['IAAS', '5 momentos de manos', 'Somatometría e IMC', 'Signos vitales', 'Tensión arterial'] },

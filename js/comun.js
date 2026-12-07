@@ -13,7 +13,7 @@
 
   /* Menú de temas + anterior/siguiente */
   var base=href.replace(/index\.html$/,'');
-  var TEMAS=[['Redacción','redaccion/index.html',''],['Fundamentos de Enfermería','fundamentos.html',''],['Historia de la Enfermería','historia.html',''],['Bases filosóficas','bases.html',''],['La célula y la homeostasis','celula.html','Anatomía'],['Corazón y ciclo cardíaco','corazon.html','Anatomía'],['ECG y conducción','ecg.html','Anatomía'],['Nefrología','nefrologia.html','Anatomía'],['Inmunológico','inmunologia.html','Anatomía']];
+  var TEMAS=[['Fundamentos de Enfermería','fundamentos.html',''],['Historia de la Enfermería','historia.html',''],['Bases filosóficas','bases.html',''],['La célula y la homeostasis','celula.html','Anatomía'],['Corazón y ciclo cardíaco','corazon.html','Anatomía'],['ECG y conducción','ecg.html','Anatomía'],['Nefrología','nefrologia.html','Anatomía'],['Inmunológico','inmunologia.html','Anatomía'],['Redacción (examen ya aplicado)','redaccion/index.html','']];
   var actual=-1,ruta=location.pathname;
   TEMAS.forEach(function(t,i){var f=t[1].split('/').pop();if(ruta.slice(-f.length)===f&&(t[1].indexOf('redaccion/')!==0||ruta.indexOf('/redaccion/')>-1))actual=i});
   function menu(){
