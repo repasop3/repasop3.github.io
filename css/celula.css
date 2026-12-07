@@ -1,0 +1,50 @@
+/* Fundamentos de Enfermería I: estilo editorial sobrio, acento teal */
+:root{--ac:#00796f;--ac2:#00b3a4;--tx:#1f2430;--mut:#5b6270;--fil:#d9d4c7;--bg:#fffdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+header.top{padding:64px 0 20px;border-bottom:1px solid var(--fil);margin-bottom:24px}
+header.top h1{font-size:2rem;line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+header.top p{margin:0;color:var(--mut)}
+nav.idx{margin:0 0 8px;padding:0 0 20px;border-bottom:1px solid var(--fil)}
+nav.idx ol{margin:0;padding-left:1.4em}
+nav.idx a{color:var(--ac);text-decoration:none}
+nav.idx a:hover{text-decoration:underline}
+section{padding:36px 0 8px;border-bottom:1px solid var(--fil)}
+section:last-of-type{border-bottom:0}
+h2{font-size:1.45rem;line-height:1.25;margin:0 0 14px;font-weight:700}
+h2 .n{color:var(--ac);margin-right:.4em}
+h3{font-size:1.05rem;margin:22px 0 6px;color:var(--ac)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:1.3em}
+li{margin:0 0 5px}
+a{color:var(--ac)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+strong{font-weight:650}
+.clave{border-left:3px solid var(--ac2);padding:2px 0 2px 14px;margin:14px 0}
+.nota{color:var(--mut);font-size:.95rem}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--fil);vertical-align:top}
+th{font-weight:650;border-bottom:2px solid var(--ac);background:none}
+.dg{margin:16px auto;text-align:center}
+.dg svg{width:100%;height:auto;max-width:480px;display:block;margin:0 auto}
+.dg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1f2430}
+.dg .t2{fill:#5b6270}
+figcaption{font-size:.9rem;color:var(--mut);margin-top:4px}
+figure{margin:16px 0}
+.persona{display:flex;gap:18px;align-items:center;margin:18px 0;padding:14px 0;border-top:1px solid var(--fil);border-bottom:1px solid var(--fil)}
+.persona svg{flex:0 0 130px;width:130px;height:auto}
+.persona p{margin:0}
+.persona .nom{font-weight:700}
+.persona .ep{color:var(--mut);font-size:.9rem}
+#repaso{margin-top:8px}
+.rp-o,.rp-sig{font-size:1rem}
+@media(max-width:560px){
+  body{font-size:17px}
+  header.top h1{font-size:1.6rem}
+  h2{font-size:1.3rem}
+  .persona{flex-direction:column;text-align:center}
+  table{font-size:.9rem}
+  th,td{padding:6px 6px}
+}
