@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El ECG · Anatomía y Fisiología · Parcial 3</title>
 <link rel="stylesheet" href="css/corazon-simple.css">
-<link rel="stylesheet" href="css/comun.css?v=4">
+<link rel="stylesheet" href="css/comun.css?v=5">
 </head>
 <body class="ecg">
 <main id="main">
@@ -87,6 +87,7 @@
     <li>El Ca<sup>2+</sup> de la meseta une actina y miosina: por eso la contracción llega un poco después de la despolarización.</li>
     <li>Durante la despolarización y la meseta la célula no responde a otro estímulo (<strong>periodo refractario</strong>): así el corazón se relaja y se llena entre latidos.</li>
     <li>El <strong>potasio</strong> cambia la T: si está alto, la T se vuelve alta y picuda; si está bajo, se aplana. Por eso el KCl nunca va en bolo.</li>
+    <li>Si el potasio sigue subiendo: P aplanada, PR largo y QRS ancho, y puede terminar en paro. Es una urgencia.</li>
   </ul>
 </section>
 
@@ -136,28 +137,70 @@
 </section>
 </main>
 <footer>Material de estudio. Se trata al paciente, no al monitor.</footer>
-<script src="js/comun.js?v=4" data-inicio="index.html"></script>
+<script src="js/comun.js?v=5" data-inicio="index.html"></script>
 <script>
 (function () {
   var PREGUNTAS = [
-    { t: 'Qué es el ECG', q: '¿Qué registra el electrocardiograma?',
-      o: ['La fuerza con que bombea el corazón', 'La actividad eléctrica del corazón', 'La presión arterial'], c: 1,
-      r: 'El ECG muestra la electricidad, no el bombeo. Por eso se confirma siempre con el pulso (AESP).', a: '#que-es' },
-    { t: 'Ondas', q: '¿Qué representa la onda P?',
-      o: ['Repolarización ventricular', 'Despolarización ventricular', 'Despolarización de las aurículas'], c: 2,
-      r: 'La P es la despolarización auricular. El QRS es la ventricular y la T, la repolarización ventricular.', a: '#trazo' },
-    { t: 'Ondas', q: '¿Qué onda muestra la repolarización de los ventrículos?',
-      o: ['La onda T', 'El complejo QRS', 'El segmento PR'], c: 0,
-      r: 'La repolarización ventricular (fase 3, sale K⁺) se ve como la onda T.', a: '#des-rep' },
-    { t: 'Potencial de acción', q: '¿Qué ion entra a la célula en la fase 0?',
-      o: ['Potasio', 'Sodio', 'Cloro'], c: 1,
-      r: 'En la fase 0 entra Na⁺ por canales rápidos: es la despolarización rápida (QRS).', a: '#fases' },
-    { t: 'Potencial de acción', q: '¿Qué fase es la meseta y qué segmento del ECG le corresponde?',
-      o: ['Fase 2, segmento ST', 'Fase 4, segmento PR', 'Fase 1, onda P'], c: 0,
-      r: 'En la fase 2 entra Ca²⁺ y sale K⁺, por eso el voltaje casi no cambia: es el segmento ST.', a: '#fases' },
-    { t: 'Intervalos', q: '¿Qué intervalo refleja la pausa del nodo AV?',
-      o: ['El intervalo PR', 'El intervalo QT', 'El complejo QRS'], c: 0,
-      r: 'El PR (0,12-0,20 s) incluye el retraso del nodo AV, que deja llenar los ventrículos.', a: '#trazo' }
+    {t:"Qué es el ECG",q:"¿Qué registra el electrocardiograma?",
+     o:["La actividad eléctrica del corazón", "La fuerza con que bombea el corazón", "La presión arterial", "El flujo de sangre por las coronarias"],c:0,
+     r:"El ECG muestra la electricidad, no el bombeo. Por eso se confirma siempre con el pulso (AESP).",a:"#que-es"},
+    {t:"Ondas",q:"¿Qué representa la onda P?",
+     o:["Despolarización ventricular", "Repolarización de las aurículas", "Repolarización ventricular", "Despolarización de las aurículas"],c:3,
+     r:"La P es la despolarización auricular. El QRS es la ventricular y la T, la repolarización ventricular.",a:"#trazo"},
+    {t:"Ondas",q:"¿Qué onda muestra la repolarización de los ventrículos?",
+     o:["El segmento PR", "El complejo QRS", "La onda T", "La onda P"],c:2,
+     r:"La repolarización ventricular (fase 3, sale K⁺) se ve como la onda T.",a:"#des-rep"},
+    {t:"Potencial de acción",q:"¿Qué ion entra a la célula en la fase 0?",
+     o:["Potasio", "Sodio", "Cloro", "Calcio"],c:1,
+     r:"En la fase 0 entra Na⁺ por canales rápidos: es la despolarización rápida (QRS).",a:"#fases"},
+    {t:"Potencial de acción",q:"¿Qué fase es la meseta y qué segmento del ECG le corresponde?",
+     o:["Fase 2, segmento ST", "Fase 1, onda P", "Fase 3, onda T", "Fase 4, segmento PR"],c:0,
+     r:"En la fase 2 entra Ca²⁺ y sale K⁺, por eso el voltaje casi no cambia: es el segmento ST.",a:"#fases"},
+    {t:"Intervalos",q:"¿Qué intervalo refleja la pausa del nodo AV?",
+     o:["El intervalo PR", "El segmento ST", "El intervalo QT", "El complejo QRS"],c:0,
+     r:"El PR (0,12-0,20 s) incluye el retraso del nodo AV, que deja llenar los ventrículos.",a:"#trazo"},
+    {t:"Qué es el ECG",q:"En el monitor de un paciente inconsciente se ve un trazo organizado con complejos QRS, pero no tiene pulso. ¿Qué es lo correcto?",
+     o:["Repetir el ECG hasta que aparezca el pulso", "Esperar a que el trazo se vuelva plano para actuar", "Confiar en el monitor: si hay QRS, el corazón bombea bien", "Confirmar el pulso y actuar según el estado del paciente, no del monitor"],c:3,
+     r:"Actividad eléctrica sin pulso (AESP): el ECG no mide el bombeo. Se trata al paciente, no al monitor.",a:"#que-es"},
+    {t:"Despolarización",q:"En reposo, ¿cómo está la célula del miocito ventricular?",
+     o:["Repolarizada: interior positivo tras la salida de K⁺", "Refractaria: sin diferencia de voltaje entre dentro y fuera", "Polarizada: interior negativo (≈ −90 mV), mantenido por la bomba Na⁺/K⁺", "Despolarizada: interior positivo, con Ca²⁺ entrando"],c:2,
+     r:"En reposo el interior es negativo; la bomba Na⁺/K⁺ sostiene esa diferencia.",a:"#des-rep"},
+    {t:"Despolarización",q:"¿Qué ocurre durante la despolarización?",
+     o:["Entran cargas positivas (Na⁺ y luego Ca²⁺) y la célula se activa y se contrae", "Entra Cl⁻ y el interior se vuelve más negativo", "La bomba Na⁺/K⁺ recarga la célula y esta se relaja", "Sale K⁺ y el interior vuelve a ser negativo"],c:0,
+     r:"Despolarizar = activar y contraer (P y QRS). Repolarizar = recargar y relajar (T).",a:"#des-rep"},
+    {t:"Despolarización",q:"Si la onda de despolarización se acerca al electrodo positivo, ¿cómo es la deflexión del trazo?",
+     o:["Siempre bifásica", "Plana, sin deflexión", "Hacia abajo (negativa)", "Hacia arriba (positiva)"],c:3,
+     r:"Se acerca al electrodo positivo = la deflexión sube; si se aleja, baja.",a:"#des-rep"},
+    {t:"Potencial de acción",q:"¿Qué ion sale en la fase 3 y qué se ve en el ECG?",
+     o:["K⁺; la onda P", "K⁺; la onda T", "Na⁺; el complejo QRS", "Ca²⁺; el segmento ST"],c:1,
+     r:"En la fase 3 sale K⁺ y el voltaje vuelve a −90 mV: repolarización, onda T.",a:"#fases"},
+    {t:"Potencial de acción",q:"¿Por qué la contracción llega un poco después de la despolarización?",
+     o:["Porque la bomba Na⁺/K⁺ debe recargar primero", "Porque el Ca²⁺ que entra en la meseta une actina y miosina", "Porque el K⁺ tarda en salir de la célula", "Porque el nodo AV retrasa el impulso de nuevo"],c:1,
+     r:"La entrada de Ca²⁺ en la meseta es lo que activa la contracción.",a:"#fases"},
+    {t:"Potencial de acción",q:"¿Para qué sirve el periodo refractario durante la despolarización y la meseta?",
+     o:["Evita que otro estímulo active la célula: el corazón se relaja y se llena entre latidos", "Permite que el corazón lata más rápido ante cualquier estímulo", "Mantiene cerradas las válvulas semilunares", "Aumenta la fuerza de contracción en cada latido"],c:0,
+     r:"Mientras la célula no responde, el corazón no se tetaniza y alcanza a llenarse.",a:"#fases"},
+    {t:"Potasio",q:"Un paciente con insuficiencia renal tiene potasio alto y el monitor muestra ondas T altas y picudas. ¿Cuál es la conducta correcta?",
+     o:["Ignorar el trazo y guiarse solo por el pulso", "Esperar al siguiente turno porque la T alta es normal", "Administrar KCl en bolo para estabilizar la T", "Avisar de inmediato y vigilar el ritmo; no administrar más potasio"],c:3,
+     r:"La hiperpotasemia puede pasar a P aplanada, QRS ancho y paro. Es una urgencia.",a:"#fases"},
+    {t:"Potasio",q:"Con el potasio bajo (hipopotasemia), ¿qué cambio se espera en la onda T?",
+     o:["Se invierte la onda P", "Desaparece el complejo QRS", "Se vuelve alta y picuda", "Se aplana"],c:3,
+     r:"Potasio alto: T alta y picuda. Potasio bajo: T aplanada.",a:"#fases"},
+    {t:"Intervalos",q:"Un ECG muestra un intervalo PR de 0,26 s. ¿Cómo se interpreta?",
+     o:["Retraso de la despolarización ventricular (QRS ancho)", "Taquicardia sinusal", "Bloqueo AV de primer grado (PR mayor de 0,20 s)", "Normal (0,12-0,20 s)"],c:2,
+     r:"El PR normal es 0,12-0,20 s. Más de 0,20 s es un bloqueo AV de primer grado.",a:"#trazo"},
+    {t:"Ondas",q:"¿Por qué el QRS es más grande que la onda P?",
+     o:["Porque los ventrículos se despolarizan más lento", "Porque los ventrículos tienen más masa muscular que las aurículas", "Porque la repolarización ventricular se suma al QRS", "Porque el nodo AV amplifica la señal"],c:1,
+     r:"Más músculo despolarizándose = mayor deflexión.",a:"#trazo"},
+    {t:"Intervalos",q:"¿Qué representa el segmento ST?",
+     o:["La repolarización de los ventrículos", "Los ventrículos ya despolarizados, en la meseta", "La despolarización de las aurículas", "El retraso del nodo AV"],c:1,
+     r:"ST = fase 2 (meseta): el voltaje casi no cambia y el trazo vuelve a la línea de base.",a:"#trazo"},
+    {t:"Intervalos",q:"¿Cuál es la duración normal del complejo QRS?",
+     o:["0,40-0,60 s", "0,12-0,20 s", "Menor de 0,12 s", "Mayor de 0,20 s"],c:2,
+     r:"QRS menor de 0,12 s; el intervalo PR normal es 0,12-0,20 s.",a:"#trazo"},
+    {t:"Despolarización",q:"¿Por qué no se distingue la repolarización de las aurículas en el ECG?",
+     o:["Coincide con el segmento PR", "Ocurre dentro de la onda T", "Queda escondida dentro del complejo QRS", "Las aurículas no se repolarizan"],c:2,
+     r:"La repolarización auricular coincide con el QRS, que es mucho más grande.",a:"#des-rep"}
   ];
   function montar() { var b = document.getElementById('repaso'); if (b && window.Repaso) { window.Repaso.montar(b, PREGUNTAS); } }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', montar); } else { montar(); }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inmunología: innata, adaptativa, anticuerpos y vacunas</title>
-<link rel="stylesheet" href="css/comun.css?v=4">
+<link rel="stylesheet" href="css/comun.css?v=5">
 <link rel="stylesheet" href="css/inmuno.css">
 </head>
 <body>
@@ -21,6 +21,9 @@
 <li><a href="#memoria">Memoria</a></li>
 <li><a href="#vacunas">Vacunas</a></li>
 <li><a href="#vih">VIH y CD4</a></li>
+<li><a href="#regulacion">Regulación</a></li>
+<li><a href="#hipersensibilidad">Hipersensibilidad</a></li>
+<li><a href="#inmunodef">Inmunodeficiencias</a></li>
 <li><a href="#repaso-sec">Repaso</a></li>
 </ol>
 </nav>
@@ -67,6 +70,11 @@
 </ul>
 <h3>Inflamación aguda</h3>
 <p>Cinco signos: <b>rubor, calor, tumor, dolor</b> y pérdida de función. Los vasos se dilatan (rubor y calor) y se vuelven permeables (tumor), y dejan pasar células de defensa al tejido dañado. Llegan primero los neutrófilos y después los monocitos y macrófagos. Los leucocitos salen del vaso en 3 pasos: <b>marginación, adhesión y transmigración</b>.</p>
+<ul>
+<li><b>Mediadores:</b> histamina (de los mastocitos: vasodilatación y permeabilidad), prostaglandinas (dolor y fiebre) y complemento.</li>
+<li><b>Fiebre:</b> los pirógenos (IL-1, IL-6 y TNF-α) activan la prostaglandina E2 y el hipotálamo sube el punto de ajuste (fiebre desde 38 °C). Los antitérmicos bloquean las prostaglandinas.</li>
+<li>La <b>proteína C reactiva (PCR)</b> la fabrica el hígado por la IL-6: sube en la inflamación, pero no dice la causa.</li>
+</ul>
 <div class="persona">
 <svg viewBox="0 0 130 170" role="img" aria-label="Retrato estilizado de Ilya Mechnikov con microscopio">
 <path d="M8 170 C8 140 38 128 65 128 C92 128 122 140 122 170Z" fill="#fff" stroke="#1f2430" stroke-width="2"/>
@@ -95,7 +103,7 @@
 <li><b>Linfocito T:</b> madura en el timo.
 <ul>
 <li><b>CD4 (cooperador):</b> coordina la respuesta; reconoce MHC II.</li>
-<li><b>CD8 (citotóxico):</b> mata células infectadas; reconoce MHC I.</li>
+<li><b>CD8 (citotóxico):</b> mata células infectadas con perforinas y granzimas (provocan apoptosis); reconoce MHC I.</li>
 <li><b>Treg (reguladores):</b> frenan la respuesta.</li>
 </ul></li>
 </ul>
@@ -218,6 +226,8 @@
 <ul>
 <li>Las <b>vivas</b> son fuertes y duraderas, pero están <b>contraindicadas en embarazo e inmunodeprimidos</b>.</li>
 <li>Los <b>refuerzos</b> reactivan la memoria; los anticuerpos bajan con el tiempo.</li>
+<li>Herida sucia sin vacuna antitetánica: vacuna (memoria a largo plazo) más inmunoglobulina antitetánica (protección inmediata).</li>
+<li>Antes de vacunar se pregunta por alergias; después se vigila anafilaxia y eventos adversos (ESAVI).</li>
 <li>Cadena de frío: <b>2-8 °C</b>; las inactivadas nunca se congelan.</li>
 <li>Inmunidad de rebaño: si muchos están inmunes, se protege a quienes no pueden vacunarse (sarampión, cerca de 95 %).</li>
 </ul>
@@ -236,16 +246,74 @@
 <li>Profilaxis según CD4: <b>menos de 200</b> neumonía por Pneumocystis, <b>menos de 100</b> toxoplasmosis, <b>menos de 50</b> MAC. Con CD4 de 80 corresponden las dos primeras.</li>
 <li>Se transmite por vía <b>sexual, sangre y vertical</b> (embarazo, parto, lactancia). No se transmite por abrazo, beso, saliva, mosquitos ni compartir cubiertos o baño.</li>
 <li>Fases: <b>aguda</b> (parecida a gripe, carga viral muy alta), <b>latencia</b> (años sin síntomas) y <b>SIDA</b>. Oportunistas: Pneumocystis, tuberculosis, Candida, Toxoplasma, sarcoma de Kaposi.</li>
+<li><b>Punción accidental:</b> lavar con agua y jabón sin exprimir ni tallar, reportar de inmediato y valorar la <b>PEP</b> (antirretroviral tras la exposición; se inicia lo antes posible y siempre en las primeras 72 h). La <b>PrEP</b> se toma antes de la exposición, en personas de alto riesgo.</li>
 <li>El tratamiento antirretroviral baja la carga viral y permite que los CD4 se recuperen. «Indetectable» (menos de unas 50 copias/mL) significa que el tratamiento funciona, <b>no que se curó</b>: no se suspende ni el tratamiento ni el seguimiento de CD4.</li>
 </ul>
 </section>
 
+<section id="regulacion">
+<h2><span>8</span>Regulación de la respuesta</h2>
+<p>La respuesta debe encenderse, cumplir y apagarse. Sin freno hay daño a los tejidos propios; sin acelerador, infecciones.</p>
+<ul>
+<li>Al eliminarse el antígeno, la mayoría de los linfocitos activados (90-95 %) muere por <b>apoptosis</b>; quedan pocas células de memoria.</li>
+<li><b>Tolerancia:</b> en el timo (T) y la médula ósea (B) se eliminan los clones que atacan lo propio. Si falla hay <b>autoinmunidad</b> (lupus, artritis reumatoide, diabetes tipo 1).</li>
+<li><b>Treg:</b> frenan a otros linfocitos con IL-10 y TGF-β.</li>
+<li><b>Puntos de control</b> (CTLA-4 y PD-1): el «freno de mano» del linfocito T. Los tumores usan PD-1 para esconderse; los fármacos que lo bloquean pueden causar efectos autoinmunes.</li>
+</ul>
+<table>
+<tr><th>Citocina</th><th>Función</th></tr>
+<tr><td>IL-1, IL-6, TNF-α</td><td>Proinflamatorias; causan fiebre. En exceso: choque séptico</td></tr>
+<tr><td>IL-2</td><td>Hace proliferar a los linfocitos T</td></tr>
+<tr><td>IFN-γ</td><td>Activa macrófagos (contra virus y bacterias dentro de la célula)</td></tr>
+<tr><td>IL-4</td><td>Activa a las B y el cambio a IgE; alergia y parásitos</td></tr>
+<tr><td>IL-10 y TGF-β</td><td>Antiinflamatorias: frenan y reparan</td></tr>
+</table>
+<p class="nota">Sepsis: tormenta de citocinas con vasodilatación, hipotensión, taquicardia y confusión. Es una urgencia.</p>
+</section>
+<section id="hipersensibilidad">
+<h2><span>9</span>Hipersensibilidad</h2>
+<p>Respuesta de más o mal dirigida. Mnemotecnia <b>ACID</b>.</p>
+<table>
+<tr><th>Tipo</th><th>Mecanismo</th><th>Tiempo</th><th>Ejemplo</th></tr>
+<tr><td>I, Anafiláctica</td><td>IgE y mastocitos (histamina)</td><td>Minutos</td><td>Anafilaxia, urticaria, asma</td></tr>
+<tr><td>II, Citotóxica</td><td>IgG o IgM contra células</td><td>Minutos a horas</td><td>Reacción transfusional (ABO)</td></tr>
+<tr><td>III, Inmunocomplejos</td><td>Antígeno-anticuerpo depositados en tejidos</td><td>Horas a días</td><td>Lupus, glomerulonefritis</td></tr>
+<tr><td>IV, Retardada</td><td>Linfocitos T, sin anticuerpos</td><td>24-72 h</td><td>Prueba de tuberculina (PPD), dermatitis por látex</td></tr>
+</table>
+<ul>
+<li><b>Anafilaxia</b> (urticaria, labios hinchados, broncoespasmo, presión baja): emergencia. Se interroga por alergias antes de dar un fármaco.</li>
+<li>Reacción transfusional (fiebre, escalofríos, dolor lumbar, hipotensión): se detiene la transfusión y se avisa.</li>
+</ul>
+</section>
+<section id="inmunodef">
+<h2><span>10</span>Inmunodeficiencias</h2>
+<p>El sistema inmune funciona de menos: infecciones recurrentes, graves u <b>oportunistas</b> (microbios que no enferman a una persona sana).</p>
+<table>
+<tr><th></th><th>Primarias</th><th>Secundarias</th></tr>
+<tr><td>Causa</td><td>Genética, de nacimiento</td><td>Otra enfermedad, fármaco o condición</td></tr>
+<tr><td>Frecuencia</td><td>Raras; casi siempre en la infancia</td><td>Mucho más frecuentes; cualquier edad</td></tr>
+<tr><td>Ejemplos</td><td>Bruton, DiGeorge, SCID</td><td>VIH, desnutrición, quimioterapia, corticoides</td></tr>
+</table>
+<table>
+<tr><th>Defecto</th><th>Qué falla</th><th>Infecciones</th></tr>
+<tr><td>Bruton (B, varones)</td><td>No hay linfocitos B maduros ni anticuerpos</td><td>Bacterias piógenas (otitis, neumonía) desde ~6 meses</td></tr>
+<tr><td>Deficiencia de IgA</td><td>La primaria más frecuente; muchos sin síntomas</td><td>Mucosas respiratorias y digestivas</td></tr>
+<tr><td>DiGeorge (T)</td><td>Timo ausente o pequeño; también cardiopatía y calcio bajo</td><td>Virus, hongos, oportunistas</td></tr>
+<tr><td>SCID</td><td>Fallan T y B</td><td>Todo tipo, graves, desde los primeros meses</td></tr>
+<tr><td>Complemento (C5-C9)</td><td>No hay lisis del microbio</td><td>Neisseria (meningitis)</td></tr>
+</table>
+<ul>
+<li>Regla: <b>B = bacterias</b>; <b>T = virus, hongos y oportunistas</b>.</li>
+<li>Causas secundarias: <b>desnutrición</b> (la más frecuente en el mundo), VIH, quimioterapia, corticoides, diabetes, esplenectomía (sin bazo, bacterias encapsuladas como el neumococo), edades extremas y estrés crónico.</li>
+<li><b>Enfermería:</b> aislamiento protector (protege al paciente), lavado de manos (la medida más importante), no aplicar vacunas vivas, cualquier fiebre se avisa (puede ser la única señal), cuidado de boca y piel, confidencialidad y trato sin discriminación.</li>
+</ul>
+</section>
 <section id="repaso-sec">
-<h2><span>8</span>Repaso</h2>
+<h2><span>11</span>Repaso</h2>
 <div id="repaso"></div>
 </section>
 </div>
-<script src="js/comun.js?v=4" data-inicio="index.html"></script>
+<script src="js/comun.js?v=5" data-inicio="index.html"></script>
 <script src="js/inmuno.js"></script>
 </body>
 </html>
