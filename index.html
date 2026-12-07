@@ -4,32 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#030812">
 <title>Parcial 3 · Portal de estudio</title>
 <link rel="stylesheet" href="css/portal.css">
 <script>
-/* Entrada animada solo si la persona no pidió menos movimiento. Si algo falla, a los 13 s todo se muestra igual. */
+/* Secuencia de arranque solo si la persona no pidió menos movimiento. Si algo falla, a los 8 s todo se muestra igual. */
 (function () {
   var d = document.documentElement;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
   d.classList.add('intro');
-  setTimeout(function () { d.classList.remove('intro'); }, 13000);
+  setTimeout(function () { d.classList.remove('intro'); }, 8000);
 })();
 </script>
 </head>
 <body class="portada">
 <a class="skip" href="#escena">Saltar a las materias</a>
-<section class="hero ia" aria-labelledby="titulo">
-  <div class="escena" id="escena" role="group" aria-label="Red del Parcial 3: cinco materias y sus temas">
+
+<div id="boot" aria-hidden="true">
+  <div class="boot-in">
+    <p class="boot-l" data-t="0.2"><span>&gt; INICIALIZANDO NÚCLEO</span><i></i><b>OK</b></p>
+    <p class="boot-l" data-t="0.7"><span>&gt; CARGANDO MATERIAS</span><i></i><b>5/5</b></p>
+    <p class="boot-l" data-t="1.2"><span>&gt; ENLAZANDO TEMAS</span><i></i><b>OK</b></p>
+    <p class="boot-l fin" data-t="1.7"><span>&gt; SISTEMA DE ESTUDIO P3 ONLINE</span></p>
+    <div class="boot-bar"><div id="boot-fill"></div></div>
+    <p class="boot-skip">Clic o cualquier tecla para saltar</p>
+  </div>
+</div>
+
+<div class="hero hud">
+  <header class="topbar">
+    <p class="brand"><span class="brand-dot"></span>SISTEMA DE ESTUDIO<span class="brand-sep">//</span><span class="brand-p3">P3</span></p>
+    <p class="estado" aria-hidden="true"><span class="pt"></span>NÚCLEO EN LÍNEA</p>
+    <p class="reloj" aria-hidden="true"><span id="hud-fecha">----------</span><span class="sep">·</span><span id="hud-hora">--:--:--</span></p>
+  </header>
+
+  <div class="escena" id="escena" role="group" aria-label="Mapa del Parcial 3: cinco materias y sus temas">
     <canvas id="lienzo" aria-hidden="true"></canvas>
     <div id="capa"></div>
   </div>
-  <div class="ia-txt">
+
+  <section class="panel titulo" aria-labelledby="titulo">
     <p class="kick">IPETH · Enfermería · Grupo 1B</p>
-    <h1 id="titulo">Parcial <span class="tres">3</span></h1>
-    <p class="sub">5 materias · del 16 de noviembre al 11 de diciembre de 2026</p>
-  </div>
+    <h1 id="titulo"><span class="l1 glitch" data-t="Parcial 3">Parcial <span class="tres">3</span></span><span class="sep"> · </span><span class="l2">Portal de estudio</span></h1>
+    <p class="sub">Protocolo de repaso · Enfermería 1B</p>
+    <p class="hint"><span class="h-mapa">Elige una materia del mapa. Con teclado: Tab para moverte, Enter para abrir.</span><span class="h-lista">Elige una materia de la lista para abrir su repaso.</span></p>
+  </section>
+
+  <section class="panel datos" aria-label="Datos del parcial">
+    <dl>
+      <div><dt>Periodo</dt><dd>16 nov – 11 dic 2026</dd></div>
+      <div><dt>Cierre del parcial</dt><dd id="hud-cuenta" class="cuenta">--</dd></div>
+      <div><dt>Materias</dt><dd>5 · 1 ya aplicada</dd></div>
+    </dl>
+  </section>
+
+  <p class="coords" aria-hidden="true">CDMX · 19.4326 N · 99.1332 O</p>
   <p class="pie">Parcial 3 · Material de estudio propio.</p>
-</section>
+</div>
 <script src="js/mapa.js"></script>
 <script src="js/intro.js"></script>
 </body>
