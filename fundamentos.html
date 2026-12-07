@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos de Enfermería I · Parcial 3</title>
+<link rel="stylesheet" href="css/comun.css">
+<link rel="stylesheet" href="css/fundamentos.css">
+</head>
+<body>
+<main class="wrap">
+
+<header class="top">
+  <h1>Fundamentos de Enfermería I</h1>
+  <p>Prevenir infecciones, medir el cuerpo y vigilar los signos vitales.</p>
+</header>
+
+<nav class="idx" aria-label="Índice">
+  <ol>
+    <li><a href="#s1">Cadena epidemiológica</a></li>
+    <li><a href="#s2">IAAS</a></li>
+    <li><a href="#s3">Higiene de manos</a></li>
+    <li><a href="#s4">Somatometría e IMC</a></li>
+    <li><a href="#s5">Signos vitales</a></li>
+    <li><a href="#s6">Tensión arterial</a></li>
+    <li><a href="#s7">FC, FR, temperatura y SpO₂</a></li>
+    <li><a href="#repaso-sec">Repaso</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="n">1</span>Cadena epidemiológica</h2>
+  <p>Una infección es un microbio que entra al cuerpo y se multiplica. Prevenir es evitar que viaje de una persona a otra. <strong>Si rompes un eslabón, baja la transmisión.</strong></p>
+
+  <figure class="dg">
+    <svg viewBox="0 0 360 400" role="img" aria-label="Cadena de seis eslabones: agente causal, reservorio, puerta de salida, vía de transmisión, puerta de entrada y huésped susceptible">
+      <defs><marker id="fl1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00796f"/></marker></defs>
+      <g font-size="15">
+        <g><rect x="30" y="4" width="300" height="46" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><circle cx="56" cy="27" r="14" fill="#00796f"/><text x="56" y="32" text-anchor="middle" font-size="14" style="fill:#fff" font-weight="700">1</text><text x="80" y="24" font-weight="700">Agente causal</text><text x="80" y="42" font-size="13" class="t2">el microbio</text></g>
+        <path d="M180 50V66" stroke="#00796f" stroke-width="2" marker-end="url(#fl1)"/>
+        <g><rect x="30" y="68" width="300" height="46" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><circle cx="56" cy="91" r="14" fill="#00796f"/><text x="56" y="96" text-anchor="middle" font-size="14" style="fill:#fff" font-weight="700">2</text><text x="80" y="88" font-weight="700">Reservorio</text><text x="80" y="106" font-size="13" class="t2">donde vive y se queda</text></g>
+        <path d="M180 114V130" stroke="#00796f" stroke-width="2" marker-end="url(#fl1)"/>
+        <g><rect x="30" y="132" width="300" height="46" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><circle cx="56" cy="155" r="14" fill="#00796f"/><text x="56" y="160" text-anchor="middle" font-size="14" style="fill:#fff" font-weight="700">3</text><text x="80" y="152" font-weight="700">Puerta de salida</text><text x="80" y="170" font-size="13" class="t2">por dónde sale</text></g>
+        <path d="M180 178V194" stroke="#00796f" stroke-width="2" marker-end="url(#fl1)"/>
+        <g><rect x="30" y="196" width="300" height="46" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><circle cx="56" cy="219" r="14" fill="#00796f"/><text x="56" y="224" text-anchor="middle" font-size="14" style="fill:#fff" font-weight="700">4</text><text x="80" y="216" font-weight="700">Vía de transmisión</text><text x="80" y="234" font-size="13" class="t2">cómo viaja</text></g>
+        <path d="M180 242V258" stroke="#00796f" stroke-width="2" marker-end="url(#fl1)"/>
+        <g><rect x="30" y="260" width="300" height="46" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><circle cx="56" cy="283" r="14" fill="#00796f"/><text x="56" y="288" text-anchor="middle" font-size="14" style="fill:#fff" font-weight="700">5</text><text x="80" y="280" font-weight="700">Puerta de entrada</text><text x="80" y="298" font-size="13" class="t2">por dónde entra a otra persona</text></g>
+        <path d="M180 306V322" stroke="#00796f" stroke-width="2" marker-end="url(#fl1)"/>
+        <g><rect x="30" y="324" width="300" height="46" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><circle cx="56" cy="347" r="14" fill="#00796f"/><text x="56" y="352" text-anchor="middle" font-size="14" style="fill:#fff" font-weight="700">6</text><text x="80" y="344" font-weight="700">Huésped susceptible</text><text x="80" y="362" font-size="13" class="t2">quien se puede enfermar</text></g>
+      </g>
+    </svg>
+    <figcaption>Los seis eslabones, en orden.</figcaption>
+  </figure>
+
+  <h3>Vías de transmisión</h3>
+  <table>
+    <tr><th>Vía</th><th>Qué es</th></tr>
+    <tr><td><strong>Contacto directo</strong></td><td>De persona a persona</td></tr>
+    <tr><td><strong>Contacto indirecto</strong></td><td>Por objetos o superficies contaminadas (manos sin higiene)</td></tr>
+    <tr><td><strong>Gotas</strong></td><td>Al toser o hablar; caen cerca (influenza)</td></tr>
+    <tr><td><strong>Aerosoles</strong></td><td>Quedan flotando en el aire (tuberculosis)</td></tr>
+    <tr><td><strong>Vehículo común</strong></td><td>Agua, alimentos o material contaminado</td></tr>
+  </table>
+
+  <h3>Precauciones estándar (para todos los pacientes)</h3>
+  <ol>
+    <li>Higiene de manos</li>
+    <li>Equipo de protección personal</li>
+    <li>Manejo seguro de punzocortantes</li>
+    <li>Limpieza y desinfección</li>
+    <li>Residuos biológico-infecciosos (RPBI)</li>
+    <li>Higiene respiratoria</li>
+  </ol>
+
+  <h3>Aislamientos adicionales</h3>
+  <table>
+    <tr><th>Aislamiento</th><th>Equipo</th><th>Ejemplo</th></tr>
+    <tr><td><strong>Contacto</strong></td><td>Bata y guantes</td><td><em>C. difficile</em>, SARM</td></tr>
+    <tr><td><strong>Gotas</strong></td><td>Mascarilla quirúrgica</td><td>Influenza</td></tr>
+    <tr><td><strong>Vía aérea</strong></td><td>N95 y presión negativa</td><td>Tuberculosis, sarampión</td></tr>
+  </table>
+  <p class="clave">Con <em>C. difficile</em> se lava con agua y jabón: el alcohol no vence sus esporas.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="n">2</span>IAAS: infecciones asociadas a la atención de la salud</h2>
+  <p>Son las antes llamadas nosocomiales: <strong>se adquieren durante la atención</strong> y no estaban presentes ni en incubación al ingreso.</p>
+  <ul>
+    <li>Pueden aparecer en el hospital o después del alta.</li>
+    <li>También afectan al personal.</li>
+    <li>Muchas se pueden prevenir: son un indicador de calidad y seguridad.</li>
+  </ul>
+
+  <figure class="dg">
+    <svg viewBox="0 0 360 310" role="img" aria-label="Tríada: microorganismo, huésped y ambiente hospitalario se juntan y producen la IAAS">
+      <g stroke="#00796f" stroke-width="1.5">
+        <circle cx="140" cy="115" r="70" fill="#00b3a4" fill-opacity=".14"/>
+        <circle cx="220" cy="115" r="70" fill="#00b3a4" fill-opacity=".14"/>
+        <circle cx="180" cy="180" r="70" fill="#00b3a4" fill-opacity=".14"/>
+      </g>
+      <g font-size="15">
+        <text x="6" y="22" font-weight="700">Microorganismo</text>
+        <text x="6" y="40" font-size="13" class="t2">resistente</text>
+        <text x="354" y="22" font-weight="700" text-anchor="end">Huésped</text>
+        <text x="354" y="40" font-size="13" class="t2" text-anchor="end">defensas bajas</text>
+        <text x="180" y="276" font-weight="700" text-anchor="middle">Ambiente</text>
+        <text x="180" y="294" font-size="13" class="t2" text-anchor="middle">hospitalario</text>
+        <text x="180" y="145" font-weight="700" font-size="18" text-anchor="middle" style="fill:#00796f">IAAS</text>
+      </g>
+    </svg>
+    <figcaption>Cuando coinciden las tres piezas aparece la IAAS.</figcaption>
+  </figure>
+
+  <h3>Factores de riesgo</h3>
+  <ul>
+    <li><strong>Del paciente:</strong> edades extremas, diabetes, desnutrición, cáncer, inmunosupresión.</li>
+    <li><strong>Los dispositivos:</strong> catéteres, sondas, tubo endotraqueal, ventilador, cirugías.</li>
+    <li><strong>Del ambiente:</strong> mala limpieza y, sobre todo, no hacer higiene de manos.</li>
+  </ul>
+
+  <h3>Las 4 IAAS más frecuentes</h3>
+  <table>
+    <tr><th>Infección</th><th>Su “puerta”</th></tr>
+    <tr><td><strong>Urinaria</strong></td><td>Sonda urinaria</td></tr>
+    <tr><td><strong>Sitio quirúrgico</strong></td><td>Herida</td></tr>
+    <tr><td><strong>Neumonía</strong></td><td>Ventilador mecánico</td></tr>
+    <tr><td><strong>Torrente sanguíneo</strong></td><td>Catéter venoso</td></tr>
+  </table>
+  <p>Sin detección a tiempo pueden llevar a <strong>sepsis</strong>, una respuesta grave del cuerpo que pone en riesgo la vida.</p>
+  <p class="clave"><strong>Papel de enfermería:</strong> vigilar signos de infección y dispositivos, cumplir aislamiento y asepsia, educar y documentar.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="n">3</span>Higiene de manos</h2>
+  <p>Es la medida más sencilla, barata y eficaz contra las infecciones. <strong>Los guantes no la sustituyen.</strong></p>
+
+  <h3>Los 5 momentos (OMS)</h3>
+  <figure class="dg">
+    <svg viewBox="0 0 360 410" role="img" aria-label="Los cinco momentos de higiene de manos alrededor del contacto con el paciente: dos antes y tres después">
+      <g font-size="15">
+        <text x="20" y="20" font-size="13" font-weight="700" style="fill:#00796f" letter-spacing="1">ANTES: protegen al paciente</text>
+        <circle cx="38" cy="52" r="15" fill="#00796f"/><text x="38" y="57" text-anchor="middle" style="fill:#fff" font-weight="700">1</text>
+        <text x="64" y="57">Antes de tocar al paciente</text>
+        <circle cx="38" cy="100" r="15" fill="#00796f"/><text x="38" y="105" text-anchor="middle" style="fill:#fff" font-weight="700">2</text>
+        <text x="64" y="105">Antes de tarea limpia o aséptica</text>
+        <rect x="20" y="132" width="320" height="52" rx="6" fill="#00b3a4" fill-opacity=".14" stroke="#00796f" stroke-dasharray="5 4"/>
+        <text x="180" y="156" text-anchor="middle" font-weight="700">Contacto con el paciente</text>
+        <text x="180" y="174" text-anchor="middle" font-size="13" class="t2">o procedimiento</text>
+        <text x="20" y="216" font-size="13" font-weight="700" style="fill:#00796f" letter-spacing="1">DESPUÉS: te protegen a ti</text>
+        <circle cx="38" cy="248" r="15" fill="#00796f"/><text x="38" y="253" text-anchor="middle" style="fill:#fff" font-weight="700">3</text>
+        <text x="64" y="253">Después de líquidos corporales</text>
+        <circle cx="38" cy="296" r="15" fill="#00796f"/><text x="38" y="301" text-anchor="middle" style="fill:#fff" font-weight="700">4</text>
+        <text x="64" y="301">Después de tocar al paciente</text>
+        <circle cx="38" cy="344" r="15" fill="#00796f"/><text x="38" y="349" text-anchor="middle" style="fill:#fff" font-weight="700">5</text>
+        <text x="64" y="349">Después de tocar su entorno</text>
+        <text x="64" y="369" font-size="13" class="t2">(barandal, monitor, bomba)</text>
+      </g>
+    </svg>
+    <figcaption>1 y 2 protegen al paciente; 3, 4 y 5 protegen al personal y al entorno.</figcaption>
+  </figure>
+  <ul>
+    <li>El momento 3 se hace aunque uses guantes.</li>
+    <li>El momento 5 se hace aunque no hayas tocado al paciente.</li>
+  </ul>
+
+  <h3>¿Alcohol o agua y jabón?</h3>
+  <figure class="dg">
+    <svg viewBox="0 0 360 300" role="img" aria-label="Decisión: si las manos tienen suciedad visible, fluidos o esporas se usa agua y jabón; si no, alcohol">
+      <defs><marker id="fl3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00796f"/></marker></defs>
+      <rect x="40" y="8" width="280" height="70" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/>
+      <g font-size="15" text-anchor="middle">
+        <text x="180" y="34" font-weight="700">¿Manos con suciedad visible,</text>
+        <text x="180" y="54" font-weight="700">fluidos o sospecha de esporas?</text>
+        <path d="M120 78L90 128" stroke="#00796f" stroke-width="2" marker-end="url(#fl3)"/>
+        <path d="M240 78L270 128" stroke="#00796f" stroke-width="2" marker-end="url(#fl3)"/>
+        <text x="86" y="108" font-size="14" font-weight="700" style="fill:#00796f">No</text>
+        <text x="276" y="108" font-size="14" font-weight="700" style="fill:#00796f">Sí</text>
+        <rect x="10" y="132" width="160" height="130" rx="6" fill="#00b3a4" fill-opacity=".14" stroke="#00796f" stroke-width="1.5"/>
+        <text x="90" y="162" font-weight="700">Fricción con alcohol</text>
+        <text x="90" y="186" font-size="14">20 a 30 segundos</text>
+        <text x="90" y="208" font-size="14" class="t2">frota hasta que se</text>
+        <text x="90" y="226" font-size="14" class="t2">seque sola</text>
+        <rect x="190" y="132" width="160" height="130" rx="6" fill="#00b3a4" fill-opacity=".14" stroke="#00796f" stroke-width="1.5"/>
+        <text x="270" y="162" font-weight="700">Agua y jabón</text>
+        <text x="270" y="186" font-size="14">40 a 60 segundos</text>
+        <text x="270" y="208" font-size="14" class="t2">seca con toalla</text>
+        <text x="270" y="226" font-size="14" class="t2">desechable</text>
+      </g>
+    </svg>
+  </figure>
+  <ul>
+    <li><strong>Antes:</strong> uñas cortas y sin esmalte; sin anillos, pulseras ni reloj.</li>
+    <li>Cierra el grifo con la misma toalla desechable.</li>
+    <li>Zonas que más se olvidan: pulgares, entre los dedos, bordes y puntas de los dedos.</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="n">4</span>Somatometría e IMC</h2>
+  <p>La <strong>somatometría</strong> mide el cuerpo con técnicas estandarizadas (peso, talla, perímetros). La <strong>antropometría</strong> la incluye y la amplía: también ve proporciones y distribución de grasa y músculo.</p>
+  <p class="clave">Un dato aislado no basta: se compara en el tiempo y con el resto de la valoración.</p>
+
+  <h3>Instrumentos</h3>
+  <table>
+    <tr><th>Instrumento</th><th>Mide</th></tr>
+    <tr><td><strong>Báscula</strong></td><td>Peso (marcar cero antes)</td></tr>
+    <tr><td><strong>Estadímetro</strong></td><td>Talla de pie</td></tr>
+    <tr><td><strong>Infantómetro</strong></td><td>Longitud del lactante, acostado</td></tr>
+    <tr><td><strong>Cinta antropométrica</strong></td><td>Perímetros (cintura, cadera, brazo)</td></tr>
+    <tr><td><strong>Plicómetro</strong></td><td>Pliegues cutáneos (% de grasa)</td></tr>
+  </table>
+  <ul>
+    <li>Explica el procedimiento, cuida la privacidad y usa equipo calibrado.</li>
+    <li>Ropa ligera y sin calzado. Registra de inmediato.</li>
+    <li>Mínimo 2 mediciones; si varían, se promedian.</li>
+  </ul>
+
+  <h3>Índice de masa corporal</h3>
+  <p class="clave"><strong>IMC = peso (kg) ÷ talla (m)²</strong><br>Ejemplo: 70 kg y 1.75 m → 70 ÷ 3.06 = 22.9</p>
+  <figure class="dg">
+    <svg viewBox="0 0 360 100" role="img" aria-label="Escala del IMC: bajo peso menor de 18.5, adecuado 18.5 a 24.9, sobrepeso 25 a 29.9 y obesidad desde 30">
+      <g stroke="#00796f" stroke-width="1.5">
+        <rect x="10" y="20" width="85" height="44" fill="#fff"/>
+        <rect x="95" y="20" width="85" height="44" fill="#00b3a4" fill-opacity=".3"/>
+        <rect x="180" y="20" width="85" height="44" fill="#fff"/>
+        <rect x="265" y="20" width="85" height="44" fill="#fff"/>
+      </g>
+      <g font-size="13" text-anchor="middle">
+        <text x="52" y="46" font-weight="700">Bajo peso</text>
+        <text x="137" y="46" font-weight="700">Adecuado</text>
+        <text x="222" y="46" font-weight="700">Sobrepeso</text>
+        <text x="307" y="46" font-weight="700">Obesidad</text>
+        <text x="95" y="82" class="t2">18.5</text>
+        <text x="180" y="82" class="t2">25</text>
+        <text x="265" y="82" class="t2">30</text>
+      </g>
+    </svg>
+  </figure>
+  <ul>
+    <li>No distingue músculo de grasa: una persona muy musculosa puede salir “alta”.</li>
+    <li>La talla va en metros, no en centímetros.</li>
+    <li>Complementos: perímetro de cintura (grasa abdominal) e índice cintura-cadera.</li>
+  </ul>
+
+  <h3>Somatotipos</h3>
+  <p>Describen la <strong>forma general del cuerpo</strong>. No son un diagnóstico y casi nadie es “puro”: la mayoría es una mezcla.</p>
+
+  <div class="persona">
+    <svg viewBox="0 0 130 150" role="img" aria-label="Retrato ilustrado de William H. Sheldon, con lentes, saco y una cinta métrica al cuello">
+      <circle cx="65" cy="75" r="68" fill="#efe9d8"/>
+      <path d="M12 140C16 112 40 104 65 104C90 104 114 112 118 140A68 68 0 0 1 12 140Z" fill="#3b4a5a"/>
+      <path d="M52 104L65 128L78 104Z" fill="#fff"/>
+      <path d="M62 112H68L70 132L65 138L60 132Z" fill="#00796f"/>
+      <rect x="57" y="88" width="16" height="18" rx="4" fill="#d9ae88"/>
+      <ellipse cx="65" cy="64" rx="26" ry="30" fill="#e8bf9b"/>
+      <path d="M39 58C38 36 54 30 65 30C78 30 93 36 91 58C86 48 78 44 65 44C52 44 44 48 39 58Z" fill="#8a8a8a"/>
+      <circle cx="55" cy="64" r="8" fill="none" stroke="#2a2a2a" stroke-width="2"/>
+      <circle cx="75" cy="64" r="8" fill="none" stroke="#2a2a2a" stroke-width="2"/>
+      <path d="M63 64H67" stroke="#2a2a2a" stroke-width="2"/>
+      <circle cx="55" cy="64" r="2" fill="#2a2a2a"/><circle cx="75" cy="64" r="2" fill="#2a2a2a"/>
+      <path d="M58 80Q65 85 72 80" fill="none" stroke="#8a4b3a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M44 104Q65 124 86 104" fill="none" stroke="#e6c46a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M50 108Q65 119 80 108" fill="none" stroke="#7a6a2a" stroke-width="1.5" stroke-dasharray="1 5"/>
+    </svg>
+    <div>
+      <p class="nom">William H. Sheldon</p>
+      <p class="ep">Psicólogo estadounidense, 1898-1977</p>
+      <p>Propuso clasificar el cuerpo en tres somatotipos.</p>
+    </div>
+  </div>
+
+  <figure class="dg">
+    <svg viewBox="0 0 360 230" role="img" aria-label="Tres siluetas: ectomorfo delgado, mesomorfo atlético y endomorfo redondeado">
+      <g fill="#00b3a4" stroke="#00796f" stroke-width="1.8">
+        <!-- ecto -->
+        <circle cx="60" cy="34" r="13" fill="#fff"/>
+        <rect x="52" y="50" width="16" height="78" rx="7" fill="#00b3a4" fill-opacity=".2"/>
+        <path d="M52 56L38 112M68 56L82 112M56 128L50 190M64 128L70 190" fill="none" stroke-linecap="round"/>
+        <!-- meso -->
+        <circle cx="180" cy="34" r="14" fill="#fff"/>
+        <path d="M150 54L210 54L198 100L192 130L168 130L162 100Z" fill="#00b3a4" fill-opacity=".2"/>
+        <path d="M150 58L132 112M210 58L228 112M170 130L166 190M190 130L194 190" fill="none" stroke-width="5" stroke-linecap="round"/>
+        <!-- endo -->
+        <circle cx="300" cy="34" r="14" fill="#fff"/>
+        <ellipse cx="300" cy="94" rx="32" ry="44" fill="#00b3a4" fill-opacity=".2"/>
+        <path d="M274 64L254 112M326 64L346 112M288 136L284 190M312 136L316 190" fill="none" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g font-size="15" text-anchor="middle">
+        <text x="60" y="212" font-weight="700">Ectomorfo</text>
+        <text x="180" y="212" font-weight="700">Mesomorfo</text>
+        <text x="300" y="212" font-weight="700">Endomorfo</text>
+      </g>
+    </svg>
+  </figure>
+  <table>
+    <tr><th>Somatotipo</th><th>Cuerpo</th><th>Metabolismo</th></tr>
+    <tr><td><strong>Ecto</strong></td><td>Delgado, poco músculo</td><td>Rápido</td></tr>
+    <tr><td><strong>Meso</strong></td><td>Atlético, mucho músculo</td><td>Equilibrado</td></tr>
+    <tr><td><strong>Endo</strong></td><td>Redondeado, más grasa</td><td>Lento</td></tr>
+  </table>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="n">5</span>Signos vitales: visión general</h2>
+  <p>Muestran cómo trabajan los sistemas principales y si el cuerpo mantiene el equilibrio (homeostasis). Son cinco:</p>
+  <table>
+    <tr><th>Signo</th><th>Revisa</th><th>Instrumento</th></tr>
+    <tr><td><strong>Tensión arterial</strong></td><td>Cardiovascular</td><td>Esfigmomanómetro y estetoscopio</td></tr>
+    <tr><td><strong>Frecuencia cardiaca</strong></td><td>Cardiovascular</td><td>Reloj con segundero</td></tr>
+    <tr><td><strong>Frecuencia respiratoria</strong></td><td>Respiratorio</td><td>Reloj con segundero</td></tr>
+    <tr><td><strong>Temperatura</strong></td><td>Termorregulación</td><td>Termómetro</td></tr>
+    <tr><td><strong>SpO₂</strong></td><td>Oxigenación</td><td>Oxímetro de pulso</td></tr>
+  </table>
+  <ul>
+    <li>Al ingreso dan la <strong>línea basal</strong>, para comparar después.</li>
+    <li>Se interpretan <strong>juntos</strong> y según la etapa de vida; un valor aislado casi nunca basta.</li>
+    <li>Los modifican la edad, el ejercicio, el dolor, las emociones y algunos medicamentos.</li>
+    <li>Color de piel: <strong>cianosis</strong> (azulada) sugiere falta de oxígeno; <strong>palidez</strong>, poca circulación; <strong>ictericia</strong> (amarilla), problema hepático.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2><span class="n">6</span>Tensión arterial</h2>
+  <p>Es la fuerza de la sangre contra las paredes de las arterias. Se mide en <strong>mmHg</strong> y salen dos números:</p>
+  <ul>
+    <li><strong>Sistólica:</strong> la máxima, cuando el corazón se contrae.</li>
+    <li><strong>Diastólica:</strong> la mínima, cuando se relaja y se llena.</li>
+  </ul>
+  <p>En el adulto, lo óptimo es menos de <strong>120/80</strong>. La hipertensión se confirma con <strong>varias mediciones</strong>, nunca con una sola.</p>
+
+  <h3>Ruidos de Korotkoff</h3>
+  <p>Al desinflar el brazalete con el estetoscopio sobre la arteria braquial:</p>
+  <figure class="dg">
+    <svg viewBox="0 0 360 240" role="img" aria-label="Al bajar la presión del brazalete, el primer ruido (fase 1) marca la sistólica y la desaparición de los ruidos (fase 5) marca la diastólica">
+      <path d="M40 20V200H340" fill="none" stroke="#5b6270" stroke-width="1.5"/>
+      <rect x="130" y="20" width="130" height="180" fill="#00b3a4" fill-opacity=".14"/>
+      <path d="M40 40L340 190" stroke="#00796f" stroke-width="2.5" fill="none"/>
+      <path d="M130 85V200M260 150V200" stroke="#00796f" stroke-dasharray="4 4"/>
+      <circle cx="130" cy="85" r="6" fill="#00796f"/><circle cx="260" cy="150" r="6" fill="#00796f"/>
+      <g font-size="14">
+        <text x="12" y="16" font-size="13" class="t2">presión del brazalete</text>
+        <text x="195" y="42" text-anchor="middle" font-size="13">se oyen ruidos</text>
+        <text x="195" y="60" text-anchor="middle" font-size="13">(fases 2, 3 y 4)</text>
+        <text x="122" y="112" text-anchor="end" font-weight="700">Fase 1</text>
+        <text x="122" y="130" text-anchor="end" font-size="13">primer ruido</text>
+        <text x="268" y="116" font-weight="700">Fase 5</text>
+        <text x="268" y="134" font-size="13">desaparecen</text>
+        <text x="130" y="220" text-anchor="middle" font-weight="700" style="fill:#00796f">SISTÓLICA</text>
+        <text x="260" y="220" text-anchor="middle" font-weight="700" style="fill:#00796f">DIASTÓLICA</text>
+        <text x="190" y="236" text-anchor="middle" font-size="12" class="t2">tiempo, mientras el brazalete se desinfla</text>
+      </g>
+    </svg>
+  </figure>
+
+  <h3>Técnica correcta</h3>
+  <ul>
+    <li>Paciente en reposo unos minutos; sin hablar ni cruzar las piernas.</li>
+    <li>Brazo apoyado a la altura del corazón.</li>
+    <li>Brazalete del tamaño adecuado y equipo calibrado.</li>
+    <li>Si la cifra sale anormal, repite antes de interpretar.</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2><span class="n">7</span>FC, FR, temperatura y SpO₂</h2>
+
+  <h3>Frecuencia cardiaca (FC)</h3>
+  <ul>
+    <li>Latidos por minuto (lpm). El ritmo nace en el <strong>nódulo sinoauricular</strong>.</li>
+    <li>Pulso <strong>radial</strong> en la rutina; <strong>carotídeo</strong> en emergencias.</li>
+    <li>Cuenta un minuto completo y anota ritmo e intensidad.</li>
+    <li>Por debajo del rango: bradicardia. Por encima: taquicardia.</li>
+  </ul>
+
+  <h3>Frecuencia respiratoria (FR)</h3>
+  <ul>
+    <li>Ciclos por minuto (rpm): una inspiración más una espiración.</li>
+    <li>Cuéntala sin avisar al paciente, porque si lo sabe puede controlarla.</li>
+    <li>Es a menudo el <strong>primer signo de deterioro</strong>: nunca se omite.</li>
+  </ul>
+
+  <h3>Temperatura</h3>
+  <ul>
+    <li>Equilibrio entre el calor que se produce y el que se pierde; lo regula el <strong>hipotálamo</strong>.</li>
+    <li><strong>Hipertermia</strong>: por encima de lo normal. <strong>Hipotermia</strong>: por debajo.</li>
+    <li>Usa siempre la misma técnica para poder comparar.</li>
+  </ul>
+
+  <h3>Saturación de oxígeno (SpO₂)</h3>
+  <ul>
+    <li>Porcentaje de hemoglobina que lleva oxígeno; se mide con <strong>oxímetro de pulso</strong>, casi siempre en el dedo.</li>
+    <li>La alteran el movimiento, el esmalte oscuro, las uñas artificiales, el frío y el sensor mal puesto.</li>
+    <li>Una baja sostenida pide valoración inmediata.</li>
+  </ul>
+
+  <h3>Valores normales por etapa</h3>
+  <table>
+    <tr><th>Grupo</th><th>FC (lpm)</th><th>FR (rpm)</th><th>Temp. (°C)</th></tr>
+    <tr><td><strong>Neonato</strong></td><td>100-160</td><td>30-60</td><td>36.5-37.5</td></tr>
+    <tr><td><strong>Niño</strong></td><td>baja de 130 a 80 con los años</td><td>baja de 30 a 18</td><td>36.5-37.8</td></tr>
+    <tr><td><strong>Adulto</strong></td><td>60-100</td><td>12-20</td><td>36.5-37.5</td></tr>
+    <tr><td><strong>Adulto mayor</strong></td><td>60-100</td><td>12-20</td><td>36.0-37.2</td></tr>
+  </table>
+  <ul>
+    <li>SpO₂ normal: <strong>95 % o más</strong> (en el adulto mayor, hasta 93 a 95 %).</li>
+    <li>Con la edad, FC y FR bajan y la tensión sube.</li>
+    <li>El adulto mayor con infección grave <strong>puede no tener fiebre</strong>.</li>
+    <li>Al niño, primero se cuenta la FR observándolo y al final lo que requiere tocarlo; explica y apóyate en los padres.</li>
+  </ul>
+</section>
+
+<section id="repaso-sec">
+  <h2>Repaso</h2>
+  <div id="repaso"></div>
+</section>
+
+</main>
+<script src="js/comun.js" data-inicio="index.html"></script>
+<script src="js/fundamentos.js"></script>
+</body>
+</html>

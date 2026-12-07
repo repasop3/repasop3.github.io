@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inmunología: innata, adaptativa, anticuerpos y vacunas</title>
+<link rel="stylesheet" href="css/comun.css">
+<link rel="stylesheet" href="css/inmuno.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Sistema inmunológico</h1>
+<p>Lo clave: innata y adaptativa, anticuerpos, memoria, vacunas y VIH.</p>
+<nav class="indice" aria-label="Índice">
+<ol>
+<li><a href="#que-es">Qué hace</a></li>
+<li><a href="#innata">Inmunidad innata</a></li>
+<li><a href="#adaptativa">Inmunidad adaptativa</a></li>
+<li><a href="#anticuerpos">Anticuerpos</a></li>
+<li><a href="#memoria">Memoria</a></li>
+<li><a href="#vacunas">Vacunas</a></li>
+<li><a href="#vih">VIH y CD4</a></li>
+<li><a href="#repaso-sec">Repaso</a></li>
+</ol>
+</nav>
+</header>
+
+<section id="que-es">
+<h2><span>1</span>Qué hace</h2>
+<p>El sistema inmune distingue lo propio de lo extraño y defiende al cuerpo de microbios (bacterias, virus, hongos, parásitos). Lo que reconoce como extraño se llama <b>antígeno</b>.</p>
+<p>Tiene dos equipos que trabajan juntos:</p>
+<table>
+<tr><th></th><th>Innata</th><th>Adaptativa</th></tr>
+<tr><td>Velocidad</td><td>Rápida (horas)</td><td>Lenta (días)</td></tr>
+<tr><td>Especificidad</td><td>General</td><td>Específica</td></tr>
+<tr><td>Memoria</td><td>No</td><td>Sí</td></tr>
+<tr><td>Células</td><td>Neutrófilos, macrófagos, NK, mastocitos</td><td>Linfocitos T y B</td></tr>
+</table>
+<p><b>Órganos primarios</b> (maduran las células): médula ósea y timo. <b>Secundarios</b> (se activan): ganglios, bazo, amígdalas y placas de Peyer.</p>
+<figure>
+<svg viewBox="0 0 480 250" role="img" aria-labelledby="i1t">
+<title id="i1t">La inmunidad innata responde en horas y la adaptativa tarda días en alcanzar su máximo</title>
+<line x1="40" y1="200" x2="470" y2="200" stroke="#1f2430" stroke-width="2"/>
+<line x1="40" y1="200" x2="40" y2="20" stroke="#1f2430" stroke-width="2"/>
+<text class="t m" x="44" y="16">Fuerza de la respuesta</text>
+<text class="t m" x="470" y="244" text-anchor="end">Tiempo desde la infección</text>
+<path d="M40 200 C70 200 80 90 130 90 L300 90 C360 90 380 150 440 170" fill="none" stroke="#ffb400" stroke-width="5"/>
+<path d="M40 200 L170 200 C240 200 250 40 320 40 L440 40" fill="none" stroke="#ff3d81" stroke-width="5"/>
+<text class="t b" x="140" y="76" fill="#1f2430">Innata</text>
+<text class="t b" x="330" y="30">Adaptativa</text>
+<text class="t m" x="88" y="218" text-anchor="middle">horas</text>
+<text class="t m" x="290" y="218" text-anchor="middle">días</text>
+</svg>
+<figcaption>La innata llega primero; la adaptativa tarda, pero es más fuerte.</figcaption>
+</figure>
+</section>
+
+<section id="innata">
+<h2><span>2</span>Inmunidad innata</h2>
+<p>Es la primera respuesta. Es igual para cualquier microbio y no deja memoria.</p>
+<ul>
+<li><b>Barreras:</b> piel, mucosas y moco.</li>
+<li><b>Fagocitos:</b> neutrófilos (los primeros en llegar) y macrófagos «se comen» al microbio.</li>
+<li><b>NK (asesinas naturales):</b> matan células infectadas por virus.</li>
+<li><b>Complemento:</b> proteínas de la sangre que causan lisis del microbio e inflamación. Lo activan muy bien IgM e IgG.</li>
+</ul>
+<h3>Inflamación aguda</h3>
+<p>Cinco signos: <b>rubor, calor, tumor, dolor</b> y pérdida de función. Los vasos se dilatan (rubor y calor) y se vuelven permeables (tumor), y dejan pasar células de defensa al tejido dañado. Llegan primero los neutrófilos y después los monocitos y macrófagos. Los leucocitos salen del vaso en 3 pasos: <b>marginación, adhesión y transmigración</b>.</p>
+<div class="persona">
+<svg viewBox="0 0 130 170" role="img" aria-label="Retrato estilizado de Ilya Mechnikov con microscopio">
+<path d="M8 170 C8 140 38 128 65 128 C92 128 122 140 122 170Z" fill="#fff" stroke="#1f2430" stroke-width="2"/>
+<path d="M52 128 L65 150 L78 128" fill="none" stroke="#1f2430" stroke-width="2"/>
+<ellipse cx="65" cy="62" rx="27" ry="31" fill="#f1c9a5" stroke="#1f2430" stroke-width="2"/>
+<path d="M38 52 C38 24 92 24 92 52 C84 40 46 40 38 52Z" fill="#d8d4c8" stroke="#1f2430" stroke-width="2"/>
+<path d="M40 74 C42 118 88 118 90 74 C82 92 48 92 40 74Z" fill="#ece9e0" stroke="#1f2430" stroke-width="2"/>
+<circle cx="55" cy="58" r="8" fill="none" stroke="#1f2430" stroke-width="2"/><circle cx="75" cy="58" r="8" fill="none" stroke="#1f2430" stroke-width="2"/><line x1="63" y1="58" x2="67" y2="58" stroke="#1f2430" stroke-width="2"/>
+<circle cx="55" cy="58" r="2" fill="#1f2430"/><circle cx="75" cy="58" r="2" fill="#1f2430"/>
+<path d="M58 80 Q65 85 72 80" fill="none" stroke="#1f2430" stroke-width="2"/>
+<g transform="translate(94 112)" stroke="#1f2430" stroke-width="2"><rect x="0" y="52" width="26" height="5" fill="#1f2430"/><rect x="10" y="12" width="7" height="38" fill="#ff3d81" transform="rotate(-25 13 31)"/><rect x="2" y="2" width="9" height="14" fill="#ff3d81" transform="rotate(-25 6 9)"/></g>
+</svg>
+<div>
+<p class="n">Ilya Mechnikov</p>
+<p class="a">1845–1916 · Premio Nobel 1908</p>
+<p>Descubrió la <b>fagocitosis</b>: células que se comen a los microbios.</p>
+</div>
+</div>
+</section>
+
+<section id="adaptativa">
+<h2><span>3</span>Inmunidad adaptativa</h2>
+<p>Es específica: reconoce un antígeno concreto y lo recuerda. La hacen los <b>linfocitos</b>.</p>
+<ul>
+<li><b>Linfocito B:</b> madura en la médula ósea. Se convierte en plasmocito y fabrica anticuerpos.</li>
+<li><b>Linfocito T:</b> madura en el timo.
+<ul>
+<li><b>CD4 (cooperador):</b> coordina la respuesta; reconoce MHC II.</li>
+<li><b>CD8 (citotóxico):</b> mata células infectadas; reconoce MHC I.</li>
+<li><b>Treg (reguladores):</b> frenan la respuesta.</li>
+</ul></li>
+</ul>
+<p class="nota">Regla del 8: CD4 × 2 = 8 (MHC II) y CD8 × 1 = 8 (MHC I). La célula presentadora (dendrítica o macrófago) muestra el antígeno al CD4 por MHC II; el CD8 no presenta, mata.</p>
+<figure>
+<svg viewBox="0 0 480 400" role="img" aria-labelledby="i2t">
+<title id="i2t">Activación de la respuesta adaptativa en cuatro pasos</title>
+<defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2430"/></marker></defs>
+<rect x="80" y="4" width="320" height="52" fill="#fff" stroke="#1f2430"/>
+<text class="t" x="240" y="26" text-anchor="middle">1 · Un macrófago o célula dendrítica</text><text class="t" x="240" y="46" text-anchor="middle">presenta el antígeno</text>
+<line x1="240" y1="56" x2="240" y2="86" stroke="#1f2430" stroke-width="2" marker-end="url(#f)"/>
+<rect x="80" y="90" width="320" height="52" fill="#fff" stroke="#1f2430"/>
+<text class="t" x="240" y="112" text-anchor="middle">2 · El linfocito T CD4 se activa</text><text class="t" x="240" y="132" text-anchor="middle">y coordina</text>
+<line x1="170" y1="142" x2="120" y2="186" stroke="#1f2430" stroke-width="2" marker-end="url(#f)"/>
+<line x1="310" y1="142" x2="360" y2="186" stroke="#1f2430" stroke-width="2" marker-end="url(#f)"/>
+<rect x="10" y="190" width="220" height="86" fill="#fff" stroke="#ff3d81" stroke-width="2"/>
+<text class="t b" x="120" y="214" text-anchor="middle">3a · Linfocito B</text><text class="t" x="120" y="238" text-anchor="middle">→ plasmocito</text><text class="t" x="120" y="260" text-anchor="middle">fabrica anticuerpos</text>
+<rect x="250" y="190" width="220" height="86" fill="#fff" stroke="#ff3d81" stroke-width="2"/>
+<text class="t b" x="360" y="214" text-anchor="middle">3b · Linfocito T CD8</text><text class="t" x="360" y="238" text-anchor="middle">mata células</text><text class="t" x="360" y="260" text-anchor="middle">infectadas</text>
+<line x1="120" y1="276" x2="190" y2="318" stroke="#1f2430" stroke-width="2" marker-end="url(#f)"/>
+<line x1="360" y1="276" x2="290" y2="318" stroke="#1f2430" stroke-width="2" marker-end="url(#f)"/>
+<rect x="80" y="322" width="320" height="64" fill="#ff3d81"/>
+<text class="t w" x="240" y="348" text-anchor="middle">4 · Quedan células de memoria</text><text class="t w" x="240" y="370" text-anchor="middle">para la próxima vez</text>
+</svg>
+</figure>
+</section>
+
+<section id="anticuerpos">
+<h2><span>4</span>Anticuerpos</h2>
+<p>Los anticuerpos (inmunoglobulinas) tienen forma de «Y». Las puntas (Fab) se unen al antígeno; el tallo (Fc) define la clase y avisa a otras células. Sirven para neutralizar, marcar al microbio para que lo fagociten (opsonización) y activar el complemento.</p>
+<figure>
+<svg viewBox="0 0 480 280" role="img" aria-labelledby="i3t">
+<title id="i3t">Anticuerpo en forma de Y con dos sitios de unión al antígeno</title>
+<path d="M240 250 L240 150 L150 60" fill="none" stroke="#ff3d81" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 150 L330 60" fill="none" stroke="#ff3d81" stroke-width="16" stroke-linecap="round"/>
+<polygon points="110,20 140,20 125,46" fill="#1f2430"/>
+<polygon points="340,20 370,20 355,46" fill="#1f2430"/>
+<text class="t b" x="110" y="12">Antígeno</text>
+<text class="t b" x="330" y="12">Antígeno</text>
+<line x1="260" y1="210" x2="330" y2="210" stroke="#1f2430"/>
+<text class="t" x="338" y="205">Tallo (Fc):</text><text class="t" x="338" y="226">avisa a otras</text><text class="t" x="338" y="247">células</text>
+<line x1="190" y1="104" x2="100" y2="178" stroke="#1f2430"/>
+<text class="t" x="6" y="198">Puntas (Fab):</text><text class="t" x="6" y="219">se unen al</text><text class="t" x="6" y="240">antígeno</text>
+</svg>
+</figure>
+<table>
+<tr><th>Tipo</th><th>Clave para recordar</th></tr>
+<tr><td>IgG</td><td>La más abundante; cruza la placenta y domina la respuesta secundaria</td></tr>
+<tr><td>IgA</td><td>En mucosas, saliva, lágrimas, calostro y leche materna</td></tr>
+<tr><td>IgM</td><td>La primera en aparecer en una infección; activa muy bien el complemento</td></tr>
+<tr><td>IgE</td><td>Alergias y parásitos</td></tr>
+<tr><td>IgD</td><td>Receptor de la célula B virgen</td></tr>
+</table>
+<ul>
+<li>De más a menos abundante: <b>GAMED</b> (G, A, M, E, D).</li>
+<li>IgM positiva con IgG negativa = infección reciente; IgG positiva = infección pasada o vacunado.</li>
+<li>La misma célula B empieza con IgM y con ayuda del CD4 cambia a IgG (o IgA/IgE) sin cambiar su especificidad.</li>
+</ul>
+</section>
+
+<section id="memoria">
+<h2><span>5</span>Memoria</h2>
+<p>La primera vez que el cuerpo ve un antígeno, la respuesta es lenta (<b>1-2 semanas</b>), pequeña y predomina la <b>IgM</b>. La segunda vez es <b>más rápida (2-3 días) y más fuerte</b>, predomina la <b>IgG</b>, gracias a las células de memoria.</p>
+<figure>
+<svg viewBox="0 0 480 260" role="img" aria-labelledby="i4t">
+<title id="i4t">Respuesta primaria lenta y baja, respuesta secundaria rápida y alta</title>
+<line x1="40" y1="220" x2="470" y2="220" stroke="#1f2430" stroke-width="2"/>
+<line x1="40" y1="220" x2="40" y2="20" stroke="#1f2430" stroke-width="2"/>
+<text class="t m" x="44" y="16">Anticuerpos</text>
+<text class="t m" x="470" y="244" text-anchor="end">Tiempo</text>
+<path d="M60 220 L100 220 C130 220 140 150 170 150 C200 150 210 220 240 220" fill="none" stroke="#ffb400" stroke-width="5"/>
+<path d="M240 220 L255 220 C275 220 280 40 320 40 C360 40 380 190 440 214" fill="none" stroke="#ff3d81" stroke-width="5"/>
+<text class="t b" x="168" y="140" text-anchor="middle">1.ª vez</text>
+<text class="t b" x="322" y="30" text-anchor="middle">2.ª vez</text>
+<line x1="100" y1="228" x2="100" y2="238" stroke="#1f2430"/><text class="t m" x="100" y="254" text-anchor="middle">1.er contacto</text>
+<line x1="248" y1="228" x2="248" y2="238" stroke="#1f2430"/><text class="t m" x="300" y="254" text-anchor="middle">2.º contacto</text>
+</svg>
+</figure>
+<p class="nota">Esta memoria es la razón por la que funcionan las vacunas.</p>
+</section>
+
+<section id="vacunas">
+<h2><span>6</span>Vacunas</h2>
+<p>Una vacuna enseña al cuerpo a reconocer un microbio sin causar la enfermedad. Se forman anticuerpos y células de memoria.</p>
+<div class="persona">
+<svg viewBox="0 0 130 170" role="img" aria-label="Retrato estilizado de Edward Jenner con un frasco de vacuna">
+<path d="M10 170 C10 140 40 126 65 126 C90 126 120 140 120 170Z" fill="#2c3e66" stroke="#1f2430" stroke-width="2"/>
+<path d="M52 126 L65 150 L78 126Z" fill="#fff" stroke="#1f2430" stroke-width="2"/>
+<ellipse cx="65" cy="66" rx="25" ry="30" fill="#f1c9a5" stroke="#1f2430" stroke-width="2"/>
+<path d="M38 66 C30 20 100 20 92 66 C90 46 82 38 65 38 C48 38 40 46 38 66Z" fill="#e9e6df" stroke="#1f2430" stroke-width="2"/>
+<circle cx="34" cy="76" r="8" fill="#e9e6df" stroke="#1f2430" stroke-width="2"/><circle cx="96" cy="76" r="8" fill="#e9e6df" stroke="#1f2430" stroke-width="2"/>
+<circle cx="55" cy="64" r="2.5" fill="#1f2430"/><circle cx="75" cy="64" r="2.5" fill="#1f2430"/>
+<path d="M58 84 Q65 89 72 84" fill="none" stroke="#1f2430" stroke-width="2"/>
+<g transform="translate(88 118)"><rect x="0" y="6" width="18" height="30" rx="3" fill="#fff" stroke="#1f2430" stroke-width="2"/><rect x="0" y="22" width="18" height="14" fill="#ff3d81"/><rect x="3" y="0" width="12" height="8" fill="#1f2430"/></g>
+</svg>
+<div>
+<p class="n">Edward Jenner</p>
+<p class="a">1749–1823 · Inglaterra, 1796</p>
+<p>Creó la primera <b>vacuna</b> (contra la viruela) con material de la viruela de las vacas.</p>
+</div>
+</div>
+<table>
+<tr><th>Tipo</th><th>Cómo se obtiene</th><th>Dura</th></tr>
+<tr><td>Activa natural</td><td>Padeciendo la infección</td><td>Larga</td></tr>
+<tr><td>Activa artificial</td><td>Vacuna</td><td>Larga</td></tr>
+<tr><td>Pasiva natural</td><td>Anticuerpos de la madre (placenta, leche)</td><td>Corta</td></tr>
+<tr><td>Pasiva artificial</td><td>Se aplican anticuerpos ya hechos (suero o inmunoglobulina)</td><td>Corta</td></tr>
+</table>
+<ul>
+<li>En la <b>activa</b> el cuerpo fabrica sus anticuerpos y crea memoria.</li>
+<li>En la <b>pasiva</b> los anticuerpos vienen de fuera: protegen rápido, pero no dejan memoria.</li>
+</ul>
+<table>
+<tr><th>Vacuna</th><th>Qué contiene</th><th>Ejemplos</th></tr>
+<tr><td>Atenuada (viva)</td><td>Microbio vivo debilitado</td><td>BCG, SRP, varicela, rotavirus</td></tr>
+<tr><td>Inactivada</td><td>Microbio muerto</td><td>Polio inyectable, hepatitis A, influenza</td></tr>
+<tr><td>Toxoide</td><td>Toxina inactivada</td><td>Tétanos y difteria (Td cada 10 años)</td></tr>
+<tr><td>Subunidades</td><td>Fragmentos del antígeno</td><td>Hepatitis B, VPH</td></tr>
+</table>
+<ul>
+<li>Las <b>vivas</b> son fuertes y duraderas, pero están <b>contraindicadas en embarazo e inmunodeprimidos</b>.</li>
+<li>Los <b>refuerzos</b> reactivan la memoria; los anticuerpos bajan con el tiempo.</li>
+<li>Cadena de frío: <b>2-8 °C</b>; las inactivadas nunca se congelan.</li>
+<li>Inmunidad de rebaño: si muchos están inmunes, se protege a quienes no pueden vacunarse (sarampión, cerca de 95 %).</li>
+</ul>
+</section>
+
+<section id="vih">
+<h2><span>7</span>VIH y CD4</h2>
+<p>El VIH es un retrovirus que infecta y destruye los linfocitos T <b>CD4</b>, que son los que coordinan la defensa. Con menos CD4, el cuerpo se defiende mal.</p>
+<table>
+<tr><th>CD4 (células/mm³)</th><th>Situación</th></tr>
+<tr><td>500–1 500</td><td>Valor normal</td></tr>
+<tr><td>Menos de 500</td><td>Defensa disminuida</td></tr>
+<tr><td>Menos de 200</td><td>SIDA (o infecciones oportunistas): riesgo alto</td></tr>
+</table>
+<ul>
+<li>Profilaxis según CD4: <b>menos de 200</b> neumonía por Pneumocystis, <b>menos de 100</b> toxoplasmosis, <b>menos de 50</b> MAC. Con CD4 de 80 corresponden las dos primeras.</li>
+<li>Se transmite por vía <b>sexual, sangre y vertical</b> (embarazo, parto, lactancia). No se transmite por abrazo, beso, saliva, mosquitos ni compartir cubiertos o baño.</li>
+<li>Fases: <b>aguda</b> (parecida a gripe, carga viral muy alta), <b>latencia</b> (años sin síntomas) y <b>SIDA</b>. Oportunistas: Pneumocystis, tuberculosis, Candida, Toxoplasma, sarcoma de Kaposi.</li>
+<li>El tratamiento antirretroviral baja la carga viral y permite que los CD4 se recuperen. «Indetectable» (menos de unas 50 copias/mL) significa que el tratamiento funciona, <b>no que se curó</b>: no se suspende ni el tratamiento ni el seguimiento de CD4.</li>
+</ul>
+</section>
+
+<section id="repaso-sec">
+<h2><span>8</span>Repaso</h2>
+<div id="repaso"></div>
+</section>
+</div>
+<script src="js/comun.js" data-inicio="index.html"></script>
+<script src="js/inmuno.js"></script>
+</body>
+</html>

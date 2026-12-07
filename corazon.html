@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El corazón · Anatomía y Fisiología · Parcial 3</title>
+<link rel="stylesheet" href="css/corazon-simple.css">
+<link rel="stylesheet" href="css/corazon3d.css">
+<link rel="stylesheet" href="css/comun.css">
+</head>
+<body class="corazon">
+<main id="main">
+<header class="cab-pag">
+  <p class="etq">Anatomía y fisiología</p>
+  <h1>El corazón</h1>
+  <p class="lead">Una bomba doble: el lado derecho manda la sangre a los pulmones y el izquierdo al resto del cuerpo.</p>
+</header>
+
+<nav class="indice" aria-label="Secciones">
+  <a href="#camaras">1 Cámaras</a>
+  <a href="#valvulas">2 Válvulas</a>
+  <a href="#circulacion">3 Circulación</a>
+  <a href="#conduccion">4 Conducción</a>
+  <a href="#ciclo">5 Ciclo cardíaco</a>
+  <a href="#ruidos">6 Ruidos</a>
+  <a href="#gasto">7 Gasto cardíaco</a>
+  <a href="#presion">8 Presión arterial</a>
+  <a href="#repaso-sec">Repaso</a>
+  <a href="ecg.html">Siguiente: ECG</a>
+</nav>
+
+<section id="camaras">
+  <h2><small>1</small>Las cuatro cámaras</h2>
+  <ul>
+    <li><strong>Aurículas</strong> (arriba): reciben la sangre.</li>
+    <li><strong>Ventrículos</strong> (abajo): la expulsan.</li>
+    <li>El <strong>tabique</strong> separa derecha e izquierda: las sangres no se mezclan.</li>
+    <li>El <strong>ventrículo izquierdo</strong> tiene la pared más gruesa (unos 10-12 mm), porque empuja la sangre a todo el cuerpo.</li>
+  </ul>
+  <figure>
+    <svg viewBox="0 0 660 460" role="img" aria-labelledby="t1 d1">
+      <title id="t1">Las cuatro cámaras del corazón</title>
+      <desc id="d1">Vista de frente. Venas cavas entran a la aurícula derecha, que pasa por la tricúspide al ventrículo derecho, que sale por la arteria pulmonar. Las venas pulmonares entran a la aurícula izquierda, que pasa por la mitral al ventrículo izquierdo, que sale por la aorta.</desc>
+      <defs>
+        <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5fb8"/></marker>
+        <marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c43535"/></marker>
+      </defs>
+      <!-- cámaras -->
+      <rect x="150" y="130" width="150" height="110" rx="38" fill="#dbe6fa" stroke="#2f5fb8" stroke-width="2"/>
+      <rect x="350" y="130" width="150" height="110" rx="38" fill="#f9dcdc" stroke="#c43535" stroke-width="2"/>
+      <rect x="150" y="270" width="150" height="150" rx="44" fill="#dbe6fa" stroke="#2f5fb8" stroke-width="2"/>
+      <rect x="350" y="270" width="150" height="150" rx="44" fill="#f9dcdc" stroke="#c43535" stroke-width="7"/>
+      <line x1="325" y1="130" x2="325" y2="420" stroke="#8a8a96" stroke-width="3"/>
+      <g font-size="17" text-anchor="middle" font-weight="600">
+        <text x="225" y="182">Aurícula</text><text x="225" y="204">derecha</text>
+        <text x="425" y="182">Aurícula</text><text x="425" y="204">izquierda</text>
+        <text x="225" y="342">Ventrículo</text><text x="225" y="364">derecho</text>
+        <text x="425" y="342">Ventrículo</text><text x="425" y="364">izquierdo</text>
+      </g>
+      <text x="325" y="444" font-size="14" text-anchor="middle" fill="#5b5d6b" style="fill:#5b5d6b">Tabique</text>
+      <!-- válvulas AV -->
+      <line x1="185" y1="255" x2="265" y2="255" stroke="#b07a00" stroke-width="6" stroke-dasharray="26 8"/>
+      <line x1="385" y1="255" x2="465" y2="255" stroke="#b07a00" stroke-width="6" stroke-dasharray="26 8"/>
+      <text x="140" y="260" font-size="14" text-anchor="end" style="fill:#7a5600">Tricúspide</text>
+      <text x="510" y="260" font-size="14" text-anchor="start" style="fill:#7a5600">Mitral</text>
+      <!-- vasos -->
+      <path d="M205,60 V126" stroke="#2f5fb8" stroke-width="5" fill="none" marker-end="url(#fa)"/>
+      <text x="205" y="44" font-size="15" text-anchor="middle">Venas cavas</text>
+      <path d="M440,60 V126" stroke="#c43535" stroke-width="5" fill="none" marker-end="url(#fr)"/>
+      <text x="440" y="44" font-size="15" text-anchor="middle">Venas pulmonares</text>
+      <path d="M150,360 H50 V90" stroke="#2f5fb8" stroke-width="5" fill="none" marker-end="url(#fa)"/>
+      <text x="40" y="74" font-size="15" text-anchor="start">Arteria pulmonar</text>
+      <path d="M500,330 H575 V90" stroke="#c43535" stroke-width="5" fill="none" marker-end="url(#fr)"/>
+      <text x="575" y="74" font-size="15" text-anchor="middle">Aorta</text>
+    </svg>
+    <figcaption>Vista de frente: el lado derecho del paciente queda a la izquierda del dibujo. Azul: poco oxígeno. Rojo: con oxígeno.</figcaption>
+  </figure>
+</section>
+
+<section id="valvulas">
+  <h2><small>2</small>Las cuatro válvulas</h2>
+  <p>No tienen músculo: se abren y cierran solas por la <strong>diferencia de presión</strong>. Solo evitan que la sangre regrese.</p>
+  <div class="tabla"><table>
+    <tr><th>Válvula</th><th>Entre</th><th>Tipo</th></tr>
+    <tr><td><strong>Tricúspide</strong></td><td>Aurícula y ventrículo derechos</td><td rowspan="2">Auriculoventriculares (AV): al cerrar hacen el 1.er ruido</td></tr>
+    <tr><td><strong>Mitral</strong></td><td>Aurícula y ventrículo izquierdos</td></tr>
+    <tr><td><strong>Pulmonar</strong></td><td>Ventrículo derecho y arteria pulmonar</td><td rowspan="2">Semilunares: al cerrar hacen el 2.º ruido</td></tr>
+    <tr><td><strong>Aórtica</strong></td><td>Ventrículo izquierdo y aorta</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Estenosis:</strong> la válvula abre mal.</li>
+    <li><strong>Insuficiencia:</strong> la válvula cierra mal y la sangre regresa.</li>
+    <li>Las dos causan turbulencia y se oyen como <strong>soplo</strong>.</li>
+  </ul>
+</section>
+
+<section id="circulacion">
+  <h2><small>3</small>Circulación menor y mayor</h2>
+  <p>Son dos circuitos en serie: la sangre pasa dos veces por el corazón en cada vuelta.</p>
+  <figure>
+    <svg viewBox="0 0 680 400" role="img" aria-labelledby="t3 d3">
+      <title id="t3">Circulación menor y mayor</title>
+      <desc id="d3">Cuatro pasos en círculo: del cuerpo al corazón derecho por las venas cavas, del corazón derecho a los pulmones por la arteria pulmonar, de los pulmones al corazón izquierdo por las venas pulmonares y del corazón izquierdo al cuerpo por la aorta.</desc>
+      <defs>
+        <marker id="ca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5fb8"/></marker>
+        <marker id="cr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c43535"/></marker>
+      </defs>
+      <g font-size="17" font-weight="600" text-anchor="middle">
+        <rect x="270" y="14" width="140" height="48" rx="6" fill="#fff" stroke="#8a8a96" stroke-width="1.5"/><text x="340" y="44">Pulmones</text>
+        <rect x="270" y="338" width="140" height="48" rx="6" fill="#fff" stroke="#8a8a96" stroke-width="1.5"/><text x="340" y="368">Cuerpo</text>
+        <rect x="14" y="152" width="150" height="96" rx="6" fill="#dbe6fa" stroke="#2f5fb8" stroke-width="1.5"/><text x="89" y="193">Corazón</text><text x="89" y="216">derecho</text>
+        <rect x="516" y="152" width="150" height="96" rx="6" fill="#f9dcdc" stroke="#c43535" stroke-width="1.5"/><text x="591" y="193">Corazón</text><text x="591" y="216">izquierdo</text>
+      </g>
+      <!-- 1 cuerpo -> corazón derecho -->
+      <path d="M268,362 H89 V254" stroke="#2f5fb8" stroke-width="4" fill="none" marker-end="url(#ca)"/>
+      <!-- 2 corazón derecho -> pulmones -->
+      <path d="M89,150 V38 H266" stroke="#2f5fb8" stroke-width="4" fill="none" marker-end="url(#ca)"/>
+      <!-- 3 pulmones -> corazón izquierdo -->
+      <path d="M412,38 H591 V150" stroke="#c43535" stroke-width="4" fill="none" marker-end="url(#cr)"/>
+      <!-- 4 corazón izquierdo -> cuerpo -->
+      <path d="M591,250 V362 H412" stroke="#c43535" stroke-width="4" fill="none" marker-end="url(#cr)"/>
+      <g font-size="15">
+        <text x="200" y="352" text-anchor="middle">1 Venas cavas</text>
+        <text x="178" y="26" text-anchor="middle">2 Arteria pulmonar</text>
+        <text x="504" y="26" text-anchor="middle">3 Venas pulmonares</text>
+        <text x="480" y="352" text-anchor="middle">4 Aorta</text>
+        <text x="340" y="150" text-anchor="middle" font-weight="700" style="fill:#b8185a">Circulación menor: pasos 2 y 3</text>
+        <text x="340" y="176" text-anchor="middle" style="fill:#5b5d6b">corazón ↔ pulmones</text>
+        <text x="340" y="232" text-anchor="middle" font-weight="700" style="fill:#b8185a">Circulación mayor: pasos 4 y 1</text>
+        <text x="340" y="258" text-anchor="middle" style="fill:#5b5d6b">corazón ↔ cuerpo</text>
+      </g>
+    </svg>
+    <figcaption>Azul: poco oxígeno. Rojo: con oxígeno.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Menor (pulmonar):</strong> baja presión. En los pulmones sale el CO<sub>2</sub> y entra el O<sub>2</sub>.</li>
+    <li><strong>Mayor (sistémica):</strong> alta presión. En los tejidos se entrega el O<sub>2</sub>.</li>
+    <li><strong>Arteria</strong> = sale del corazón. <strong>Vena</strong> = regresa a él. Por eso la arteria pulmonar lleva sangre pobre en oxígeno y las venas pulmonares, rica.</li>
+  </ul>
+</section>
+
+<section id="conduccion">
+  <h2><small>4</small>El sistema de conducción</h2>
+  <p>El corazón se contrae por una chispa eléctrica propia (<strong>automatismo</strong>). Nace en el nodo SA y baja por este camino:</p>
+  <figure>
+    <svg viewBox="0 0 680 200" role="img" aria-labelledby="t4 d4">
+      <title id="t4">Camino del impulso eléctrico</title>
+      <desc id="d4">Nodo sinoauricular, nodo auriculoventricular, haz de His y fibras de Purkinje, con su frecuencia propia.</desc>
+      <defs><marker id="ce" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+      <g font-size="16" text-anchor="middle" font-weight="600">
+        <rect x="8" y="40" width="138" height="78" rx="6" fill="#fff" stroke="#b8185a" stroke-width="2"/><text x="77" y="72">1 Nodo SA</text><text x="77" y="96" font-weight="400" font-size="14">marcapasos</text>
+        <rect x="186" y="40" width="138" height="78" rx="6" fill="#fff" stroke="#8a8a96" stroke-width="1.5"/><text x="255" y="72">2 Nodo AV</text><text x="255" y="96" font-weight="400" font-size="14">hace una pausa</text>
+        <rect x="364" y="40" width="138" height="78" rx="6" fill="#fff" stroke="#8a8a96" stroke-width="1.5"/><text x="433" y="72">3 Haz de His</text><text x="433" y="96" font-weight="400" font-size="14">y sus ramas</text>
+        <rect x="542" y="40" width="130" height="78" rx="6" fill="#fff" stroke="#8a8a96" stroke-width="1.5"/><text x="607" y="72">4 Purkinje</text><text x="607" y="96" font-weight="400" font-size="14">ventrículos</text>
+      </g>
+      <g stroke="#555" stroke-width="2.5" fill="none"><path d="M148,79 H182" marker-end="url(#ce)"/><path d="M326,79 H360" marker-end="url(#ce)"/><path d="M504,79 H538" marker-end="url(#ce)"/></g>
+      <g font-size="14" text-anchor="middle" style="fill:#5b5d6b">
+        <text x="77" y="150">60-100 lpm</text><text x="255" y="150">40-60 lpm</text><text x="433" y="150">40-60 lpm</text><text x="607" y="150">20-40 lpm</text>
+        <text x="340" y="184" font-weight="600">Frecuencia propia de cada zona (lpm = latidos por minuto)</text>
+      </g>
+    </svg>
+  </figure>
+  <ul>
+    <li>La pausa del nodo AV (≈ 0,1 s) deja que los ventrículos se llenen. En el ECG es el <strong>intervalo PR</strong>.</li>
+    <li>Si el SA falla, el siguiente nivel toma el mando: <strong>ritmo de escape</strong>.</li>
+    <li>El <strong>simpático acelera</strong> el corazón; el <strong>vago lo frena</strong>.</li>
+  </ul>
+</section>
+
+<section id="ciclo">
+  <h2><small>5</small>El ciclo cardíaco</h2>
+  <ul>
+    <li><strong>Sístole:</strong> la cámara se contrae y expulsa. <strong>Diástole:</strong> se relaja y se llena.</li>
+    <li>Con 75 lpm un ciclo dura 0,8 s: sístole ventricular ≈ 0,3 s y diástole ≈ 0,5 s.</li>
+  </ul>
+  <p class="idea"><strong>Regla:</strong> la sangre va de mayor a menor presión y las válvulas obedecen a las presiones. Si la presión de antes es mayor, abre; si la de después es mayor, cierra.</p>
+
+  <div class="c2" id="c2">
+    <div class="c2-pasos" id="c2-pasos" role="group" aria-label="Pasos del ciclo"></div>
+    <svg id="c2-svg" class="c2-svg" viewBox="0 0 640 610" role="img" aria-label="Esquema del ciclo cardíaco, paso 1 de 7"></svg>
+    <div class="c2-txt" aria-live="polite">
+      <p class="c2-n"></p>
+      <p class="c2-f"></p>
+      <p class="c2-p"></p>
+      <span class="c2-chip" hidden></span>
+    </div>
+    <div class="c2-nav"><button type="button" id="c2-prev">‹ Anterior</button><button type="button" id="c2-next">Siguiente ›</button></div>
+    <p class="c2-ley"><span><i class="az"></i>Azul: sin oxígeno</span><span><i class="ro"></i>Rojo: con oxígeno</span><span><i class="ab"></i>Verde: válvula abierta</span><span><i class="ce"></i>Roja: cerrada</span></p>
+  </div>
+
+  <details class="c3d-det" open>
+    <summary>Vista 3D del mismo paso</summary>
+    <div class="c3d" id="c3d">
+      <div class="c3d-stage">
+        <canvas id="c3d-cv" tabindex="0" role="img" aria-label="Corazón en 3D del paso elegido arriba. Con el teclado: flechas para girar, Inicio para reiniciar la vista."></canvas>
+        <div id="c3d-fallback" class="c3d-fb" hidden>Tu navegador no puede dibujar el corazón 3D. Usa el esquema de arriba.</div>
+      </div>
+      <div class="c3d-rot" role="group" aria-label="Girar el corazón">
+        <button type="button" id="c3d-izq" aria-label="Girar a la izquierda">◀</button><button type="button" id="c3d-der" aria-label="Girar a la derecha">▶</button>
+        <button type="button" id="c3d-arr" aria-label="Inclinar hacia arriba">▲</button><button type="button" id="c3d-aba" aria-label="Inclinar hacia abajo">▼</button>
+        <button type="button" id="c3d-rst">Reiniciar vista</button>
+      </div>
+    </div>
+  </details>
+
+  <p><strong>Isovolumétrica</strong> = con las válvulas cerradas el volumen no cambia aunque la presión sí.</p>
+  <ul>
+    <li><strong>VDF</strong> (volumen al terminar de llenarse) ≈ 120 mL. <strong>VSF</strong> (lo que queda después de expulsar) ≈ 50 mL.</li>
+    <li><strong>Volumen sistólico</strong> = VDF − VSF ≈ 70 mL por latido.</li>
+    <li><strong>Fracción de eyección</strong> = VS ÷ VDF ≈ 55-70 %. Menos de 40 % indica falla de la bomba.</li>
+  </ul>
+</section>
+
+<section id="ruidos">
+  <h2><small>6</small>Ruidos cardíacos</h2>
+  <div class="tabla"><table>
+    <tr><th>Ruido</th><th>Cuándo</th><th>Causa</th></tr>
+    <tr><td><strong>S1</strong> «lub»</td><td>Inicio de la sístole</td><td>Cierre de mitral y tricúspide</td></tr>
+    <tr><td><strong>S2</strong> «dub»</td><td>Fin de la sístole</td><td>Cierre de aórtica y pulmonar</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>S3 y S4</strong> son ruidos extra del llenado; no siempre son normales.</li>
+    <li><strong>Focos de auscultación</strong> (orden A-P-T-M):
+      <ul>
+        <li><strong>Aórtico:</strong> 2.º espacio intercostal, borde derecho del esternón.</li>
+        <li><strong>Pulmonar:</strong> 2.º espacio intercostal, borde izquierdo.</li>
+        <li><strong>Tricuspídeo:</strong> 4.º espacio intercostal, borde izquierdo.</li>
+        <li><strong>Mitral:</strong> 5.º espacio intercostal, línea medioclavicular izquierda.</li>
+      </ul></li>
+  </ul>
+</section>
+
+<section id="gasto">
+  <h2><small>7</small>Gasto cardíaco</h2>
+  <p class="idea"><strong>GC = FC × VS</strong><br>Es la sangre que expulsa un ventrículo en 1 minuto. En reposo ≈ 5 L/min.</p>
+  <ul>
+    <li>Ejemplo: 72 lpm × 70 mL = 5 040 mL/min ≈ 5 L/min.</li>
+    <li><strong>FC:</strong> menos de 60 lpm es bradicardia; más de 100, taquicardia.</li>
+    <li><strong>VS</strong> depende de:
+      <ul>
+        <li><strong>Precarga:</strong> cuánto se llena el ventrículo. Más llenado, más fuerza (Frank-Starling).</li>
+        <li><strong>Contractilidad:</strong> fuerza propia del músculo.</li>
+        <li><strong>Poscarga:</strong> la resistencia contra la que empuja.</li>
+      </ul></li>
+    <li>En una <strong>hemorragia</strong> baja la precarga y el pulso sube para compensar. Esa taquicardia es una defensa: se trata reponiendo líquidos, no frenándola.</li>
+  </ul>
+</section>
+
+<section id="presion">
+  <h2><small>8</small>Presión arterial</h2>
+  <ul>
+    <li>Es la fuerza que lleva sangre y oxígeno a los tejidos. <strong>Presión ≈ gasto cardíaco × resistencia de los vasos.</strong></li>
+    <li><strong>Corto plazo:</strong> los barorreceptores de las carótidas ajustan el pulso.</li>
+    <li><strong>Largo plazo:</strong> los riñones, con el sistema renina-angiotensina.</li>
+    <li><strong>Hipertensión crónica:</strong> el corazón trabaja de más y puede haber hipertrofia ventricular.</li>
+    <li><strong>Shock hemorrágico:</strong> cae la presión, llega menos sangre al corazón y a los órganos, y el corazón bombea peor. Es un círculo vicioso que puede terminar en falla de varios órganos.</li>
+    <li>Un paciente encamado con sangre estancada en las piernas corre riesgo de <strong>trombosis venosa profunda</strong>: se previene con movilización temprana.</li>
+  </ul>
+</section>
+
+<section id="repaso-sec">
+  <h2>Repaso</h2>
+  <div id="repaso"></div>
+</section>
+</main>
+<footer>Material de estudio. No sustituye la valoración clínica ni los protocolos del lugar.</footer>
+<script src="js/comun.js" data-inicio="index.html"></script>
+<script src="js/corazon.js"></script>
+<script src="js/corazon3d.js"></script>
+<script src="js/ciclo2d.js"></script>
+</body>
+</html>

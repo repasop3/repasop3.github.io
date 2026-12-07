@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El ECG · Anatomía y Fisiología · Parcial 3</title>
+<link rel="stylesheet" href="css/corazon-simple.css">
+<link rel="stylesheet" href="css/comun.css">
+</head>
+<body class="ecg">
+<main id="main">
+<header class="cab-pag">
+  <p class="etq">Anatomía y fisiología</p>
+  <h1>El ECG</h1>
+  <p class="lead">El electrocardiograma dibuja la electricidad del corazón: qué es despolarizar, qué es repolarizar y dónde se ve cada cosa.</p>
+</header>
+
+<nav class="indice" aria-label="Secciones">
+  <a href="#que-es">1 Qué es</a>
+  <a href="#des-rep">2 Despolarización y repolarización</a>
+  <a href="#fases">3 Fases del potencial</a>
+  <a href="#trazo">4 El trazo</a>
+  <a href="#repaso-sec">Repaso</a>
+  <a href="corazon.html">Antes: el corazón</a>
+</nav>
+
+<section id="que-es">
+  <h2><small>1</small>Qué es el ECG</h2>
+  <ul>
+    <li>Registra la <strong>actividad eléctrica</strong> del corazón desde la piel.</li>
+    <li>Cada latido empieza con una chispa en el nodo SA y esa chispa es la que se ve en el monitor.</li>
+  </ul>
+  <p class="idea"><strong>Ojo:</strong> el ECG no mide el bombeo. Puede haber actividad eléctrica sin pulso (AESP). Siempre se confirma con el pulso y con el paciente.</p>
+</section>
+
+<section id="des-rep">
+  <h2><small>2</small>Despolarización y repolarización</h2>
+  <p>La célula del corazón en reposo está <strong>polarizada</strong>: su interior es negativo (≈ −90 mV en el miocito ventricular). La bomba Na<sup>+</sup>/K<sup>+</sup> mantiene esa diferencia.</p>
+  <div class="dos">
+    <div><h3>Despolarización</h3><p>Entran cargas positivas (Na<sup>+</sup> y luego Ca<sup>2+</sup>) y el interior se vuelve positivo. La célula <strong>se activa y se contrae</strong>. En el ECG: <strong>P</strong> y <strong>QRS</strong>.</p></div>
+    <div><h3>Repolarización</h3><p>Sale K<sup>+</sup> y el interior vuelve a ser negativo. La célula <strong>se recarga y se relaja</strong>. En el ECG: <strong>T</strong>.</p></div>
+  </div>
+  <ul>
+    <li>Si la onda de despolarización <strong>se acerca</strong> al electrodo positivo, la deflexión sube; si <strong>se aleja</strong>, baja.</li>
+    <li>La repolarización de las aurículas queda escondida dentro del QRS.</li>
+  </ul>
+</section>
+
+<section id="fases">
+  <h2><small>3</small>Fases 0-4 del potencial de acción</h2>
+  <figure>
+    <svg viewBox="0 0 680 320" role="img" aria-labelledby="ta da">
+      <title id="ta">Potencial de acción del miocito ventricular</title>
+      <desc id="da">Curva de voltaje con cinco fases: 0 subida rápida por entrada de sodio, 1 caída breve, 2 meseta con entrada de calcio, 3 caída por salida de potasio y 4 reposo.</desc>
+      <line x1="40" y1="95" x2="660" y2="95" stroke="#bbb" stroke-dasharray="4 4"/>
+      <text x="36" y="99" font-size="13" text-anchor="end" style="fill:#5b5d6b">0 mV</text>
+      <text x="36" y="254" font-size="13" text-anchor="end" style="fill:#5b5d6b">−90</text>
+      <line x1="40" y1="250" x2="660" y2="250" stroke="#ddd"/>
+      <path d="M40,250 H100 L118,62 Q128,60 142,88 C175,100 280,100 330,104 C362,115 388,200 408,250 H650" fill="none" stroke="#00695f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <g font-size="15" font-weight="700" text-anchor="middle">
+        <circle cx="106" cy="160" r="12" fill="#fff" stroke="#00695f" stroke-width="2"/><text x="106" y="165">0</text>
+        <circle cx="152" cy="64" r="12" fill="#fff" stroke="#00695f" stroke-width="2"/><text x="152" y="69">1</text>
+        <circle cx="230" cy="78" r="12" fill="#fff" stroke="#00695f" stroke-width="2"/><text x="230" y="83">2</text>
+        <circle cx="388" cy="160" r="12" fill="#fff" stroke="#00695f" stroke-width="2"/><text x="388" y="165">3</text>
+        <circle cx="520" cy="232" r="12" fill="#fff" stroke="#00695f" stroke-width="2"/><text x="520" y="237">4</text>
+      </g>
+      <g font-size="14" style="fill:#222330">
+        <text x="82" y="205" text-anchor="end">entra Na<tspan font-size="10" dy="-5">+</tspan></text>
+        <text x="230" y="134" text-anchor="middle">entra Ca<tspan font-size="10" dy="-5">2+</tspan><tspan dy="5"> = sale K</tspan><tspan font-size="10" dy="-5">+</tspan></text>
+        <text x="414" y="170">sale K<tspan font-size="10" dy="-5">+</tspan></text>
+        <text x="520" y="274" text-anchor="middle">reposo (bomba Na<tspan font-size="10" dy="-5">+</tspan><tspan dy="5">/K</tspan><tspan font-size="10" dy="-5">+</tspan><tspan dy="5">)</tspan></text>
+        <text x="152" y="40" text-anchor="middle">sale K<tspan font-size="10" dy="-5">+</tspan><tspan dy="5"> (poco)</tspan></text>
+      </g>
+      <text x="340" y="26" font-size="14" text-anchor="middle" font-weight="600">Meseta (≈ 0,2 s)</text>
+    </svg>
+    <figcaption>Esquema no a escala del miocito ventricular.</figcaption>
+  </figure>
+  <div class="tabla"><table>
+    <tr><th>Fase</th><th>Qué pasa</th><th>En el ECG</th></tr>
+    <tr><td><strong>0</strong></td><td>Despolarización rápida</td><td>QRS</td></tr>
+    <tr><td><strong>1</strong></td><td>Repolarización inicial breve</td><td>Final del QRS</td></tr>
+    <tr><td><strong>2</strong></td><td>Meseta: el voltaje casi no cambia</td><td>Segmento ST</td></tr>
+    <tr><td><strong>3</strong></td><td>Repolarización: vuelve a −90 mV</td><td>Onda T</td></tr>
+    <tr><td><strong>4</strong></td><td>Reposo</td><td>Línea de base</td></tr>
+  </table></div>
+  <ul>
+    <li>El Ca<sup>2+</sup> de la meseta une actina y miosina: por eso la contracción llega un poco después de la despolarización.</li>
+    <li>Durante la despolarización y la meseta la célula no responde a otro estímulo (<strong>periodo refractario</strong>): así el corazón se relaja y se llena entre latidos.</li>
+    <li>El <strong>potasio</strong> cambia la T: si está alto, la T se vuelve alta y picuda; si está bajo, se aplana. Por eso el KCl nunca va en bolo.</li>
+  </ul>
+</section>
+
+<section id="trazo">
+  <h2><small>4</small>El trazo P-QRS-T</h2>
+  <figure>
+    <svg viewBox="0 0 700 340" role="img" aria-labelledby="tt dt">
+      <title id="tt">Un latido en el ECG</title>
+      <desc id="dt">Onda P, despolarización auricular; complejo QRS, despolarización ventricular; segmento ST; onda T, repolarización ventricular. Se marca el intervalo PR.</desc>
+      <rect x="95" y="46" width="70" height="200" fill="#f3b8cd" opacity=".45"/>
+      <rect x="235" y="46" width="64" height="200" fill="#f3b8cd" opacity=".75"/>
+      <rect x="355" y="46" width="140" height="200" fill="#9bdcd5" opacity=".55"/>
+      <line x1="20" y1="200" x2="690" y2="200" stroke="#999" stroke-dasharray="4 4"/>
+      <path d="M20,200 H95 Q130,150 165,200 H235 L247,214 L267,52 L287,240 L299,200 H355 Q425,110 495,200 H680" fill="none" stroke="#222330" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g font-size="22" font-weight="700" text-anchor="middle">
+        <text x="130" y="138">P</text><text x="267" y="38">QRS</text><text x="425" y="98">T</text>
+      </g>
+      <text x="327" y="190" font-size="13" text-anchor="middle" style="fill:#5b5d6b">ST</text>
+      <g font-size="14" font-weight="600" text-anchor="middle">
+        <text x="130" y="266" style="fill:#a1124f">Despolarización</text><text x="130" y="284" style="fill:#a1124f">de las aurículas</text>
+        <text x="267" y="266" style="fill:#a1124f">Despolarización</text><text x="267" y="284" style="fill:#a1124f">ventricular</text>
+        <text x="425" y="266" style="fill:#00695f">Repolarización</text><text x="425" y="284" style="fill:#00695f">ventricular</text>
+      </g>
+      <path d="M95,306 V316 H235 V306" stroke="#222330" stroke-width="2" fill="none"/>
+      <text x="165" y="334" font-size="14" text-anchor="middle">Intervalo PR (el nodo AV retrasa el impulso)</text>
+    </svg>
+    <figcaption>Esquema no a escala.</figcaption>
+  </figure>
+  <div class="tabla"><table>
+    <tr><th>Parte</th><th>Qué representa</th><th>Normal</th></tr>
+    <tr><td><strong>Onda P</strong></td><td>Despolarización auricular</td><td>&lt; 0,12 s</td></tr>
+    <tr><td><strong>Intervalo PR</strong></td><td>La chispa viaja de aurículas a ventrículos</td><td>0,12-0,20 s</td></tr>
+    <tr><td><strong>Complejo QRS</strong></td><td>Despolarización ventricular</td><td>&lt; 0,12 s</td></tr>
+    <tr><td><strong>Segmento ST</strong></td><td>Ventrículos despolarizados (meseta)</td><td>En la línea de base</td></tr>
+    <tr><td><strong>Onda T</strong></td><td>Repolarización ventricular</td><td>Positiva en I, II y V3-V6</td></tr>
+    <tr><td><strong>Intervalo QT</strong></td><td>Toda la actividad eléctrica ventricular</td><td>Se corrige con la frecuencia (QTc)</td></tr>
+  </table></div>
+  <ul>
+    <li>Un PR mayor de 0,20 s es un bloqueo AV de primer grado.</li>
+    <li>El QRS es más grande que la P porque los ventrículos tienen más músculo.</li>
+  </ul>
+</section>
+
+<section id="repaso-sec">
+  <h2>Repaso</h2>
+  <div id="repaso"></div>
+</section>
+</main>
+<footer>Material de estudio. Se trata al paciente, no al monitor.</footer>
+<script src="js/comun.js" data-inicio="index.html"></script>
+<script>
+(function () {
+  var PREGUNTAS = [
+    { t: 'Qué es el ECG', q: '¿Qué registra el electrocardiograma?',
+      o: ['La fuerza con que bombea el corazón', 'La actividad eléctrica del corazón', 'La presión arterial'], c: 1,
+      r: 'El ECG muestra la electricidad, no el bombeo. Por eso se confirma siempre con el pulso (AESP).', a: '#que-es' },
+    { t: 'Ondas', q: '¿Qué representa la onda P?',
+      o: ['Repolarización ventricular', 'Despolarización ventricular', 'Despolarización de las aurículas'], c: 2,
+      r: 'La P es la despolarización auricular. El QRS es la ventricular y la T, la repolarización ventricular.', a: '#trazo' },
+    { t: 'Ondas', q: '¿Qué onda muestra la repolarización de los ventrículos?',
+      o: ['La onda T', 'El complejo QRS', 'El segmento PR'], c: 0,
+      r: 'La repolarización ventricular (fase 3, sale K⁺) se ve como la onda T.', a: '#des-rep' },
+    { t: 'Potencial de acción', q: '¿Qué ion entra a la célula en la fase 0?',
+      o: ['Potasio', 'Sodio', 'Cloro'], c: 1,
+      r: 'En la fase 0 entra Na⁺ por canales rápidos: es la despolarización rápida (QRS).', a: '#fases' },
+    { t: 'Potencial de acción', q: '¿Qué fase es la meseta y qué segmento del ECG le corresponde?',
+      o: ['Fase 2, segmento ST', 'Fase 4, segmento PR', 'Fase 1, onda P'], c: 0,
+      r: 'En la fase 2 entra Ca²⁺ y sale K⁺, por eso el voltaje casi no cambia: es el segmento ST.', a: '#fases' },
+    { t: 'Intervalos', q: '¿Qué intervalo refleja la pausa del nodo AV?',
+      o: ['El intervalo PR', 'El intervalo QT', 'El complejo QRS'], c: 0,
+      r: 'El PR (0,12-0,20 s) incluye el retraso del nodo AV, que deja llenar los ventrículos.', a: '#trazo' }
+  ];
+  function montar() { var b = document.getElementById('repaso'); if (b && window.Repaso) { window.Repaso.montar(b, PREGUNTAS); } }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', montar); } else { montar(); }
+})();
+</script>
+</body>
+</html>
