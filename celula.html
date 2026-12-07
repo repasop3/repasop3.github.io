@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La célula y la homeostasis · Anatomía y Fisiología · Parcial 3</title>
+<link rel="stylesheet" href="css/comun.css?v=4">
+<link rel="stylesheet" href="css/celula.css">
+</head>
+<body>
+<main class="wrap">
+
+<header class="top">
+  <h1>La célula y la homeostasis</h1>
+  <p>Cómo el cuerpo se mantiene estable, obtiene energía, renueva sus células y las elimina.</p>
+</header>
+
+<nav class="idx" aria-label="Índice">
+  <ol>
+    <li><a href="#s1">Homeostasis y retroalimentación</a></li>
+    <li><a href="#s2">Metabolismo y ATP</a></li>
+    <li><a href="#s3">Ciclo y división celular</a></li>
+    <li><a href="#s4">Muerte celular</a></li>
+    <li><a href="#s5">Líquido cefalorraquídeo</a></li>
+    <li><a href="#s6">Movilización temprana</a></li>
+    <li><a href="#repaso-sec">Repaso</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>Homeostasis y retroalimentación</h2>
+  <p><strong>Homeostasis</strong>: mantener el medio interno relativamente constante (temperatura, glucosa, líquidos, presión) aunque cambie el exterior. Es un equilibrio dinámico, no fijo.</p>
+  <p>Cada mecanismo tiene tres partes: <strong>receptor</strong> (detecta el cambio), <strong>centro de control</strong> (compara con el valor ideal) y <strong>efector</strong> (corrige).</p>
+
+  <figure class="dg">
+    <svg viewBox="0 0 400 250" role="img" aria-label="Dos asas: en la negativa, el efector revierte el cambio; en la positiva, el efector lo amplifica hasta un desenlace">
+      <defs><marker id="fa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00796f"/></marker></defs>
+      <g font-size="13">
+        <text x="95" y="18" text-anchor="middle" font-weight="700" font-size="14">Negativa</text>
+        <text x="305" y="18" text-anchor="middle" font-weight="700" font-size="14">Positiva</text>
+        <rect x="35" y="30" width="120" height="34" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><text x="95" y="52" text-anchor="middle">Cambio (estímulo)</text>
+        <path d="M95 64V86" stroke="#00796f" stroke-width="2" marker-end="url(#fa)"/>
+        <rect x="35" y="88" width="120" height="34" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><text x="95" y="110" text-anchor="middle">Centro de control</text>
+        <path d="M95 122V144" stroke="#00796f" stroke-width="2" marker-end="url(#fa)"/>
+        <rect x="35" y="146" width="120" height="34" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><text x="95" y="168" text-anchor="middle">Efector</text>
+        <path d="M35 163H18V47H33" fill="none" stroke="#00796f" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#fa)"/>
+        <text x="95" y="206" text-anchor="middle" class="t2">Revierte el cambio</text>
+        <text x="95" y="224" text-anchor="middle" class="t2">y vuelve al equilibrio</text>
+
+        <rect x="245" y="30" width="120" height="34" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><text x="305" y="52" text-anchor="middle">Cambio (estímulo)</text>
+        <path d="M305 64V86" stroke="#00796f" stroke-width="2" marker-end="url(#fa)"/>
+        <rect x="245" y="88" width="120" height="34" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><text x="305" y="110" text-anchor="middle">Centro de control</text>
+        <path d="M305 122V144" stroke="#00796f" stroke-width="2" marker-end="url(#fa)"/>
+        <rect x="245" y="146" width="120" height="34" rx="6" fill="#fff" stroke="#00796f" stroke-width="1.5"/><text x="305" y="168" text-anchor="middle">Efector</text>
+        <path d="M365 163H382V47H367" fill="none" stroke="#00796f" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#fa)"/>
+        <text x="305" y="206" text-anchor="middle" class="t2">Refuerza el cambio</text>
+        <text x="305" y="224" text-anchor="middle" class="t2">hasta un desenlace</text>
+      </g>
+    </svg>
+    <figcaption>Asa negativa (estabiliza) y asa positiva (amplifica).</figcaption>
+  </figure>
+
+  <table>
+    <tr><th></th><th>Negativa</th><th>Positiva</th></tr>
+    <tr><td><strong>Efecto</strong></td><td>Opone el cambio</td><td>Lo refuerza</td></tr>
+    <tr><td><strong>Función</strong></td><td>Mantener el equilibrio</td><td>Completar un proceso que termina solo</td></tr>
+    <tr><td><strong>Frecuencia</strong></td><td>La mayoría</td><td>Pocas</td></tr>
+    <tr><td><strong>Ejemplos</strong></td><td>Temperatura, glucosa, presión arterial</td><td>Parto (oxitocina), coagulación</td></tr>
+  </table>
+
+  <h3>Ejemplos</h3>
+  <ul>
+    <li><strong>Temperatura (negativa):</strong> con calor, vasodilatación y sudor; con frío, vasoconstricción y escalofrío. El centro es el hipotálamo.</li>
+    <li><strong>Glucosa (negativa):</strong> si sube, el páncreas libera <strong>insulina</strong> y baja; si baja, libera <strong>glucagón</strong> y sube.</li>
+    <li><strong>Parto (positiva):</strong> la cabeza del bebé estira el cuello uterino, se libera <strong>oxitocina</strong>, hay más contracciones y más estiramiento. Se corta con el nacimiento.</li>
+    <li><strong>Hemorragia y coagulación (positiva):</strong> las plaquetas activadas llaman a más plaquetas y factores de coagulación hasta formar el coágulo. El cuerpo además restablece la homeostasis con vasoconstricción y más frecuencia cardíaca.</li>
+  </ul>
+  <p class="clave">Si el mecanismo se acaba al llegar a un desenlace (nacer, coagular), es positivo. Si regresa a un valor normal, es negativo.</p>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>Metabolismo y ATP</h2>
+  <p><strong>Metabolismo</strong>: todas las reacciones químicas de la célula.</p>
+  <table>
+    <tr><th></th><th>Anabolismo</th><th>Catabolismo</th></tr>
+    <tr><td><strong>Qué hace</strong></td><td>Construye moléculas complejas a partir de simples</td><td>Rompe moléculas complejas en simples</td></tr>
+    <tr><td><strong>Energía</strong></td><td>La gasta</td><td>La libera</td></tr>
+    <tr><td><strong>Ejemplos</strong></td><td>Síntesis de proteínas, reparar tejido, crecer</td><td>Digestión, degradar glucosa para obtener energía</td></tr>
+  </table>
+  <ul>
+    <li><strong>ATP</strong> (adenosín trifosfato): la <strong>moneda energética</strong>. Es la intermediaria entre la energía de los nutrientes y el trabajo celular.</li>
+    <li>El catabolismo de la glucosa (sobre todo en la mitocondria) fabrica ATP; al romper un fosfato del ATP se libera energía para contraer músculo, transportar sustancias o sintetizar proteínas.</li>
+    <li>La célula no almacena mucho ATP: lo regenera constantemente.</li>
+  </ul>
+  <p class="clave">En una herida que cicatriza hay anabolismo: se sintetizan proteínas (colágeno) y se gasta ATP. Por eso el paciente con heridas necesita proteínas y energía.</p>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Ciclo y división celular</h2>
+  <p>El <strong>ciclo celular</strong> tiene la <strong>interfase</strong> (la célula crece y duplica su ADN) y la <strong>división</strong>.</p>
+  <table>
+    <tr><th></th><th>Mitosis</th><th>Meiosis</th></tr>
+    <tr><td><strong>Células</strong></td><td>Somáticas (del cuerpo)</td><td>Germinales (gametos)</td></tr>
+    <tr><td><strong>Resultado</strong></td><td>2 células hijas idénticas</td><td>4 células con la mitad de cromosomas</td></tr>
+    <tr><td><strong>Función</strong></td><td>Crecer, reparar y renovar</td><td>Formar óvulos y espermatozoides</td></tr>
+  </table>
+  <h3>Fases de la mitosis</h3>
+  <p>Profase, metafase, anafase y telofase (luego citocinesis, que separa el citoplasma).</p>
+  <h3>Diferenciación y células madre</h3>
+  <ul>
+    <li><strong>Diferenciación celular:</strong> proceso por el que una célula no especializada se vuelve especializada (neurona, célula muscular, etc.) al activar ciertos genes.</li>
+    <li><strong>Célula madre:</strong> se autorrenueva y puede diferenciarse en otros tipos celulares.</li>
+  </ul>
+  <h3>Renovación de tejidos</h3>
+  <ul>
+    <li>El <strong>epitelio intestinal</strong> y la <strong>piel</strong> se renuevan constantemente por mitosis, porque sufren desgaste.</li>
+    <li>Las neuronas casi no se dividen; el músculo cardíaco tampoco, o muy poco.</li>
+  </ul>
+  <p class="clave">Mitosis renueva y repara; diferenciación especializa.</p>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Muerte celular</h2>
+
+  <figure class="dg">
+    <svg viewBox="0 0 400 190" role="img" aria-label="Apoptosis: la célula se encoge y se fragmenta, sin inflamación. Necrosis: la célula se hincha, se rompe y libera su contenido, con inflamación">
+      <defs><marker id="fb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00796f"/></marker></defs>
+      <g font-size="13">
+        <text x="200" y="16" text-anchor="middle" font-weight="700" font-size="14">Apoptosis (programada)</text>
+        <circle cx="50" cy="52" r="22" fill="#fff" stroke="#00796f" stroke-width="2"/><circle cx="50" cy="52" r="7" fill="#00796f"/>
+        <path d="M80 52H110" stroke="#00796f" stroke-width="2" marker-end="url(#fb)"/>
+        <circle cx="140" cy="52" r="15" fill="#fff" stroke="#00796f" stroke-width="2"/><circle cx="140" cy="52" r="5" fill="#00796f"/>
+        <path d="M165 52H195" stroke="#00796f" stroke-width="2" marker-end="url(#fb)"/>
+        <circle cx="225" cy="40" r="8" fill="#fff" stroke="#00796f" stroke-width="2"/><circle cx="245" cy="62" r="8" fill="#fff" stroke="#00796f" stroke-width="2"/><circle cx="212" cy="64" r="7" fill="#fff" stroke="#00796f" stroke-width="2"/>
+        <path d="M265 52H295" stroke="#00796f" stroke-width="2" marker-end="url(#fb)"/>
+        <text x="345" y="48" text-anchor="middle">Fagocitada,</text><text x="345" y="65" text-anchor="middle">sin inflamación</text>
+        <text x="200" y="110" text-anchor="middle" font-weight="700" font-size="14">Necrosis (por lesión)</text>
+        <circle cx="50" cy="146" r="22" fill="#fff" stroke="#b3402f" stroke-width="2"/><circle cx="50" cy="146" r="7" fill="#b3402f"/>
+        <path d="M80 146H110" stroke="#b3402f" stroke-width="2"/>
+        <circle cx="145" cy="146" r="30" fill="#fff" stroke="#b3402f" stroke-width="2" stroke-dasharray="6 3"/><circle cx="145" cy="146" r="7" fill="#b3402f"/>
+        <path d="M185 146H215" stroke="#b3402f" stroke-width="2"/>
+        <g fill="#b3402f"><circle cx="240" cy="132" r="3"/><circle cx="258" cy="150" r="3"/><circle cx="236" cy="158" r="3"/><circle cx="252" cy="136" r="3"/><circle cx="270" cy="160" r="3"/><circle cx="268" cy="130" r="3"/></g>
+        <path d="M285 146H300" stroke="#b3402f" stroke-width="2"/>
+        <text x="350" y="142" text-anchor="middle">Contenido liberado,</text><text x="350" y="159" text-anchor="middle">inflamación</text>
+      </g>
+    </svg>
+    <figcaption>Apoptosis: la célula se encoge y se fragmenta. Necrosis: se hincha y se rompe.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th></th><th>Apoptosis</th><th>Necrosis</th></tr>
+    <tr><td><strong>Causa</strong></td><td>Programada, controlada por la propia célula</td><td>Lesión: isquemia, trauma, toxinas, infección</td></tr>
+    <tr><td><strong>Tamaño celular</strong></td><td>Se encoge</td><td>Se hincha</td></tr>
+    <tr><td><strong>Membrana</strong></td><td>Se mantiene; forma fragmentos</td><td>Se rompe</td></tr>
+    <tr><td><strong>Contenido</strong></td><td>No se libera; lo fagocitan</td><td>Se libera al tejido</td></tr>
+    <tr><td><strong>Inflamación</strong></td><td>No</td><td>Sí</td></tr>
+    <tr><td><strong>Función</strong></td><td>Eliminar células envejecidas o dañadas; desarrollo</td><td>Daño: no cumple función útil</td></tr>
+  </table>
+  <p><strong>Ejemplo clínico:</strong> en una <strong>úlcera por presión</strong>, la presión sostenida corta el riego de la piel (isquemia). Las células mueren por necrosis, liberan su contenido y hay una respuesta inflamatoria. Por eso se cambia de posición al paciente.</p>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Líquido cefalorraquídeo (LCR)</h2>
+  <ul>
+    <li>Líquido transparente que rodea el encéfalo y la médula espinal.</li>
+    <li><strong>Producción:</strong> los <strong>plexos coroideos</strong> de los ventrículos cerebrales.</li>
+    <li><strong>Circulación simplificada:</strong> ventrículos laterales, tercer ventrículo, cuarto ventrículo, espacio subaracnoideo; se reabsorbe en la sangre venosa.</li>
+  </ul>
+  <h3>Funciones</h3>
+  <ul>
+    <li><strong>Protección:</strong> amortigua golpes y da flotabilidad al encéfalo.</li>
+    <li><strong>Entorno químico estable:</strong> mantiene la composición que necesitan las neuronas y elimina desechos.</li>
+    <li>Ayuda a transportar nutrientes y sustancias.</li>
+  </ul>
+  <p class="clave">Si la circulación se bloquea, el LCR se acumula y aumenta la presión (hidrocefalia). La punción lumbar toma una muestra del espacio subaracnoideo para estudiar infecciones del sistema nervioso.</p>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>Movilización temprana</h2>
+  <p>Mover al paciente lo antes posible, de forma <strong>pasiva</strong> (la hace el personal) o <strong>activa</strong> (la hace el paciente).</p>
+  <ul>
+    <li><strong>Trombosis:</strong> la inmovilidad hace lenta la sangre en las piernas y facilita coágulos (trombosis venosa profunda). El músculo en movimiento comprime las venas y empuja la sangre de regreso.</li>
+    <li><strong>Atrofia:</strong> el músculo sin uso se debilita y pierde masa.</li>
+    <li>También previene úlceras por presión, contracturas y complicaciones respiratorias.</li>
+  </ul>
+  <p class="clave">Mover pronto, de forma pasiva o activa, disminuye el riesgo de trombosis y de atrofia.</p>
+</section>
+
+<section id="repaso-sec">
+  <h2>Repaso</h2>
+  <div id="repaso"></div>
+</section>
+
+</main>
+<script src="js/comun.js?v=4" data-inicio="index.html"></script>
+<script src="js/celula.js"></script>
+</body>
+</html>
