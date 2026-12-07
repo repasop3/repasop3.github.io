@@ -1,0 +1,45 @@
+/* Página de Anatomía: ECG. Usa también portal.css */
+.top{background:radial-gradient(circle at 80% 30%,#2a2a5c 0,#1b1b3a 50%,#11112a 100%);color:#fff;padding:26px 22px 40px}
+.top-in{max-width:1000px;margin:0 auto}
+.top .volver{color:#c9c4ff;font-weight:700;text-decoration:none;font-size:.9rem}
+.top .volver:hover{color:#fff}
+.top h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1;margin:14px 0 10px}
+.top h1 em{font-style:normal;background:linear-gradient(90deg,var(--pink),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .sub{font-weight:500;color:#e5e3ff;max-width:36em}
+.page{max-width:1000px;margin:0 auto;padding:30px 22px 20px}
+ul.indice{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+ul.indice a{display:inline-block;background:#fff;border:2px solid #cfcbe6;border-radius:99px;padding:5px 14px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.82rem}
+ul.indice a:hover{background:#f1efff}
+section.bloque{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px;margin:0 0 22px;border-top:8px solid var(--indigo)}
+section.bloque:nth-of-type(2){border-top-color:var(--pink)}
+section.bloque:nth-of-type(3){border-top-color:var(--amber)}
+section.bloque:nth-of-type(4){border-top-color:var(--teal)}
+section.bloque:nth-of-type(5){border-top-color:#7c3aed}
+section.bloque:nth-of-type(6){border-top-color:var(--pink)}
+section.bloque:nth-of-type(7){border-top-color:var(--amber)}
+section.bloque h2{margin-top:0}
+section.bloque p,section.bloque li{font-size:.97rem}
+.palabra{background:#fff0c9;border-left:6px solid var(--amber);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem}
+.palabra b{color:var(--ink)}
+.tip{background:#e9f9f7;border-left:6px solid var(--teal);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem}
+.aviso-ojo{background:#ffe6ee;border-left:6px solid var(--pink);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.92rem}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.88rem}
+th,td{border:2px solid #ece9ff;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f1efff;color:var(--ink)}
+.tabla{overflow-x:auto}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.caja{border:3px solid #ece9ff;border-radius:16px;padding:14px 16px}
+.caja h3{margin:0 0 6px;font-size:1.05rem}
+.caja.des{border-color:var(--pink)}.caja.des h3{color:#c4155a}
+.caja.rep{border-color:var(--teal)}.caja.rep h3{color:#00857a}
+figure.fig{margin:14px 0;background:#14142e;border-radius:16px;padding:10px}
+figure.fig svg{width:100%;height:auto;display:block}
+figure.fig figcaption{color:#d9d6ff;font-size:.8rem;padding:6px 8px 2px}
+.q{border:2px solid #ece9ff;border-radius:14px;padding:12px 16px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:700}
+.q ul{margin:0 0 8px;padding-left:20px}
+.q details summary{cursor:pointer;color:var(--indigo);font-weight:800}
+.q details p{margin:8px 0 0;font-weight:500;background:#e9f9f7;padding:8px 12px;border-radius:10px}
+.rel ul{padding-left:20px}
+.rel li{margin:4px 0}
+@media(max-width:700px){.dos{grid-template-columns:1fr}section.bloque{padding:18px 16px}}

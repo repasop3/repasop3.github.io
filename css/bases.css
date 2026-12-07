@@ -1,0 +1,81 @@
+/* Página sobria tipo apuntes. Acento único: #00b3a4. Se usa junto con comun.css. */
+:root{--acc:#00b3a4;--accd:#00695f;--tint:#e6f6f4;--ink:#1f1d1a;--mut:#5d5850;--line:#e3ddd0;--bg:#fbf9f4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:68px 20px 90px;-webkit-text-size-adjust:100%}
+main{max-width:720px;margin:0 auto}
+header.cab{margin-bottom:28px}
+.kick{margin:0 0 6px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accd);font-weight:700}
+h1{font-size:2.1rem;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+.sub{margin:0;color:var(--mut)}
+nav.indice{margin:0 0 8px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav.indice b{display:block;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+nav.indice ol{margin:0;padding:0 0 0 1.9em;columns:2;column-gap:28px}
+nav.indice li{margin:2px 0;break-inside:avoid}
+nav.indice a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+nav.indice a:hover,nav.indice a:focus-visible{color:var(--accd);border-color:var(--acc)}
+section{margin-top:56px}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 14px;padding-top:16px;border-top:3px solid var(--acc)}
+h2 .n{color:var(--accd);margin-right:.35em}
+h3{font-size:1.1rem;margin:26px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:1.3em}
+li{margin:4px 0}
+li::marker{color:var(--accd)}
+strong{font-weight:700}
+.nota{margin:16px 0;padding:10px 16px;border-left:3px solid var(--acc);background:var(--tint);font-size:.97rem}
+.persona{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center;margin:22px 0 22px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.persona svg{width:132px;height:auto;display:block;border-radius:8px}
+.persona h3{margin:0;font-size:1.25rem}
+.persona .meta{margin:2px 0 8px;font-size:.88rem;color:var(--mut)}
+.persona .idea{margin:0;font-weight:600;line-height:1.45}
+.persona .idea::before{content:"Idea clave";display:block;color:var(--accd);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 28px;margin:18px 0}
+.galeria .persona{grid-template-columns:96px 1fr;gap:14px;margin:0;border-bottom:0;padding:16px 0}
+.galeria .persona svg{width:96px}
+.galeria .persona h3{font-size:1.05rem}
+.galeria .persona .idea{font-size:.95rem}
+.fig{margin:24px auto;max-width:520px}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:.88rem;color:var(--mut);margin-top:6px;text-align:center}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.96rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border-bottom:2px solid var(--acc)}
+.linea{list-style:none;margin:20px 0;padding:0 0 0 26px;border-left:2px solid var(--acc)}
+.linea li{position:relative;margin:0 0 22px;padding-left:6px}
+.linea li::before{content:"";position:absolute;left:-34px;top:.5em;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.linea .era{display:block;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accd);font-weight:700}
+.linea b{display:block;font-size:1.1rem}
+.linea .quien{display:block;font-size:.9rem;color:var(--mut)}
+.dos{columns:2;column-gap:28px;padding-left:1.4em}
+.dos li{break-inside:avoid}
+.flujo{list-style:none;padding:0;margin:16px 0;counter-reset:f}
+.flujo li{counter-increment:f;position:relative;padding:8px 0 8px 40px;margin:0;border-bottom:1px solid var(--line)}
+.flujo li::before{content:counter(f);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#1f1d1a;font-weight:700;font-size:.9rem;text-align:center;line-height:26px}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.chips li{margin:0;padding:3px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:.95rem}
+.chips li.fund{border-color:var(--acc);font-weight:700}
+footer{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--mut)}
+/* Repaso (motor comun.js) con el acento de esta materia */
+#repaso{margin-top:8px}
+.rp-barra i{background:var(--acc)}
+.rp-o{border-radius:6px;border-color:#d8d2c4;background:#fff;font-size:1rem}
+.rp-o:hover:not(:disabled){border-color:var(--accd)}
+.rp-q{font-size:1.1rem}
+.rp-exp{border-left-color:var(--acc);background:var(--tint);border-radius:0}
+.rp-sig{background:var(--accd);border-radius:6px}
+.rp-ref{border-color:var(--acc);background:var(--tint);border-radius:6px}
+.rp-ref a{color:var(--accd)}
+@media(max-width:560px){
+  body{font-size:17px;padding:64px 16px 70px}
+  h1{font-size:1.75rem}
+  h2{font-size:1.3rem}
+  nav.indice ol{columns:1}
+  .dos{columns:1}
+  .persona{grid-template-columns:104px 1fr;gap:14px}
+  .persona svg{width:104px}
+  .galeria .persona{grid-template-columns:88px 1fr}
+  .galeria .persona svg{width:88px}
+  table{font-size:.9rem}
+  th,td{padding:7px 6px}
+}

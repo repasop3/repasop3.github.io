@@ -1,0 +1,75 @@
+/* Ciclo cardíaco: esquema 2D por pasos (principal) + vista 3D opcional. */
+.c2{margin:0 0 22px}
+.c2-pasos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 10px}
+.c2 button,.c3d button{font:inherit;font-size:.95rem;padding:6px 14px;min-height:40px;border:1px solid #c9c2b2;background:#fff;color:var(--ink);border-radius:6px;cursor:pointer}
+.c2 button:hover,.c3d button:hover{border-color:var(--acc-t)}
+.c2-pasos button{min-width:40px;padding:6px 0;border-radius:50%;font-weight:700}
+.c2-pasos button.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.c2-svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
+.c2-txt{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--acc);background:#f4efe3}
+.c2-txt .c2-n{margin:0 0 2px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:700}
+.c2-txt .c2-f{margin:0;font-size:1.2rem;line-height:1.4;font-weight:700}
+.c2-txt .c2-p{margin:4px 0 0;font-size:.92rem;color:var(--soft)}
+.c2-chip{display:inline-block;margin:8px 0 0;padding:2px 10px;border:1.5px solid var(--ink);border-radius:999px;font-size:.85rem;font-weight:700;background:#fff}
+.c2-chip[hidden]{display:none}
+.c2-nav{display:flex;gap:10px;margin:10px 0 0}
+.c2-nav button{flex:1;font-weight:600}
+.c2-nav button:disabled{opacity:.4;cursor:default}
+.c2-ley{margin:10px 0 0;font-size:.88rem;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 14px}
+.c2-ley i{display:inline-block;width:.9em;height:.9em;margin-right:5px;border-radius:2px;vertical-align:-1px;border:2px solid}
+.c2-ley .az{background:#dbe6fa;border-color:#2f5fb8}.c2-ley .ro{background:#f9dcdc;border-color:#c43535}
+.c2-ley .ab{background:#1f9d55;border-color:#1f9d55;height:.35em;vertical-align:.2em}.c2-ley .ce{background:#d12c2c;border-color:#d12c2c;height:.35em;vertical-align:.2em}
+
+/* partes del esquema */
+.c2-svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.c2-svg .cam,.c2-svg .tu-o,.c2-svg .caja,.c2-svg .cuello{transition:fill .4s,stroke .4s,stroke-width .4s}
+.c2-svg .tu-f{transition:stroke .4s}
+.c2-svg .cam{fill:#f1f2f5;stroke:#dde0e6;stroke-width:2}
+.c2-svg .cuello{fill:#f1f2f5;stroke:none}
+.c2-svg .cam.az.l1{fill:#e6eefb;stroke:#2f5fb8;stroke-width:3}
+.c2-svg .cam.ro.l1{fill:#fbe8e8;stroke:#c43535;stroke-width:3}
+.c2-svg .cam.az.l2{fill:#cfdcf7;stroke:#1f4fae;stroke-width:7}
+.c2-svg .cam.ro.l2{fill:#f5c9c9;stroke:#b02323;stroke-width:7}
+.c2-svg .cuello.az{fill:#e6eefb}.c2-svg .cuello.ro{fill:#fbe8e8}
+.c2-svg .tu-o{fill:none;stroke:#dde0e6;stroke-width:38}
+.c2-svg .tu-f{fill:none;stroke:#f1f2f5;stroke-width:30}
+.c2-svg .tubo.az .tu-o{stroke:#2f5fb8}.c2-svg .tubo.az .tu-f{stroke:#dbe6fa}
+.c2-svg .tubo.ro .tu-o{stroke:#c43535}.c2-svg .tubo.ro .tu-f{stroke:#f9dcdc}
+.c2-svg .caja{fill:#f1f2f5;stroke:#dde0e6;stroke-width:2}
+.c2-svg .caja.on{fill:#fff;stroke:#3b3f4a;stroke-width:4}
+.c2-svg .caja-t{font-size:26px;font-weight:700;text-anchor:middle;fill:#b5bac4;transition:fill .4s}
+.c2-svg .caja-t.on{fill:#222330}
+.c2-svg .nom{font-size:27px;font-weight:700;text-anchor:middle;fill:#1b1c24;transition:opacity .3s}
+.c2-svg .vb{font-size:22px;font-weight:600;text-anchor:middle;fill:#3a3f4c;transition:opacity .3s}
+.c2-svg .nom.x,.c2-svg .vb.x,.c2-svg .tl.x{opacity:0}
+.c2-svg .tl{font-size:23px;font-weight:700;fill:#1b1c24;transition:opacity .3s}
+.c2-svg .tag{font-size:21px;font-weight:800;text-anchor:middle;transition:fill .3s}
+.c2-svg .tag.ab{fill:#17703f}.c2-svg .tag.ce{fill:#b3261e}
+.c2-svg .gate rect{transform-box:fill-box;transition:transform .5s ease,fill .35s}
+.c2-svg .gate .l{transform-origin:left center}.c2-svg .gate .r{transform-origin:right center}
+.c2-svg .gate.ab rect{fill:#1f9d55;transform:scaleX(.4)}
+.c2-svg .gate.ce rect{fill:#d12c2c;transform:scaleX(1)}
+.c2-svg .fl path{fill:none;stroke-linejoin:round;stroke-linecap:butt;stroke-dasharray:1;stroke-dashoffset:0}
+.c2-svg .fl.az path{stroke:#1f4fae}.c2-svg .fl.ro path{stroke:#c43535}
+.c2-svg .fl.az polygon{fill:#1f4fae}.c2-svg .fl.ro polygon{fill:#c43535}
+.c2-svg .fl.anim path{animation:c2draw .8s ease-out both}
+.c2-svg .fl.anim polygon{animation:c2fade .3s .55s ease-out both}
+@keyframes c2draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes c2fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .c2-svg *{transition:none!important;animation:none!important}
+}
+
+/* vista 3D opcional */
+.c3d-det{margin:0 0 20px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.c3d-det>summary{padding:12px 16px;cursor:pointer;font-weight:700;font-size:1.02rem}
+.c3d-det[open]>summary{border-bottom:1px solid var(--line)}
+.c3d{padding:12px}
+.c3d-stage{border:1px solid var(--line);background:#f3eee4;border-radius:4px;overflow:hidden}
+#c3d-cv{display:block;width:100%;aspect-ratio:4/3.4;max-height:520px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#c3d-cv.arr{cursor:grabbing}
+.c3d-fb{padding:30px 20px;font-size:.95rem;text-align:center}
+.c3d.c3d-sin #c3d-cv,.c3d.c3d-sin .c3d-rot{display:none}
+.c3d-rot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.c3d-sub{margin:8px 0 0;font-size:.88rem;color:var(--soft)}
+@media(max-width:640px){#c3d-cv{aspect-ratio:1/1}}
