@@ -24,7 +24,7 @@
     { corto: 'Bases filosóficas', largo: 'Bases Filosóficas', c: 3, lado: 'abj', rot: 22, href: 'bases.html',
       subs: ['Humanismo', 'Solidaridad', 'Responsabilidad', 'Código de ética', 'Biopsicosocial'] },
     { corto: 'Anatomía', largo: 'Anatomía y Fisiología', c: 4, lado: 'abj', href: 'corazon.html',
-      subs: [{ t: 'Célula y homeostasis', href: 'celula.html' }, 'Presión arterial', { t: 'Corazón y ciclo', href: 'corazon.html' }, { t: 'ECG y conducción', href: 'ecg.html' }, { t: 'Nefrología', href: 'nefrologia.html' }, { t: 'Inmunológico', href: 'inmunologia.html' }],
+      subs: [{ t: 'Corazón y ciclo', href: 'corazon.html' }, 'Presión arterial', { t: 'ECG y conducción', href: 'ecg.html' }, { t: 'Nefrología', href: 'nefrologia.html' }, { t: 'Ácido-base', href: 'acidobase.html' }, { t: 'Inmunológico', href: 'inmunologia.html' }, { t: 'Célula y homeostasis', href: 'celula.html' }],
       cadena: [3, 4] }
   ];
   var Zmat = [0.25, -0.3, 0.38, -0.22, 0.1];
