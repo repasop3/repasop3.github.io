@@ -6,7 +6,7 @@
    Respeta Ctrl/Cmd/Shift/clic medio, prefers-reduced-motion, bfcache y tiene temporizador de seguridad. */
 (function () {
   'use strict';
-  var DUR = 1300, SEGURO = 2000;
+  var DUR = 2300, SEGURO = 3800;
   var mask = null, busy = false, ov = null, cv = null, raf = 0, seg = 0, hero = null, prevHeroStyle = '', mcv = null, gl = null, tex = null;
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -127,53 +127,54 @@
     return c;
   }
 
-  /* ---- shader: remolino (swirl) + compresión hacia el ojo + desenfoque de giro + cromático + estelas ---- */
+  /* ---- shader: espiral con anillos y sectores desgarrados, jalón radial, desenfoque, cromático, estelas ---- */
   var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FS = [
     'precision highp float;',
-    'uniform sampler2D T;uniform vec2 R;uniform vec2 E;uniform float P;uniform float ER;uniform float Rm;uniform float TM;',
+    'uniform sampler2D T;uniform vec2 R;uniform vec2 E;uniform vec2 SH;uniform float P;uniform float ER;uniform float Rm;uniform float TM;',
     'const float PI=3.14159265;',
+    'float hs(float n){return fract(sin(n*127.1+4.3)*43758.5453);}',
     'vec2 rot(vec2 d,float a){float c=cos(a),s=sin(a);return vec2(c*d.x-s*d.y,s*d.x+c*d.y);}',
     'vec3 samp(vec2 src){vec2 uv=src/R;float ins=smoothstep(0.,.02,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));return texture2D(T,uv).rgb*ins;}',
     'void main(){',
-    ' vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec2 d=p-E;float r=length(d);float rn=r/Rm;',
-    ' float Pm=pow(P,1.4);float e=Pm*Pm*(3.-2.*Pm);float e2=e*e;',
-    ' float sm=smoothstep(0.,1.,rn);',
-    ' float k=1.-e*(.99-.5*sm);',
-    ' float tw=(1.4*e+13.*e2)*exp(-rn*2.4)+e*.35;',
-    ' float bl=(.10*e+.9*e2)*exp(-rn*2.2)+.03*e;',
-    ' vec3 col=vec3(0.);float wsum=0.;',
-    ' float ca=.03*e+.04*e2*exp(-rn*3.);',
-    ' for(int i=0;i<9;i++){',
-    '  float f=float(i)/8.-.5;float w=1.-abs(f)*1.2;',
-    '  vec2 dd=d/max(k,.004);',
-    '  vec2 sR=E+rot(dd,-(tw+f*bl)*(1.+ca*2.5));',
-    '  vec2 sG=E+rot(dd,-(tw+f*bl));',
-    '  vec2 sB=E+rot(dd,-(tw+f*bl)*(1.-ca*2.5));',
-    '  col+=vec3(samp(sR).r,samp(sG).g,samp(sB).b)*w;wsum+=w;',
+    ' vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);vec2 d=p-E;float r=length(d);float rn=r/Rm;float a=atan(d.y,d.x);',
+    ' float Pm=pow(P,1.2);float e=Pm*Pm*(3.-2.*Pm);float e2=e*e;float e3=e2*e;',
+    // sectores en espiral que se desgarran: cada uno se jala distinto
+    ' float aa=a+1.7*log(rn+.07)-P*3.2;',
+    ' float sa=aa/(2.*PI)*14.;float si=mod(floor(sa),14.);float sf=fract(sa);',
+    ' float sec=hs(si)-.5;',
+    ' float k=1.-pow(e,1.5)*(.99-.5*smoothstep(0.,1.,rn));',
+    ' k*=1.+sec*.5*e*(1.-.6*e2);k=max(k,.004);',
+    // anillos concentricos que giran distinto (efecto de discos apilados)
+    ' float bn=floor(rn*8.);float bh=hs(bn+9.)-.5;',
+    ' float tw=(1.8*e+12.*e3)/(rn*2.2+.35)*.55+e*.4+bh*e*1.8+sec*e*.6;',
+    ' float bl=(.08*e+.7*e2)*exp(-rn*1.8)+.02*e;float rb=.22*e;',
+    ' float ca=.03*e+.05*e2*exp(-rn*2.5);',
+    ' vec3 col=vec3(0.);float ws=0.;',
+    ' for(int i=0;i<12;i++){',
+    '  float f=float(i)/11.-.5;float w=1.-abs(f)*1.3;',
+    '  vec2 dd=d/(k*(1.+f*rb));float an=tw+f*bl;',
+    '  vec2 sR=E+rot(dd,-an*(1.+ca*2.5))+SH;vec2 sG=E+rot(dd,-an)+SH;vec2 sB=E+rot(dd,-an*(1.-ca*2.5))+SH;',
+    '  col+=vec3(samp(sR).r,samp(sG).g,samp(sB).b)*w;ws+=w;',
     ' }',
-    ' col/=wsum;',
-    ' col*=1.-smoothstep(.8,.985,P);',
-    // vacío con textura de espiral y estelas que fluyen hacia el ojo
-    ' float a=atan(d.y,d.x);',
-    ' float ph=a*4.-3.1*log(rn+.035)+P*17.+TM*.0;',
-    ' float st=pow(.5+.5*cos(ph),5.);',
-    ' float ph2=a*7.+4.2*log(rn+.05)-P*23.;',
-    ' float st2=pow(.5+.5*cos(ph2),9.);',
-    ' float env=smoothstep(0.,.18,P)*(1.-smoothstep(.9,1.,P));',
-    ' float fall=exp(-rn*1.6)*smoothstep(0.,.03,rn);',
-    ' vec3 vac=vec3(.012,.004,.035)+(vec3(.62,.2,1.)*st+vec3(1.,.22,.38)*st2*.8)*fall*env*.55;',
-    ' float edge=(col.r+col.g+col.b);',
-    ' vec3 outc=col+vac*(1.-clamp(edge*2.5,0.,1.))*e+vac*.18*env*(st+st2)*fall;',
-    ' outc=mix(outc,vac*.9+col,0.);',
-    // oscurecimiento global y del borde (viñeta del remolino)
-    ' outc*=1.-e*.55*smoothstep(.2,1.,rn);',
-    // agujero del ojo con aro luminoso
-    ' float hr=ER*(1.+.35*e+.9*e2);',
-    ' float pul=.5+.5*sin(TM*22.);',
-    ' float ring=exp(-pow((r-hr)/(ER*(.45+.3*e)),2.));',
-    ' vec3 rc=mix(vec3(.55,.2,1.),vec3(1.,.15,.3),.5+.5*sin(a*3.+TM*9.))*ring*(.55+.35*pul)*smoothstep(0.,.1,P);',
-    ' outc+=rc;',
+    ' col/=ws;col*=1.-smoothstep(.84,.985,P);',
+    // vacio: estelas en espiral que fluyen al ojo
+    ' float ph=aa*4.-3.1*log(rn+.035)+P*19.;float st=pow(.5+.5*cos(ph),5.);',
+    ' float ph2=a*7.+4.2*log(rn+.05)-P*27.;float st2=pow(.5+.5*cos(ph2),9.);',
+    ' float env=smoothstep(0.,.15,P)*(1.-smoothstep(.92,1.,P));',
+    ' float fall=exp(-rn*1.5)*smoothstep(0.,.03,rn);',
+    ' vec3 vac=vec3(.012,.004,.035)+(vec3(.62,.2,1.)*st+vec3(1.,.22,.38)*st2*.8)*fall*env*.7;',
+    ' float edge=col.r+col.g+col.b;',
+    ' vec3 outc=col+vac*(1.-clamp(edge*2.5,0.,1.))*e+vac*.2*env*(st+st2)*fall;',
+    // grietas luminosas en los bordes de los sectores
+    ' float sd=min(sf,1.-sf);float seam=smoothstep(.09,0.,sd)*e*(1.-smoothstep(.85,1.,P))*smoothstep(.04,.2,rn);',
+    ' outc=mix(outc,vec3(.04,0.,.1),seam*.55);outc+=vec3(.7,.25,1.)*smoothstep(.025,0.,sd)*seam*.9;',
+    ' outc*=1.-e*.6*smoothstep(.15,1.,rn);',
+    // ojo con aro luminoso
+    ' float hr=ER*(1.+.4*e+1.0*e2);float pul=.5+.5*sin(TM*24.);',
+    ' float ring=exp(-pow((r-hr)/(ER*(.5+.35*e)),2.));',
+    ' vec3 rc=mix(vec3(.55,.2,1.),vec3(1.,.15,.3),.5+.5*sin(a*3.+TM*10.))*ring*(.6+.4*pul)*smoothstep(0.,.08,P);',
+    ' outc+=rc;outc+=vec3(.9,.5,1.)*exp(-rn*9.)*e2*.5;',
     ' float hole=1.-smoothstep(hr-ER*.18,hr+ER*.04,r);',
     ' outc=mix(outc,vec3(0.),hole);',
     ' gl_FragColor=vec4(outc,1.);',
@@ -191,7 +192,7 @@
     var b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b);
     g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
     var al = g.getAttribLocation(pr, 'a'); g.enableVertexAttribArray(al); g.vertexAttribPointer(al, 2, g.FLOAT, false, 0, 0);
-    var U = {}; ['T', 'R', 'E', 'P', 'ER', 'Rm', 'TM'].forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
+    var U = {}; ['T', 'R', 'E', 'SH', 'P', 'ER', 'Rm', 'TM'].forEach(function (n) { U[n] = g.getUniformLocation(pr, n); });
     g.U = U; return g;
   }
 
@@ -204,6 +205,45 @@
     c.style.cssText = 'position:absolute;pointer-events:none;opacity:0;width:' + base + 'px;height:' + base + 'px;left:' + (x - EX * sc).toFixed(1) + 'px;top:' + (y - EY * sc).toFixed(1) + 'px;filter:drop-shadow(0 0 18px rgba(0,0,0,.6))';
     cont.appendChild(c);
     return { el: c, er: 22 * sc };
+  }
+
+  /* ---- capa 2D: escombros y estelas que se espiralizan hacia el ojo, ondas que se contraen, brillo del ojo ---- */
+  function crearFx(cont, W, H, x, y, Rm) {
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    c.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none';
+    cont.appendChild(c);
+    var q = c.getContext('2d'); if (!q) { return null; }
+    var pal = ['#ffffff', '#b9a7ff', '#8b85ff', '#ff6fa8', '#ffc247', '#7fd8ff', '#ff4d6d'];
+    var n = W < 600 ? 140 : 300, ps = [], i;
+    for (i = 0; i < n; i++) {
+      ps.push({ a: Math.random() * 6.2832, r: 25 + Math.pow(Math.random(), 0.75) * Rm, t: Math.random() * 0.6,
+        s: 1.4 + Math.random() * 2.6, w: 0.8 + Math.random() * 2.2, c: pal[(Math.random() * pal.length) | 0], sh: Math.random() < 0.3, z: 2 + Math.random() * 6 });
+    }
+    function pos(o, u) { var r = o.r * Math.pow(1 - u, 2.3), a = o.a + o.s * Math.pow(u, 1.5) * 3.4; return [x + Math.cos(a) * r, y + Math.sin(a) * r, a, r]; }
+    return function (p, er, now) {
+      q.clearRect(0, 0, W, H);
+      q.globalCompositeOperation = 'lighter'; q.lineCap = 'round';
+      // ondas que se contraen hacia el ojo
+      for (var k = 0; k < 4; k++) {
+        var f = (p * 2.4 + k / 4) % 1, rad = Rm * 0.95 * Math.pow(1 - f, 1.6) + er, al = Math.sin(f * 3.1416) * 0.32 * Math.min(1, p * 6) * (1 - Math.max(0, (p - 0.88) / 0.12));
+        q.beginPath(); q.arc(x, y, rad, 0, 6.2832); q.lineWidth = 1 + (1 - f) * 4; q.strokeStyle = 'rgba(' + (k % 2 ? '255,90,150' : '150,100,255') + ',' + al.toFixed(3) + ')'; q.stroke();
+      }
+      // escombros / estelas
+      for (i = 0; i < n; i++) {
+        var o = ps[i], u = (p - o.t) / (0.9 - o.t); if (u <= 0 || u >= 1) { continue; }
+        var P1 = pos(o, u), P0 = pos(o, Math.max(0, u - 0.07)), al2 = Math.min(1, u * 6) * (1 - u * u * u);
+        q.globalAlpha = al2; q.strokeStyle = q.fillStyle = o.c;
+        if (o.sh) { q.save(); q.translate(P1[0], P1[1]); q.rotate(P1[2] * 3 + u * 9); var z = o.z * (1 - u * 0.7); q.fillRect(-z, -z * 0.45, z * 2, z * 0.9); q.restore(); }
+        else { q.lineWidth = o.w * (1 - u * 0.6); q.beginPath(); q.moveTo(P0[0], P0[1]); q.lineTo(P1[0], P1[1]); q.stroke(); }
+      }
+      q.globalAlpha = 1;
+      // brillo del ojo
+      var gp = 0.5 + 0.5 * Math.sin(now * 22), gr = er * (2.6 + 2.2 * p) * (1 + 0.15 * gp), ga = Math.min(1, p * 5) * (1 - Math.max(0, (p - 0.9) / 0.1));
+      var g = q.createRadialGradient(x, y, er * 0.6, x, y, gr);
+      g.addColorStop(0, 'rgba(255,60,120,' + (0.55 * ga).toFixed(3) + ')'); g.addColorStop(0.45, 'rgba(140,70,255,' + (0.3 * ga).toFixed(3) + ')'); g.addColorStop(1, 'rgba(60,0,120,0)');
+      q.fillStyle = g; q.beginPath(); q.arc(x, y, gr, 0, 6.2832); q.fill();
+      q.globalCompositeOperation = 'source-over';
+    };
   }
 
   function lanzar(url, x, y) {
@@ -239,6 +279,8 @@
 
     if (usaGL) {
       ov.appendChild(cv);
+      var Rm0 = Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
+      var fx = crearFx(ov, W, H, x, y, Rm0);
       mk = ojoMascara(ov, x, y, W, H);
       var Rm = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) * pix;
       var pintada = false;
@@ -247,8 +289,10 @@
         var now = performance.now();
         var p = Math.min(1, (now - t0) / DUR);
         gl.uniform1i(gl.U.T, 0); gl.uniform2f(gl.U.R, cv.width, cv.height); gl.uniform2f(gl.U.E, x * pix, y * pix);
+        var amp = pix * (1.5 + 16 * p * (1 - p) * 4 * (p < 0.9 ? 1 : 0)); gl.uniform2f(gl.U.SH, (Math.random() - 0.5) * amp, (Math.random() - 0.5) * amp);
         gl.uniform1f(gl.U.P, p); gl.uniform1f(gl.U.ER, (mk ? mk.er : 24) * pix); gl.uniform1f(gl.U.Rm, Rm); gl.uniform1f(gl.U.TM, (now - t0) / 1000);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (fx) { fx(p, mk ? mk.er : 24, (now - t0) / 1000); }
         if (!pintada) { pintada = true; hero.style.visibility = 'hidden'; }
         if (mk) {   // la máscara no se mueve: fundido rápido, latido de brillo y fundido final
           var a = Math.min(1, p / 0.09) * (1 - Math.max(0, (p - 0.86) / 0.14));
