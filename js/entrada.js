@@ -37,6 +37,6 @@
     '<path d="M128 8C206 8 246 62 240 128C236 182 190 236 128 250C66 236 20 182 16 128C10 62 50 8 128 8Z" fill="url(#kmg)" stroke="#5a1c00" stroke-width="6"/>' +
     '<g clip-path="url(#kmc)" fill="none" stroke="rgba(110,35,0,.78)" stroke-linecap="round" stroke-width="6">' + espiral() + '</g>' +
     '<circle cx="168" cy="118" r="22" fill="#04000a" stroke="#3a1000" stroke-width="8"/></svg>';
-  var h = document.documentElement; h.classList.add('km-in'); h.appendChild(v); h.appendChild(sp); h.appendChild(m);   /* fuera de body: body se anima y arrastraría a la máscara */
+  var h = document.documentElement; h.classList.add('km-in'); h.appendChild(v); h.appendChild(sp);   /* fuera de body: body se anima y arrastraría a la máscara */
   setTimeout(function () { h.classList.remove('km-in'); if (v.parentNode) { v.parentNode.removeChild(v); } if (sp.parentNode) { sp.parentNode.removeChild(sp); } if (m.parentNode) { m.parentNode.removeChild(m); } if (s.parentNode) { s.parentNode.removeChild(s); } }, 900);
 })();

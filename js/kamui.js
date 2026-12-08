@@ -197,14 +197,9 @@
   }
 
   function ojoMascara(cont, x, y, W, H) {
-    // máscara FIJA: solo fundido de entrada y latido de brillo; el ojo queda en (x,y)
-    var spr = crearMascara(); if (!spr) { return null; }
-    var base = Math.min(W, H) * (W < 600 ? 0.5 : 0.36), sc = base / MS, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var c = document.createElement('canvas'); c.width = Math.round(base * dpr); c.height = Math.round(base * dpr);
-    var q = c.getContext('2d'); q.drawImage(spr, 0, 0, c.width, c.height);
-    c.style.cssText = 'position:absolute;pointer-events:none;opacity:0;width:' + base + 'px;height:' + base + 'px;left:' + (x - EX * sc).toFixed(1) + 'px;top:' + (y - EY * sc).toFixed(1) + 'px;filter:drop-shadow(0 0 18px rgba(0,0,0,.6))';
-    cont.appendChild(c);
-    return { el: c, er: 22 * sc };
+    // sin máscara: solo se calcula el radio del agujero (hoyo negro); el elemento es un dummy sin montar
+    var base = Math.min(W, H) * (W < 600 ? 0.5 : 0.36), sc = base / MS;
+    return { el: document.createElement('div'), er: 22 * sc };
   }
 
   /* ---- capa 2D: escombros y estelas que se espiralizan hacia el ojo, ondas que se contraen, brillo del ojo ---- */
