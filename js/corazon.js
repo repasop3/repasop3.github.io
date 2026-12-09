@@ -128,7 +128,7 @@
   ];
   function montar() {
     var box = document.getElementById('repaso');
-    if (box && window.Repaso) { window.Repaso.montar(box, PREGUNTAS); }
+    if (box && window.Repaso) { window.Repaso.montar(box, PREGUNTAS.concat(window.PREGUNTAS_VASOS || [])); }
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', montar); } else { montar(); }
 })();

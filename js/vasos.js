@@ -144,5 +144,6 @@
     { t: 'Enfermería', q: 'Un paciente en choque séptico tiene la presión muy baja. ¿Qué mecanismo lo explica?', o: ['Vasoconstricción generalizada', 'Vasodilatación generalizada', 'Aumento de la resistencia periférica', 'Exceso de angiotensina II'], c: 1, r: 'Hay vasodilatación en todo el cuerpo: cae la resistencia y la presión.', a: '#s6' },
     { t: 'Enfermería', q: 'La nitroglicerina puede causar mareo o hipotensión porque:', o: ['Contrae las arterias', 'Libera óxido nítrico y dilata los vasos', 'Aumenta el gasto cardíaco', 'Bloquea la histamina'], c: 1, r: 'Libera óxido nítrico, dilata los vasos y baja la presión.', a: '#s6' }
   ];
-  if (window.Repaso && $('repaso')) Repaso.montar($('repaso'), P);
+  if ($('s7')) { if (window.Repaso && $('repaso')) Repaso.montar($('repaso'), P); }
+  else { P.forEach(function (p) { p.a = '#vasos'; }); window.PREGUNTAS_VASOS = P; }
 })();
