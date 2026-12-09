@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="css/corazon-simple.css">
 <link rel="stylesheet" href="css/corazon3d.css">
 <link rel="stylesheet" href="css/comun.css?v=7">
+<link rel="stylesheet" href="css/vasos.css?v=2">
+<style>#vasos{--fil:#d9d9e6;--mut:#5b6270;--ac:#00796f;--ac2:#00b3a4;--tx:#1f2430}#vasos .nota{font-size:.9rem;color:#5b6270}</style>
 <link rel="stylesheet" href="css/indice.css?v=1">
 </head>
 <body class="corazon">
@@ -26,7 +28,8 @@
   <a href="#gasto">6 Gasto cardíaco</a>
   <a href="#sangre">7 Sangre</a>
   <a href="#presion">8 Presión arterial</a>
-  <a href="#ruidos">9 Ruidos (ampliación)</a>
+  <a href="#vasos">9 Vasos (ampliación)</a>
+  <a href="#ruidos">10 Ruidos (ampliación)</a>
   <a href="#repaso-sec">Repaso</a>
   <a href="ecg.html">Siguiente: ECG</a>
 </nav>
@@ -322,8 +325,47 @@
   </ul>
 </section>
 
+<section id="vasos">
+  <h2><small>9</small>Vasoconstricción y vasodilatación <em>(ampliación)</em></h2>
+  <ul>
+    <li><strong>Vasoconstricción:</strong> el músculo liso de la pared se contrae y la luz se estrecha. Sube la resistencia y la presión, llega menos sangre y se pierde menos calor (piel pálida y fría).</li>
+    <li><strong>Vasodilatación:</strong> el músculo se relaja y la luz se ensancha. Baja la resistencia y la presión, llega más sangre y se pierde más calor (piel roja y caliente).</li>
+    <li>El flujo depende del radio a la <strong>cuarta potencia</strong>: si el radio baja a la mitad, el flujo baja a 1/16.</li>
+    <li><strong>Constrictores:</strong> noradrenalina (α1), angiotensina II, vasopresina, endotelina, frío. <strong>Dilatadores:</strong> óxido nítrico, histamina, calor, CO₂, H⁺ y lactato.</li>
+  </ul>
+  <p>Mueve la barra o toca un estímulo y mira qué pasa:</p>
+  <div class="sim" id="sim">
+    <div class="sim-top">
+      <svg id="sv-largo" viewBox="0 0 640 260" role="img" aria-label="Vaso sanguíneo en corte longitudinal con glóbulos rojos en movimiento"></svg>
+      <svg id="sv-corte" class="corte" viewBox="0 0 200 200" role="img" aria-label="Vaso sanguíneo en corte transversal"></svg>
+    </div>
+    <div class="ctl">
+      <label for="rango"><span>Diámetro del vaso</span><span id="v-radio">100 %</span></label>
+      <input type="range" id="rango" min="40" max="160" step="1" value="100">
+      <div class="ext"><span>◀ Vasoconstricción</span><span>Vasodilatación ▶</span></div>
+    </div>
+    <div class="lec" aria-live="polite">
+      <div><b id="o-flujo">100 %</b><span>Flujo de sangre</span><div class="bar"><i id="b-flujo"></i></div></div>
+      <div><b id="o-res">100 %</b><span>Resistencia</span><div class="bar"><i id="b-res"></i></div></div>
+      <div><b id="o-pa">Normal</b><span>Presión arterial</span><div class="bar"><i id="b-pa"></i></div></div>
+      <div><b id="o-piel">Normal</b><span>Piel</span></div>
+    </div>
+    <p class="nota" style="margin:6px 0 4px">Toca un estímulo:</p>
+    <div class="chips" id="chips"></div>
+    <p class="expl" id="expl">Elige un estímulo para ver qué hace el cuerpo y por qué.</p>
+  </div>
+  <p class="nota">Modelo didáctico: los porcentajes son relativos al vaso en reposo, no valores clínicos.</p>
+  <h3>Escenarios del cuerpo</h3>
+  <div class="sim">
+    <div class="chips" id="esc-chips"></div>
+    <div class="esc" id="esc"></div>
+    <p class="expl" id="esc-expl">Elige una situación.</p>
+  </div>
+  <p><a href="vasos.html">Ver la página completa con tabla de mediadores y aplicaciones en enfermería →</a></p>
+</section>
+
 <section id="ruidos">
-  <h2><small>9</small>Ruidos cardíacos <em>(ampliación)</em></h2>
+  <h2><small>10</small>Ruidos cardíacos <em>(ampliación)</em></h2>
   <p><em>No está en la guía del profesor; sirve de apoyo para el ciclo cardíaco.</em></p>
   <div class="tabla"><table>
     <tr><th>Ruido</th><th>Cuándo</th><th>Causa</th></tr>
@@ -350,7 +392,8 @@
 <footer>Material de estudio. No sustituye la valoración clínica ni los protocolos del lugar.</footer>
 <script src="js/entrada.js?v=3" defer></script>
 <script src="js/comun.js?v=9" data-inicio="index.html"></script>
-<script src="js/corazon.js"></script>
+<script src="js/vasos.js?v=2"></script>
+<script src="js/corazon.js?v=2"></script>
 <script src="js/corazon3d.js"></script>
 <script src="js/ciclo2d.js"></script>
 <script src="js/indice.js?v=2" defer></script>
