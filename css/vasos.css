@@ -1,0 +1,37 @@
+/* Vasoconstricción y vasodilatación: simulador y escenarios. Usa celula.css como base. */
+.sim{margin:16px 0 8px;padding:14px;border:1px solid var(--fil);border-radius:14px;background:#fff}
+.sim svg{width:100%;height:auto;display:block}
+.sim text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sim-top{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center}
+.sim .lbl{font-size:12px;fill:#5b6270}
+.ctl{margin:12px 0 4px}
+.ctl label{display:flex;justify-content:space-between;font-weight:650;font-size:.95rem;margin-bottom:4px}
+.ctl input[type=range]{width:100%;height:34px;accent-color:#00796f}
+.ctl .ext{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:inherit;font-size:.9rem;font-weight:600;padding:8px 12px;border:1.5px solid #cfd8d6;border-radius:99px;background:#fff;color:var(--tx);cursor:pointer;min-height:40px}
+.chip:hover{border-color:var(--ac)}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.chip.c{border-color:#c0415d}.chip.c.on{background:#c0415d;border-color:#c0415d}
+.chip.d{border-color:#2a7fc0}.chip.d.on{background:#2a7fc0;border-color:#2a7fc0}
+.lec{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.lec>div{border:1px solid var(--fil);border-radius:10px;padding:8px 6px;text-align:center;background:#fbfaf5}
+.lec b{display:block;font-size:1.25rem}
+.lec span{font-size:.78rem;color:var(--mut)}
+.bar{height:8px;border-radius:4px;background:#e8e6dc;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;width:50%;background:var(--ac);transition:width .2s}
+.expl{margin:8px 0 0;padding:12px 14px;border-left:4px solid var(--ac2);background:#f0faf8;border-radius:6px;font-size:.96rem;min-height:3.2em}
+.expl.c{border-color:#c0415d;background:#fdf0f3}
+.expl.d{border-color:#2a7fc0;background:#eef6fd}
+.esc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.esc figure{margin:0;text-align:center}
+.esc svg{width:100%;max-width:150px;height:auto}
+.esc figcaption{font-weight:650;color:var(--tx);font-size:.9rem}
+.esc .fl{font-size:1.4rem;display:block;line-height:1}
+.esc .tx{font-size:.8rem;color:var(--mut);display:block;min-height:2.4em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.vs>div{border:1px solid var(--fil);border-radius:12px;padding:10px 14px}
+.vs h3{margin-top:2px}
+.vs .c h3{color:#c0415d}.vs .d h3{color:#2a7fc0}
+@media(max-width:560px){.sim-top{grid-template-columns:1fr}.lec{grid-template-columns:repeat(2,1fr)}.vs{grid-template-columns:1fr}.esc{gap:4px}.sim-top svg.corte{max-width:150px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
