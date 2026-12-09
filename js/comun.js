@@ -39,9 +39,33 @@
     var i=0,fallos=[],aciertos={},total={};
     P.forEach(function(p){total[p.t]=(total[p.t]||0)+1;aciertos[p.t]=0});
     box.classList.add('rp');
+    function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+    function verAb(p){
+      box.innerHTML='<div class="rp-barra"><i style="width:'+(i/P.length*100)+'%"></i></div><p class="rp-q">'+(i+1)+'. '+esc(p.q)+' <small style="font-weight:600;color:#6b6b80">(pregunta abierta)</small></p>'+
+        '<textarea class="rp-ta" rows="5" aria-label="Tu respuesta" placeholder="Escribe tu respuesta aquí…" style="width:100%;box-sizing:border-box;padding:11px 14px;border:1.5px solid #d6d6e4;border-radius:10px;font:inherit;margin:0 0 8px;resize:vertical"></textarea>'+
+        '<button class="rp-sig" id="rp-chk">Comprobar mi respuesta</button><div class="rp-fb"></div>';
+      var ta=box.querySelector('.rp-ta'),fb=box.querySelector('.rp-fb'),chk=box.querySelector('#rp-chk');
+      chk.onclick=function(){
+        var txt=ta.value.trim();
+        if(!txt){fb.innerHTML='<div class="rp-exp">Escribe tu respuesta antes de comprobarla.</div>';ta.focus();return}
+        var n=norm(txt),hit=[],miss=[];
+        (p.k||[]).forEach(function(k){(new RegExp(k[1]).test(n)?hit:miss).push(k[0])});
+        ta.disabled=true;chk.style.display='none';
+        fb.innerHTML='<div class="rp-exp"><b>Respuesta modelo:</b> '+esc(p.ref)+'</div>'+
+          ((p.k&&p.k.length)?'<p style="margin:6px 0"><b>Ideas que detecté en tu texto:</b> '+(hit.length?esc(hit.join(', ')):'ninguna')+(miss.length?'<br><b>Revisa si te faltó:</b> '+esc(miss.join(', ')):'')+'</p>':'')+
+          '<p style="margin:10px 0 6px"><b>Compara con la respuesta modelo. ¿Tu respuesta cubre lo esencial?</b></p>'+
+          '<button class="rp-o" data-v="1">Sí, la tenía</button><button class="rp-o" data-v="0">No del todo</button>';
+        fb.querySelectorAll('.rp-o').forEach(function(b){b.onclick=function(){
+          if(b.getAttribute('data-v')==='1')aciertos[p.t]++;else fallos.push(p);
+          fb.innerHTML='<div class="rp-exp">'+(b.getAttribute('data-v')==='1'?'Anotada como correcta.':'Anotada para reforzar.')+'</div><button class="rp-sig">'+(i+1<P.length?'Siguiente':'Ver mi resultado')+'</button>';
+          fb.querySelector('.rp-sig').onclick=function(){i++;ver()};
+        }});
+      };
+    }
     function ver(){
       if(i>=P.length)return fin();
       var p=P[i];
+      if(p.ab)return verAb(p);
       box.innerHTML='<div class="rp-barra"><i style="width:'+(i/P.length*100)+'%"></i></div><p class="rp-q">'+(i+1)+'. '+esc(p.q)+'</p>'+
         p.o.map(function(o,k){return '<button class="rp-o" data-k="'+k+'">'+esc(o)+'</button>'}).join('')+'<div class="rp-fb"></div>';
       box.querySelectorAll('.rp-o').forEach(function(b){b.onclick=function(){
@@ -60,7 +84,7 @@
         h+='<div class="rp-tema"><b>'+esc(t)+'</b><span class="b"><i style="width:'+pc+'%;background:'+c+'"></i></span><span>'+pc+'%</span></div>'});
       if(!fallos.length)h+='<div class="rp-ref"><h4>Sin puntos débiles</h4><p>Dominas estos temas. Repásalos de vez en cuando.</p></div>';
       else{h+='<div class="rp-ref"><h4>Para reforzar'+(debiles.length?': '+debiles.map(esc).join(', '):'')+'</h4>';
-        fallos.forEach(function(p){h+='<p><b>'+esc(p.q)+'</b><br>'+esc(p.o[p.c])+(p.r?' — '+esc(p.r):'')+(p.a?' <a href="'+p.a+'">Releer</a>':'')+'</p>'});
+        fallos.forEach(function(p){h+='<p><b>'+esc(p.q)+'</b><br>'+esc(p.ab?p.ref:p.o[p.c])+(p.r?' — '+esc(p.r):'')+(p.a?' <a href="'+p.a+'">Releer</a>':'')+'</p>'});
         h+='</div>'}
       h+='<button class="rp-sig" id="rp-otra">Repetir</button></div>';
       box.innerHTML=h;box.querySelector('#rp-otra').onclick=function(){i=0;fallos=[];temas.forEach(function(t){aciertos[t]=0});ver()};

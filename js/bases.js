@@ -22,5 +22,35 @@
     { t: 'Responsabilidad y vocación', q: 'Un profesional continúa brindando atención de calidad pese a las dificultades propias del entorno laboral. ¿Qué característica refleja?', o: ['Supervisión organizacional','Amor por la profesión','Competencia administrativa','Dependencia institucional'], c: 1, r: 'Seguir cuidando bien pese a las dificultades es vocación: amor por la profesión.', a: '#responsabilidad' },
     { t: 'Responsabilidad y vocación', q: 'Un paciente manifiesta sentirse comprendido porque la enfermera reconoce sus necesidades emocionales además de las físicas. ¿Qué valor profesional se evidencia?', o: ['La planificación estratégica','La gestión eficiente de recursos','La organización del servicio','La empatía asociada a la vocación de cuidado'], c: 3, r: 'El amor por la profesión es vocación de cuidado ligada a la empatía.', a: '#responsabilidad' }
   ];
+  /* 6 de opción múltiple adicionales, repartidas entre las anteriores */
+  var NUEVAS = [
+    { t: 'Ética y persona', q: '¿Cuántos compromisos tiene el Código de Ética para las enfermeras?', o: ['5', '8', '10', '12'], c: 2, r: 'El código tiene 10 compromisos; es una guía dinámica, no una norma rígida.', a: '#etica' },
+    { t: 'Ética y persona', q: '¿Cuál es el valor fundamental entre los diez valores del código de ética?', o: ['Humanidad', 'Tolerancia', 'Confidencialidad', 'Honestidad'], c: 0, r: 'La humanidad es el valor fundamental.', a: '#etica' },
+    { t: 'Ética y persona', q: 'Para Heidegger, la temporalidad es:', o: ['Medir el tiempo con un reloj', 'La conciencia de la finitud: existimos sabiéndonos finitos', 'Vivir solo el presente', 'El orden de los hechos históricos'], c: 1, r: 'Heidegger: el ser humano existe sabiéndose finito (símbolo: el reloj de arena).', a: '#existencia' },
+    { t: 'Ética y persona', q: 'Según Platón, lo verdaderamente real se encuentra en:', o: ['El mundo de las ideas', 'La observación de la naturaleza', 'Las emociones', 'La experiencia de cada persona'], c: 0, r: 'Platón: lo real está en el mundo de las ideas; lo sensible es sombra (la caverna).', a: '#existencia' },
+    { t: 'Práctica y cultura', q: 'La enfermería transcultural, que cuida de acuerdo con la cultura de cada persona, fue desarrollada por:', o: ['Madeleine Leininger', 'Florence Nightingale', 'Dorothea Orem', 'Virginia Henderson'], c: 0, r: 'Madeleine Leininger desarrolló la enfermería transcultural.', a: '#cultura' },
+    { t: 'Ética y persona', q: 'El modelo biopsicosocial de 1980 se atribuye a:', o: ['Durkheim', 'George Engel', 'Martin Buber', 'Erasmo de Róterdam'], c: 1, r: 'George Engel: el paciente es biológico, psicológico y social a la vez (tres dimensiones).', a: '#biopsicosocial' }
+  ];
+  /* 4 preguntas abiertas: el alumno escribe su respuesta (ab:true) */
+  var ABIERTAS = [
+    { ab: true, t: 'Ética y persona', q: 'Escribe los cuatro principios éticos de la atención y explica en una frase qué significa uno de ellos.',
+      ref: 'Beneficencia (actuar a favor del bienestar del paciente), no maleficencia (no dañar), autonomía (respetar su decisión) y justicia (atención equitativa).',
+      k: [['beneficencia', 'benefic'], ['no maleficencia', 'maleficenc|no da[nñ]'], ['autonomía', 'autonom'], ['justicia', 'justicia|equidad|equitativ']], a: '#etica' },
+    { ab: true, t: 'Humanismo y solidaridad', q: 'Explica con tus palabras la diferencia entre solidaridad mecánica y solidaridad orgánica (Durkheim).',
+      ref: 'Mecánica: une a las personas por su similitud. Orgánica: une a personas con funciones distintas que se complementan.',
+      k: [['mecánica = similitud', 'similitud|parecid|iguales'], ['orgánica = funciones que se complementan', 'funcion|complement|distint|diferent']], a: '#solidaridad' },
+    { ab: true, t: 'Filosofía y pensamiento', q: '¿Qué es el razonamiento clínico y qué cosas NO son razonamiento clínico?',
+      ref: 'Es interpretar la situación del paciente con evidencia científica y sus características individuales. No es memorizar protocolos, repetir rutinas ni depender solo de experiencias previas.',
+      k: [['evidencia científica', 'evidencia|cientific'], ['características individuales del paciente', 'individual|caracteristicas|paciente'], ['no es memorizar ni repetir rutinas', 'memoriz|rutina|experiencias previas']], a: '#filosofia' },
+    { ab: true, t: 'Ética y persona', q: 'Menciona las tres dimensiones del paciente biopsicosocial (modelo de Engel) y da un ejemplo de cada una.',
+      ref: 'Biológica (cuerpo, genética, respuesta al tratamiento), psicológica (estrés, ansiedad, autoestima) y social (familia, apoyo, economía, acceso a servicios y cultura).',
+      k: [['biológica', 'biolog'], ['psicológica', 'psicolog'], ['social', 'social']], a: '#biopsicosocial' }
+  ];
+  var MC = [], j = 0;
+  PREGUNTAS.forEach(function (p, n) { MC.push(p); if ((n + 1) % 3 === 0 && j < NUEVAS.length) MC.push(NUEVAS[j++]); });
+  while (j < NUEVAS.length) MC.push(NUEVAS[j++]);
+  /* posiciones (1 a 30) de las abiertas, separadas entre sí */
+  [6, 13, 21, 28].forEach(function (pos, n) { MC.splice(pos - 1, 0, ABIERTAS[n]); });
+  PREGUNTAS = MC;
   Repaso.montar(document.getElementById('repaso'), PREGUNTAS);
 })();
