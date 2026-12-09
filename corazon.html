@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/corazon3d.css">
 <link rel="stylesheet" href="css/comun.css?v=7">
 <link rel="stylesheet" href="css/vasos.css?v=2">
-<style>#vasos{--fil:#d9d9e6;--mut:#5b6270;--ac:#00796f;--ac2:#00b3a4;--tx:#1f2430}#vasos .nota{font-size:.9rem;color:#5b6270}</style>
+<style>#vasos table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}#vasos th,#vasos td{text-align:left;padding:8px 10px;border-bottom:1px solid #d9d9e6;vertical-align:top}#vasos th{border-bottom:2px solid #00796f}#vasos h3{margin:26px 0 6px}#vasos .clave{border-left:3px solid #00b3a4;padding:2px 0 2px 14px;margin:14px 0}#vasos dt{margin-top:10px}#vasos dd{margin:0 0 10px}#vasos{--fil:#d9d9e6;--mut:#5b6270;--ac:#00796f;--ac2:#00b3a4;--tx:#1f2430}#vasos .nota{font-size:.9rem;color:#5b6270}</style>
 <link rel="stylesheet" href="css/indice.css?v=1">
 </head>
 <body class="corazon">
@@ -28,8 +28,8 @@
   <a href="#gasto">6 Gasto cardíaco</a>
   <a href="#sangre">7 Sangre</a>
   <a href="#presion">8 Presión arterial</a>
-  <a href="#vasos">9 Vasos (ampliación)</a>
-  <a href="#ruidos">10 Ruidos (ampliación)</a>
+  <a href="#ruidos">9 Ruidos (ampliación)</a>
+  <a href="#vasos">10 Vasos (ampliación)</a>
   <a href="#repaso-sec">Repaso</a>
   <a href="ecg.html">Siguiente: ECG</a>
 </nav>
@@ -325,15 +325,45 @@
   </ul>
 </section>
 
-<section id="vasos">
-  <h2><small>9</small>Vasoconstricción y vasodilatación <em>(ampliación)</em></h2>
+<section id="ruidos">
+  <h2><small>9</small>Ruidos cardíacos <em>(ampliación)</em></h2>
+  <p><em>No está en la guía del profesor; sirve de apoyo para el ciclo cardíaco.</em></p>
+  <div class="tabla"><table>
+    <tr><th>Ruido</th><th>Cuándo</th><th>Causa</th></tr>
+    <tr><td><strong>S1</strong> «lub»</td><td>Inicio de la sístole</td><td>Cierre de mitral y tricúspide</td></tr>
+    <tr><td><strong>S2</strong> «dub»</td><td>Fin de la sístole</td><td>Cierre de aórtica y pulmonar</td></tr>
+  </table></div>
   <ul>
-    <li><strong>Vasoconstricción:</strong> el músculo liso de la pared se contrae y la luz se estrecha. Sube la resistencia y la presión, llega menos sangre y se pierde menos calor (piel pálida y fría).</li>
-    <li><strong>Vasodilatación:</strong> el músculo se relaja y la luz se ensancha. Baja la resistencia y la presión, llega más sangre y se pierde más calor (piel roja y caliente).</li>
-    <li>El flujo depende del radio a la <strong>cuarta potencia</strong>: si el radio baja a la mitad, el flujo baja a 1/16.</li>
-    <li><strong>Constrictores:</strong> noradrenalina (α1), angiotensina II, vasopresina, endotelina, frío. <strong>Dilatadores:</strong> óxido nítrico, histamina, calor, CO₂, H⁺ y lactato.</li>
+    <li><strong>S3 y S4</strong> son ruidos extra del llenado; no siempre son normales.</li>
+    <li><strong>Focos de auscultación</strong> (orden A-P-T-M):
+      <ul>
+        <li><strong>Aórtico:</strong> 2.º espacio intercostal, borde derecho del esternón.</li>
+        <li><strong>Pulmonar:</strong> 2.º espacio intercostal, borde izquierdo.</li>
+        <li><strong>Tricuspídeo:</strong> 4.º espacio intercostal, borde izquierdo.</li>
+        <li><strong>Mitral:</strong> 5.º espacio intercostal, línea medioclavicular izquierda.</li>
+      </ul></li>
   </ul>
-  <p>Mueve la barra o toca un estímulo y mira qué pasa:</p>
+</section>
+
+<section id="vasos">
+  <h2><small>10</small>Vasoconstricción y vasodilatación <em>(ampliación)</em></h2>
+  <h3>La idea en pocas palabras</h3>
+  <p>Las arterias y arteriolas tienen una capa de <strong>músculo liso</strong> en su pared. Al contraerse o relajarse, cambian el diámetro interno del vaso (la <strong>luz</strong>). Piensa en una manguera: si la aprietas, pasa menos agua y la presión sube; si la sueltas, pasa más.</p>
+  <div class="vs">
+    <div class="c">
+      <h3>Vasoconstricción</h3>
+      <p>El músculo se <strong>contrae</strong>: la luz se <strong>estrecha</strong>.</p>
+      <ul><li>Sube la resistencia y la presión arterial.</li><li>Llega menos sangre al tejido.</li><li>Se pierde menos calor: piel pálida y fría.</li></ul>
+    </div>
+    <div class="d">
+      <h3>Vasodilatación</h3>
+      <p>El músculo se <strong>relaja</strong>: la luz se <strong>ensancha</strong>.</p>
+      <ul><li>Baja la resistencia y la presión arterial.</li><li>Llega más sangre al tejido.</li><li>Se pierde más calor: piel roja y caliente.</li></ul>
+    </div>
+  </div>
+  <p class="clave"><strong>Para recordar:</strong> <em>con</em>stricción = se cierra y la presión sube; <em>dila</em>tación = se abre y la presión baja.</p>
+  <h3>Simulador: abre y cierra el vaso</h3>
+  <p>Mueve la barra o toca un estímulo. Los puntos rojos son los glóbulos rojos; mira cómo cambian la pared, el flujo y la presión.</p>
   <div class="sim" id="sim">
     <div class="sim-top">
       <svg id="sv-largo" viewBox="0 0 640 260" role="img" aria-label="Vaso sanguíneo en corte longitudinal con glóbulos rojos en movimiento"></svg>
@@ -354,34 +384,58 @@
     <div class="chips" id="chips"></div>
     <p class="expl" id="expl">Elige un estímulo para ver qué hace el cuerpo y por qué.</p>
   </div>
-  <p class="nota">Modelo didáctico: los porcentajes son relativos al vaso en reposo, no valores clínicos.</p>
+  <p class="nota">Modelo didáctico: el flujo sigue la regla de Poiseuille (depende del radio a la cuarta). Los porcentajes son relativos al vaso en reposo, no valores clínicos.</p>
+  <h3>¿Quién da la orden?</h3>
+  <p>El tono del vaso lo ajustan los nervios, las hormonas y el propio tejido.</p>
+  <table>
+    <thead><tr><th>Vasoconstricción (se cierra)</th><th>Vasodilatación (se abre)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Noradrenalina</strong> (simpático, receptores α1)</td><td><strong>Óxido nítrico</strong> (lo libera el endotelio)</td></tr>
+      <tr><td><strong>Adrenalina</strong> en piel y vísceras (α1)</td><td><strong>Adrenalina</strong> en músculo esquelético (β2)</td></tr>
+      <tr><td><strong>Angiotensina II</strong> (sistema renina-angiotensina)</td><td><strong>Histamina</strong> (inflamación y alergia)</td></tr>
+      <tr><td><strong>Vasopresina</strong> (ADH)</td><td><strong>Calor</strong> y fiebre</td></tr>
+      <tr><td><strong>Endotelina</strong></td><td><strong>CO₂, H⁺ y lactato</strong> (tejido que trabaja mucho)</td></tr>
+      <tr><td><strong>Frío</strong>, dolor, miedo, nicotina</td><td><strong>Péptido natriurético</strong>, prostaciclina</td></tr>
+    </tbody>
+  </table>
+  <p class="clave"><strong>Idea útil:</strong> el sistema nervioso simpático manda sobre todo a <strong>cerrar</strong> los vasos; el tejido que necesita sangre pide <strong>abrir</strong> con sus propios desechos (CO₂, lactato).</p>
   <h3>Escenarios del cuerpo</h3>
+  <p>El cuerpo no abre ni cierra todo igual: reparte la sangre a donde hace falta. Toca una situación y mira tres zonas.</p>
   <div class="sim">
     <div class="chips" id="esc-chips"></div>
     <div class="esc" id="esc"></div>
     <p class="expl" id="esc-expl">Elige una situación.</p>
   </div>
-  <p><a href="vasos.html">Ver la página completa con tabla de mediadores y aplicaciones en enfermería →</a></p>
-</section>
-
-<section id="ruidos">
-  <h2><small>10</small>Ruidos cardíacos <em>(ampliación)</em></h2>
-  <p><em>No está en la guía del profesor; sirve de apoyo para el ciclo cardíaco.</em></p>
-  <div class="tabla"><table>
-    <tr><th>Ruido</th><th>Cuándo</th><th>Causa</th></tr>
-    <tr><td><strong>S1</strong> «lub»</td><td>Inicio de la sístole</td><td>Cierre de mitral y tricúspide</td></tr>
-    <tr><td><strong>S2</strong> «dub»</td><td>Fin de la sístole</td><td>Cierre de aórtica y pulmonar</td></tr>
-  </table></div>
+  <h3>Por qué importa tanto el radio</h3>
   <ul>
-    <li><strong>S3 y S4</strong> son ruidos extra del llenado; no siempre son normales.</li>
-    <li><strong>Focos de auscultación</strong> (orden A-P-T-M):
-      <ul>
-        <li><strong>Aórtico:</strong> 2.º espacio intercostal, borde derecho del esternón.</li>
-        <li><strong>Pulmonar:</strong> 2.º espacio intercostal, borde izquierdo.</li>
-        <li><strong>Tricuspídeo:</strong> 4.º espacio intercostal, borde izquierdo.</li>
-        <li><strong>Mitral:</strong> 5.º espacio intercostal, línea medioclavicular izquierda.</li>
-      </ul></li>
+    <li><strong>PA = gasto cardíaco × resistencia vascular periférica.</strong> Los vasos pequeños (arteriolas) son los que más resistencia ponen.</li>
+    <li>La resistencia depende del radio a la <strong>cuarta potencia</strong>: un cambio pequeño de diámetro cambia mucho el flujo.</li>
+    <li>Si el radio baja a la <strong>mitad</strong>, el flujo baja a <strong>1/16</strong> (2⁴ = 16). Si el radio sube un 19 %, el flujo se duplica.</li>
+    <li>Por eso unos pocos milímetros de vasoconstricción suben la presión y unos pocos de vasodilatación la bajan, sin cambiar el corazón.</li>
   </ul>
+  <p class="clave"><strong>Prueba:</strong> en el simulador lleva el diámetro a 50 % y lee el flujo: queda en 6 %, no en 50 %.</p>
+  <h3>En la práctica de enfermería</h3>
+  <ul>
+    <li><strong>Frío local:</strong> contrae los vasos, reduce el flujo, la inflamación y el sangrado. <strong>Calor local:</strong> dilata, aumenta el flujo y favorece la cicatrización; cuidado con quemaduras.</li>
+    <li><strong>Choque séptico o anafiláctico:</strong> vasodilatación generalizada, la presión cae. Se usan líquidos y <strong>vasopresores</strong> (p. ej. noradrenalina).</li>
+    <li><strong>Hemorragia:</strong> el cuerpo cierra piel y vísceras para proteger corazón y cerebro. Piel pálida, fría y sudorosa es una señal de alarma.</li>
+    <li><strong>Nitroglicerina:</strong> vasodilatador; libera óxido nítrico y baja la carga del corazón. Puede causar <strong>hipotensión</strong> y mareo.</li>
+    <li><strong>Hipotensión ortostática:</strong> al ponerse de pie, si los vasos no se contraen a tiempo, baja la presión. Levantar al paciente despacio.</li>
+    <li><strong>Tabaquismo:</strong> la nicotina contrae los vasos y daña el endotelio.</li>
+  </ul>
+  <h3>Preguntas clave</h3>
+  <dl>
+    <dt><strong>¿Qué es la vasoconstricción y qué efecto tiene en la presión?</strong></dt>
+    <dd>Contracción del músculo liso de la pared: la luz se estrecha, sube la resistencia y <strong>sube</strong> la presión arterial.</dd>
+    <dt><strong>¿Qué ocurre en la piel con el frío? ¿Y con el calor?</strong></dt>
+    <dd>Frío: vasoconstricción, piel pálida y fría (se conserva calor). Calor: vasodilatación, piel roja y caliente (se pierde calor).</dd>
+    <dt><strong>¿Por qué baja la presión en un choque séptico?</strong></dt>
+    <dd>Hay vasodilatación generalizada: cae la resistencia vascular periférica.</dd>
+    <dt><strong>¿Qué sustancia producida por el endotelio dilata los vasos?</strong></dt>
+    <dd>El <strong>óxido nítrico</strong>.</dd>
+    <dt><strong>Si el radio de un vaso baja a la mitad, ¿cuánto baja el flujo?</strong></dt>
+    <dd>A <strong>1/16</strong>, porque depende del radio a la cuarta.</dd>
+  </dl>
 </section>
 
 <section id="repaso-sec">
