@@ -35,9 +35,12 @@
   }
   if(document.body)menu();else document.addEventListener('DOMContentLoaded',menu);
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
-  window.Repaso={montar:function(box,P){
+  window.Repaso={montar:function(box,P0){
+    /* P0 puede ser un arreglo o una función que arma las preguntas (se vuelve a llamar al repetir) */
+    var arma=typeof P0==='function'?P0:null,P=arma?arma():P0;
     var i=0,fallos=[],aciertos={},total={};
-    P.forEach(function(p){total[p.t]=(total[p.t]||0)+1;aciertos[p.t]=0});
+    function contar(){aciertos={};total={};P.forEach(function(p){total[p.t]=(total[p.t]||0)+1;aciertos[p.t]=0})}
+    contar();
     box.classList.add('rp');
     function norm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
     function verAb(p){
@@ -87,8 +90,15 @@
         fallos.forEach(function(p){h+='<p><b>'+esc(p.q)+'</b><br>'+esc(p.ab?p.ref:p.o[p.c])+(p.r?' — '+esc(p.r):'')+(p.a?' <a href="'+p.a+'">Releer</a>':'')+'</p>'});
         h+='</div>'}
       h+='<button class="rp-sig" id="rp-otra">Repetir</button></div>';
-      box.innerHTML=h;box.querySelector('#rp-otra').onclick=function(){i=0;fallos=[];temas.forEach(function(t){aciertos[t]=0});ver()};
+      box.innerHTML=h;box.querySelector('#rp-otra').onclick=function(){i=0;fallos=[];if(arma){P=arma();contar()}else temas.forEach(function(t){aciertos[t]=0});ver()};
     }
     ver();
+  },
+  /* n preguntas al azar sin cambiar su orden; si hay n o menos, todas */
+  muestra:function(arr,n){
+    if(arr.length<=n)return arr.slice();
+    var idx=arr.map(function(_,k){return k});
+    for(var k=idx.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=idx[k];idx[k]=idx[j];idx[j]=t}
+    return idx.slice(0,n).sort(function(a,b){return a-b}).map(function(k){return arr[k]});
   }};
 })();

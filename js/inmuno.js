@@ -157,4 +157,4 @@ var PREGUNTAS=[
  o:["IgM = alergias", "IgA = mucosas", "IgE = respuesta secundaria", "IgG = respuesta primaria temprana"],c:1,
  r:"IgM = primaria temprana; IgG = sistémica y memoria; IgA = mucosas; IgE = alergias y parásitos.",a:"#inmunoglobulinas"}
 ];
-Repaso.montar(document.getElementById('repaso'),PREGUNTAS);
+Repaso.montar(document.getElementById('repaso'),function(){return Repaso.muestra(PREGUNTAS,50)});

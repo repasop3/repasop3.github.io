@@ -128,7 +128,7 @@
   ];
   function montar() {
     var box = document.getElementById('repaso');
-    if (box && window.Repaso) { window.Repaso.montar(box, PREGUNTAS.concat(window.PREGUNTAS_VASOS || [])); }
+    if (box && window.Repaso) { window.Repaso.montar(box, function () { return PREGUNTAS.concat(window.Repaso.muestra(window.PREGUNTAS_VASOS || [], Math.max(0, 50 - PREGUNTAS.length))); }); }
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', montar); } else { montar(); }
 })();
