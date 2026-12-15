@@ -1,0 +1,8 @@
+.ir-cuatri{position:absolute;right:14px;top:14px;z-index:40;background:#ff3d81;color:#fff!important;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:99px;font-size:.85rem;box-shadow:0 4px 0 #b3195a}
+.cuatri{max-width:1100px;margin:0 auto;padding:34px 20px}.cuatri h2{margin:0;font-size:1.8rem}
+.cuatri h3{margin:0 0 10px;font-size:1.1rem;color:#4f46e5;line-height:1.2}
+.cuatri .par,.cuatri .p3{display:block;border:2px solid #cfcbe6;border-radius:14px;padding:8px 14px;margin:0 0 8px;text-decoration:none;color:#1b1b3a;background:#fff}
+.cuatri a.par:hover{background:#f1efff}.cuatri small{display:block;opacity:.65;font-size:.75rem}
+.cuatri .p3 p{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px 12px;font-weight:700;font-size:.9rem}
+.portada .cuatri{color:#e8ebff}.cuatri .card{color:#1b1b3a}.cuatri .card h3{margin-top:0}.cuatri .nota{text-align:center;font-size:.8rem;color:#8f8bc4;margin-top:22px}
+.portada .cuatri h2{color:#fff}
