@@ -177,19 +177,32 @@ html.congelado *{transition:none!important}
 html.hub,html.hub body{height:auto;overflow-x:hidden;overflow-y:auto}
 html.hub .hero.ia{height:auto;min-height:100vh;overflow:visible;display:block}
 html.hub .escena{position:static}
-html.hub #lienzo{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none}
-html.hub #capa{position:relative;inset:auto;overflow:visible;pointer-events:none;z-index:3;width:100%}
+html.hub #lienzo{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;opacity:0}
+html.hub #capa{position:relative;inset:auto;overflow:visible;pointer-events:none;z-index:3;width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 0}
 html.hub .portada .ia-txt,html.hub .ia-txt{min-height:0;max-width:100%;justify-content:flex-start;align-items:center;text-align:center;padding:34px 16px 0}
 html.hub .portada .ia-txt h1,html.hub .ia-txt h1{font-size:clamp(2.2rem,8vw,3.6rem);margin-bottom:10px}
 html.hub .ia-txt .kick{margin-bottom:10px}
 html.hub .pie{position:static;text-align:center;padding:0 16px 24px}
-.cn{position:absolute;left:0;top:0;width:0;height:0;color:#e8ebff;text-decoration:none;pointer-events:auto;will-change:transform}
-.cn>span{position:absolute;white-space:nowrap;text-shadow:0 0 6px #03050c,0 0 3px #03050c;line-height:1.15;padding:3px 4px;border-radius:6px}
-.cn:hover>span,.cn:focus-visible>span{background:#8b85ff44}
-.cn.par>span{left:0;top:24px;transform:translateX(-50%);text-align:center;font-size:1.05rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#fff}
-.cn.par small{display:block;font-size:.65rem;letter-spacing:.08em;color:#aab3e8;font-weight:400}
-.cn.par::before{content:"";position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%}
-.cn.mat>span{left:0;bottom:11px;transform:translateX(-50%);font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
-.cn.tem>span{left:5px;top:-11px;font-size:.7rem;color:#c3caf5}
+.red{width:min(100%,520px);height:auto;overflow:visible;font-family:"Avenir Next","Avenir",system-ui,sans-serif;animation:nace 1.6s cubic-bezier(.2,.7,.2,1) both}
+.red.sola{width:min(100%,640px)}
+@media (min-width:960px){.red:not(.sola){width:33.3%}}
+.red a.cn{pointer-events:auto;cursor:pointer;outline:none}
+.red text{paint-order:stroke;stroke:#03050c;stroke-width:2.5px;stroke-linejoin:round}
+.red .mat{font-size:10.5px;letter-spacing:.2em;fill:#e8ebff;color:#e8ebff;font-weight:500}
+.red .tem{font-size:10px;fill:#c3caf5;color:#c3caf5}
+.red .par{font-size:16px;letter-spacing:.24em;fill:#fff;color:#fff;font-weight:600}
+.red .fecha{font-size:9px;letter-spacing:.08em;fill:#aab3e8;color:#aab3e8}
+.red a.cn:hover text,.red a.cn:focus-visible text{fill:#fff;text-decoration:underline}
+.red .nube{animation:gira 14s ease-in-out infinite alternate}
+.red .titila{animation:titila 2.6s ease-in-out infinite alternate}
+.red .pulso{stroke-dasharray:3 200;stroke-linecap:round;animation:viaja 5s linear infinite}
+@keyframes nace{from{opacity:.6;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes gira{from{transform:rotate(-5deg) scale(.97)}to{transform:rotate(5deg) scale(1.03)}}
+@keyframes titila{from{opacity:.35}to{opacity:1}}
+@keyframes viaja{0%{stroke-dashoffset:3}45%,100%{stroke-dashoffset:-100}}
+@media (prefers-reduced-motion:reduce){.red,.red *{animation:none!important}.red .pulso{display:none}}
 html.hub .hero.ia{display:flex;flex-direction:column}
 html.hub .ia-txt{order:-1}
+html.hub .portada .hero.ia::after,html.hub .hero.ia::after{display:none}
+html.hub .portada .ia-txt .volver,html.hub .ia-txt .volver{align-self:center}
+.red.sola{width:min(100%,560px)}
