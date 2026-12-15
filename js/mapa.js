@@ -6,7 +6,7 @@
   var host = document.getElementById('escena');
   var canvas = document.getElementById('lienzo');
   var capa = document.getElementById('capa');
-  if (!host || !canvas || !capa) { return; }
+  if (!host || !canvas || !capa || !/[?&]p=[123]/.test(location.search)) { return; }
   var ctx = canvas.getContext('2d');
   if (!ctx) { return; }
 
@@ -37,11 +37,6 @@
     MATERIAS.forEach(function (m, i) {
       m.href = 'unidad.html?m=' + ORDEN[i] + '&p=' + PARCIAL;
       if (PARCIAL < 3) { m.subs = TEMAS[PARCIAL][i]; delete m.cadena; }
-    });
-  } else {
-    var cortos = MATERIAS.map(function (m) { return m.corto; });
-    MATERIAS = [['7 sep – 9 oct', 0], ['12 oct – 13 nov', 1], ['16 nov – 11 dic', 2]].map(function (x, i) {
-      return { corto: 'Parcial ' + (i + 1), largo: 'Parcial ' + (i + 1) + ', ' + x[0], c: x[1], lado: 'abj', href: 'index.html?p=' + (i + 1), subs: cortos };
     });
   }
   var NM = MATERIAS.length;
