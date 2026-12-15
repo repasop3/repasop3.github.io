@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>1er cuatrimestre · Portal de estudio</title>
-<link rel="stylesheet" href="css/cuatri.css?v=60">
-<link rel="stylesheet" href="css/portal.css">
+<title>Cuatrimestre 1 repaso</title>
+<link rel="stylesheet" href="css/portal.css?v=63">
 <script>
 /* Entrada animada solo si la persona no pidió menos movimiento. Si algo falla, a los 13 s todo se muestra igual. */
 (function () {
@@ -18,8 +17,7 @@
 </script>
 </head>
 <body class="portada">
-<a class="skip" href="#cuatrimestre">Saltar a las materias</a>
-<a class="ir-cuatri" href="#cuatrimestre">Todo el cuatrimestre ↓</a>
+<a class="skip" href="#escena">Saltar a las materias</a>
 <section class="hero ia" aria-labelledby="titulo">
   <div class="escena" id="escena" role="group" aria-label="Red del cuatrimestre: cinco materias y sus temas">
     <canvas id="lienzo" aria-hidden="true"></canvas>
@@ -27,29 +25,13 @@
   </div>
   <div class="ia-txt">
     <p class="kick">IPETH · Enfermería · Grupo 1B</p>
-    <h1 id="titulo">Cuatri <span class="tres">1</span></h1>
-    <p class="sub">5 materias · 3 parciales · septiembre a diciembre de 2026</p>
+    <h1 id="titulo">Cuatrimestre 1 <span class="tres">repaso</span></h1>
+    <p class="sub">5 materias · 3 parciales</p>
   </div>
-  </section>
-<section class="cuatri" id="cuatrimestre" aria-labelledby="t-cuatri">
-<h2 id="t-cuatri">Todo el cuatrimestre</h2>
-<p>Entra a una materia: adentro están sus 3 parciales.</p>
-<div class="grid">
-<a class="card materia" href="unidad.html?m=anatomia"><h3>Anatomía y Fisiología</h3><p>Parcial 1 · Parcial 2 · Parcial 3</p></a>
-<a class="card materia" href="unidad.html?m=fundamentos"><h3>Fundamentos de Enfermería I</h3><p>Parcial 1 · Parcial 2 · Parcial 3</p></a>
-<a class="card materia" href="unidad.html?m=historia"><h3>Historia de la Enfermería I</h3><p>Parcial 1 · Parcial 2 · Parcial 3</p></a>
-<a class="card materia" href="unidad.html?m=redaccion"><h3>Redacción de Literatura Científica</h3><p>Parcial 1 · Parcial 2 · Parcial 3</p></a>
-<a class="card materia" href="unidad.html?m=bases"><h3>Bases Filosóficas en Enfermería</h3><p>Parcial 1 · Parcial 2 · Parcial 3</p></a>
-</div>
-<p class="nota">Material de estudio propio.</p>
+  <p class="pie">Cuatrimestre 1 repaso · Material de estudio propio.</p>
 </section>
-
-<script src="js/mapa.js?v=60"></script>
+<script src="js/mapa.js?v=61"></script>
 <script src="js/intro.js"></script>
 <script src="js/kamui.js?v=5"></script>
-<script>
-/* Si llegan directo a #cuatrimestre, sin intro y bajando hasta ahí. */
-if (location.hash === '#cuatrimestre') { addEventListener('load', function () { document.documentElement.classList.remove('intro'); document.getElementById('cuatrimestre').scrollIntoView({behavior:'instant'}); }); }
-</script>
 </body>
 </html>
