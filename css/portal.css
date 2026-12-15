@@ -168,3 +168,7 @@ html.congelado *{transition:none!important}
 }
 @media (max-width:560px){.etq{font-size:.6rem;letter-spacing:.2em}.sl{font-size:.7rem;width:130px}.sl.i{margin-left:-141px}.sub-a .sl.i{margin-left:-157px}}
 @media (prefers-reduced-motion:reduce){.portada .escena,.saltar{transition:none}}
+
+.portada .ia-txt .volver{margin:0;pointer-events:auto;align-self:flex-start}
+.portada .ia-txt .volver[hidden]{display:none}
+.portada .ia-txt .volver a{display:inline-block;color:#f3f5ff;text-decoration:none;font-size:.85rem;border:1px solid #8b85ff99;border-radius:99px;padding:8px 16px}

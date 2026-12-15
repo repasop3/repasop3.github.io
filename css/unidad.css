@@ -19,8 +19,6 @@ footer{font-size:.8rem;color:#5a5a7a}
 h3{color:var(--indigo);line-height:1.25}
 .temas button[aria-pressed=true]{background:var(--indigo);color:#fff;border-color:var(--indigo)}.temas{margin-bottom:14px}
 iframe.pag{display:block;border:0;width:min(1100px,100vw - 16px);position:relative;left:50%;transform:translateX(-50%);border-radius:14px;background:#fff}
-.parciales{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:820px;margin:0 auto 14px;padding:0 20px}
-.parciales button{background:#fff;border:2px solid var(--indigo);color:var(--indigo);font-size:1rem;padding:10px 4px;line-height:1.3}
-.parciales button small{display:block;font-size:.7rem;font-weight:600;opacity:.8}
-.parciales button[aria-pressed=true]{background:var(--indigo);color:#fff}
+.cual{display:inline-block;margin:8px 0 0;background:var(--indigo);color:#fff;border-radius:99px;padding:4px 18px;font-weight:800;font-size:1.1rem}
+.fechas{margin:0;color:#5a5a7a;font-size:.85rem;font-weight:600}
 [hidden]{display:none!important}
