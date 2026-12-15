@@ -1,0 +1,23 @@
+window.UNIDAD={sub:'Semanas 1 a 4: relación de disciplinas, salud y paciente, campos del conocimiento y componentes.',
+temas:[
+['Conocimiento teórico y conceptos','<ul><li>El conocimiento teórico viene de la investigación, la experiencia clínica, las teorías y modelos y otras ciencias.</li><li>Enfermería y medicina son <b>complementarias</b>; enfermería enfatiza prevención y promoción.</li><li><b>Salud:</b> más que ausencia de enfermedad. <b>Bienestar:</b> ligado a calidad de vida.</li><li><b>Paciente:</b> pasó de receptor pasivo a agente con autonomía y voz en las decisiones; se evita el paternalismo.</li></ul>'],
+['Aspectos de la persona (holismo)','<table><tr><th>Dimensión</th><th>Idea clave</th></tr><tr><td>Psicológica</td><td>Pensamientos y emociones; relación terapéutica con compasión.</td></tr><tr><td>Espiritual</td><td>Sentido y esperanza; no es solo religión; clave en cuidados paliativos.</td></tr><tr><td>Social</td><td>El entorno influye en la salud; equidad y enfermería comunitaria.</td></tr><tr><td>Física</td><td>Funciones vitales, prevención y alivio del dolor.</td></tr></table><p>Si una dimensión se altera, repercute en las demás.</p>'],
+['Campos del conocimiento','<ul><li><b>Empírico:</b> observación y evidencia; la ciencia de enfermería.</li><li><b>Estético:</b> sensibilidad, creatividad y humanización; el arte del cuidado.</li><li><b>Moral:</b> bioética; información clara y veraz, autonomía y equidad.</li><li><b>Personal:</b> vocación, identidad, empatía y autocuidado del profesional.</li></ul>'],
+['Componentes de la filosofía','<ul><li><b>Ontológico</b> (ser), <b>epistemológico</b> (conocer), <b>axiológico</b> (valores) y <b>ético</b> (normas).</li><li><b>Creencias del individuo:</b> se forman con familia, cultura, religión, educación y experiencias; se identifican en la valoración.</li><li><b>Potencial:</b> capacidad de desarrollarse y transformar su realidad.</li><li><b>Interacción y sociedad:</b> influencia en ambos sentidos; desigualdad y discriminación la afectan.</li></ul>']],
+tarjetas:[['Ontológico','Trata del ser.'],['Epistemológico','Trata del conocer.'],['Axiológico','Trata de los valores.'],['Empírico','Observación y evidencia.'],['Estético','Arte y sensibilidad del cuidado.'],['Moral','Decisiones éticas, bioética.'],['Personal','Vocación y autoconocimiento.'],['Holismo','La persona es una totalidad.']],
+quiz:[
+['¿Qué componente estudia los valores?','Axiológico','Ontológico','Epistemológico','Empírico'],
+['El componente ontológico trata sobre…','El ser','El conocimiento','Las normas','La estadística'],
+['¿Qué campo se basa en observación y evidencia?','Empírico','Estético','Moral','Personal'],
+['La sensibilidad y creatividad en el cuidado son del campo…','Estético','Empírico','Moral','Lógico'],
+['Informar con claridad para que el paciente decida respeta su…','Autonomía','Dependencia','Jerarquía','Privilegio'],
+['¿Qué enfoque ve a la persona como totalidad?','Holístico','Biomédico','Mecanicista','Reduccionista'],
+['El cuidado espiritual…','Va más allá de lo religioso','Es solo rezar','No corresponde a enfermería','Sustituye el tratamiento'],
+['En cuidados paliativos el objetivo principal es…','La calidad de vida y la dignidad','Curar siempre','Reducir costos','Acortar la estancia'],
+['Hoy el paciente se concibe como…','Agente con autonomía','Receptor pasivo','Objeto de intervención','Caso clínico solamente'],
+['La salud se entiende como…','Algo más que ausencia de enfermedad','Ausencia de dolor','Peso normal','No tomar medicamentos'],
+['El paternalismo consiste en…','Imponer decisiones “por el bien” del paciente','Educar al paciente','Pedir consentimiento','Trabajar en equipo'],
+['¿Cuándo conviene identificar las creencias del paciente?','En la valoración','Solo al alta','Nunca','En la facturación'],
+['El potencial del individuo es…','Su capacidad de desarrollarse y transformarse','Su peso','Su diagnóstico','Su edad'],
+['La interacción individuo–sociedad es…','De ida y vuelta','Solo de la sociedad al individuo','Inexistente','Puramente biológica'],
+['Frente a la medicina, el conocimiento de enfermería…','Es complementario, con énfasis en prevención y promoción','La reemplaza','Es idéntico','No usa ciencia']]};

@@ -1,0 +1,23 @@
+window.UNIDAD={sub:'Semanas 6 a 9: ciencias relacionadas, niveles de organización, planimetría y posiciones.',
+temas:[
+['Ciencias relacionadas','<table><tr><th>Ciencia</th><th>Estudia</th></tr><tr><td>Biología</td><td>Los seres vivos.</td></tr><tr><td>Citología</td><td>La célula.</td></tr><tr><td>Histología</td><td>Los tejidos.</td></tr><tr><td>Embriología</td><td>De la fecundación al nacimiento.</td></tr><tr><td>Genética</td><td>Herencia (ADN).</td></tr><tr><td>Epigenética</td><td>Cómo ambiente y hábitos cambian la lectura de los genes.</td></tr><tr><td>Farmacología</td><td>Fármacos; la vía sublingual evita el primer paso hepático.</td></tr><tr><td>Morfología</td><td>Forma y estructura.</td></tr><tr><td>Patología clínica</td><td>Laboratorio: muestras y fluidos.</td></tr><tr><td>Neurofisiología</td><td>Sistema nervioso.</td></tr><tr><td>Endocrinología</td><td>Glándulas y hormonas.</td></tr><tr><td>Inmunología</td><td>Defensa; inflamación: calor, rubor, edema, dolor y pérdida de función.</td></tr><tr><td>Microbiología</td><td>Microorganismos y barreras.</td></tr><tr><td>Fisiopatología</td><td>Alteraciones de la función en la enfermedad.</td></tr></table>'],
+['Niveles de organización','<p><b>Átomo → molécula → macromolécula → célula → tejido → órgano → sistema → organismo.</b></p><ul><li><b>Macromoléculas:</b> proteínas, lípidos, carbohidratos y ácidos nucleicos.</li><li>Célula: unidad estructural, funcional y genética (30 a 40 billones).</li><li><b>Tejidos:</b> epitelial, conectivo, muscular y nervioso.</li><li><b>Matriz extracelular:</b> agua, fibras (colágeno) y proteoglicanos.</li><li><b>Órgano:</b> dos o más tejidos con una función.</li></ul>'],
+['Planos, ejes y términos','<ul><li><b>Ejes:</b> longitudinal (cefalocaudal; rotaciones), sagital (anteroposterior) y transverso (lado a lado).</li><li><b>Planos:</b> sagital (derecha/izquierda; el medio por la línea central), coronal (anterior/posterior) y transversal (superior/inferior).</li><li><b>Medial</b> (hacia la línea media) / <b>lateral</b>; el esternón es anterior al corazón.</li><li><b>Movimientos:</b> flexión/extensión, abducción/aducción, rotación, pronación/supinación.</li></ul>'],
+['Posiciones, cavidades y cuadrantes','<ul><li><b>Fowler:</b> cabecera 45–60°; primera elección con disnea.</li><li><b>Prono:</b> boca abajo. <b>Supino:</b> boca arriba. <b>Sims:</b> semiprona lateral.</li><li><b>Cavidades:</b> protegen órganos (craneal, vertebral, torácica, abdominopélvica).</li><li><b>Cuadrantes:</b> dolor en el inferior derecho → sospechar apendicitis.</li></ul>']],
+tarjetas:[['Citología','La célula.'],['Histología','Los tejidos.'],['Epigenética','Ambiente que regula la expresión génica.'],['Órgano','Dos o más tejidos con una función.'],['Plano sagital','Divide derecha e izquierda.'],['Plano coronal','Divide anterior y posterior.'],['Fowler','45–60°, para la disnea.'],['CID','Cuadrante inferior derecho: apéndice.']],
+quiz:[
+['¿Qué ciencia estudia los tejidos?','Histología','Citología','Genética','Endocrinología'],
+['¿Qué ciencia estudia las hormonas?','Endocrinología','Inmunología','Embriología','Morfología'],
+['La vía sublingual evita…','El primer paso hepático','La absorción','El riñón por completo','La circulación'],
+['Nivel que sigue a la célula:','Tejido','Órgano','Sistema','Molécula'],
+['Un órgano está formado por…','Dos o más tipos de tejidos','Una sola célula','Solo moléculas','Varios organismos'],
+['¿Cuál es un tejido básico?','Conectivo','Sistémico','Orgánico','Molecular'],
+['La proteína principal de la matriz extracelular es…','Colágeno','Insulina','Hemoglobina','Amilasa'],
+['¿Qué plano divide en derecha e izquierda?','Sagital','Coronal','Transversal','Oblicuo'],
+['¿Qué plano divide en anterior y posterior?','Coronal','Sagital','Transversal','Medio'],
+['Alejar un brazo de la línea media es…','Abducción','Aducción','Flexión','Pronación'],
+['Lo que está hacia la línea media es…','Medial','Lateral','Distal','Superficial'],
+['Posición de elección en disnea:','Fowler','Prono','Sims','Trendelenburg'],
+['Dolor en el cuadrante inferior derecho sugiere…','Apendicitis','Colecistitis','Gastritis','Esplenomegalia'],
+['¿Cuál NO es signo de inflamación?','Hipotermia local','Calor','Rubor','Edema'],
+['La epigenética estudia…','Cambios en la expresión de genes por el ambiente','La forma de los huesos','Los microbios','Las posiciones']]};

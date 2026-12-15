@@ -1,0 +1,23 @@
+window.UNIDAD={sub:'Semanas 6 a 9: evolución de la disciplina, práctica clínica y principales teorías.',
+temas:[
+['Evolución de la disciplina','<ul><li><b>Etapa empírica / precientífica:</b> experiencia, intuición y tradición oral.</li><li><b>Etapa científica:</b> anatomía, fisiología y medicina; escuelas formales; Nightingale.</li><li><b>Consolidación teórica</b> (siglo XX) y <b>profesionalización</b> con investigación propia.</li><li><b>Filosofía de la ciencia:</b> analiza fundamentos, métodos y alcances del saber; impulsa la práctica basada en evidencia.</li><li><b>Principios bioéticos:</b> autonomía, beneficencia, no maleficencia y justicia.</li></ul>'],
+['Práctica clínica','<ul><li><b>Exploración física:</b> valoración sistemática del estado de salud.</li><li><b>Diagnósticos de enfermería (NANDA-I):</b> juicios clínicos sobre respuestas a problemas reales o potenciales (p. ej. riesgo de infección o de caídas).</li><li><b>NIC:</b> clasificación de intervenciones.</li><li><b>México: tres niveles de atención</b> (promoción y prevención; hospitales generales; alta especialidad). El 2º nivel son hospitales generales y de especialidad.</li><li><b>Introspección:</b> autoanálisis y reflexión sobre la propia práctica.</li><li><b>Curación:</b> recuperar la salud física, mental y emocional.</li></ul>'],
+['Grandes teorías y modelos','<table><tr><th>Autora</th><th>Idea central</th></tr><tr><td><b>Orem</b> (1971)</td><td>Déficit de autocuidado: cuándo se necesita a enfermería.</td></tr><tr><td><b>Martha Rogers</b></td><td>Seres humanos unitarios: campo de energía, sistemas abiertos, patrón y pandimensionalidad.</td></tr><tr><td><b>Myra Levine</b> (1967)</td><td>Conservación de energía, estructura, función y relaciones personales.</td></tr><tr><td><b>Betty Neuman</b> (1972)</td><td>Sistemas: líneas de defensa y resistencia frente a estresores.</td></tr><tr><td><b>Dorothy Johnson</b></td><td>Sistema conductual, con subsistemas.</td></tr><tr><td><b>Imogene King</b> (1981)</td><td>Consecución de objetivos: metas compartidas; sistemas personal, interpersonal y social.</td></tr></table>'],
+['Teorías de nivel medio','<ul><li>Son más específicas y aplicables que las grandes teorías.</li><li><b>Peplau:</b> enfermería psicodinámica; fases <b>orientación, identificación, explotación y resolución</b>.</li><li><b>Interaccionismo simbólico</b> (Mead y Blumer): actuamos según el significado de las cosas; el significado nace de la interacción y puede cambiar.</li><li><b>Ramona Mercer:</b> adopción del rol maternal, del embarazo a la identidad de madre.</li></ul>']],
+tarjetas:[['Orem','Déficit de autocuidado.'],['Rogers','Seres humanos unitarios.'],['Levine','Conservación (energía e integridad).'],['Neuman','Sistemas y líneas de defensa.'],['Johnson','Sistema conductual.'],['King','Consecución de objetivos.'],['Peplau','Relación interpersonal en 4 fases.'],['Mercer','Adopción del rol maternal.']],
+quiz:[
+['¿Quién propuso la teoría del déficit de autocuidado?','Dorothea Orem','Myra Levine','Betty Neuman','Imogene King'],
+['Los “seres humanos unitarios” son de…','Martha Rogers','Dorothy Johnson','Hildegard Peplau','Jean Watson'],
+['El modelo de conservación es de…','Myra Levine','Betty Neuman','Ramona Mercer','Virginia Henderson'],
+['Las “líneas de defensa y resistencia” pertenecen al modelo de…','Neuman','Orem','King','Rogers'],
+['El modelo del sistema conductual es de…','Dorothy Johnson','Imogene King','Nola Pender','Myra Levine'],
+['¿Quién plantea metas conjuntas entre paciente y enfermera?','Imogene King','Martha Rogers','Dorothea Orem','Florence Nightingale'],
+['¿Cuál NO es una fase de Peplau?','Conservación','Orientación','Identificación','Resolución'],
+['Herbert Blumer se asocia con…','Interaccionismo simbólico','Fenomenología','Positivismo','Teoría de sistemas'],
+['La adopción del rol maternal es de…','Ramona Mercer','Jean Watson','Dorothy Johnson','Betty Neuman'],
+['La clasificación de intervenciones de enfermería es la…','NIC','NOC','CIE-10','NOM'],
+['NANDA-I clasifica…','Diagnósticos de enfermería','Fármacos','Procedimientos quirúrgicos','Niveles de atención'],
+['¿Cuántos niveles de atención tiene el sistema de salud mexicano?','Tres','Dos','Cuatro','Cinco'],
+['¿Qué principio significa “no hacer daño”?','No maleficencia','Autonomía','Justicia','Beneficencia'],
+['En la etapa empírica el conocimiento se transmitía…','De forma oral y práctica','En universidades','En revistas científicas','Por normas oficiales'],
+['Las teorías de nivel medio son…','Más específicas y aplicables a la práctica','Más abstractas que las grandes','Solo filosóficas','Exclusivas de investigación básica']]};

@@ -1,0 +1,23 @@
+window.UNIDAD={sub:'Semanas 6 a 9: uso del lenguaje, texto científico, cartel, infografía y etapas de redacción.',
+temas:[
+['Uso adecuado del lenguaje','<ul><li><b>Adecuación:</b> ajustar al receptor y propósito.</li><li><b>Organización:</b> jerarquizar y ordenar las ideas.</li><li><b>Argumentación:</b> razones y pruebas con fuentes confiables.</li><li><b>Coherencia:</b> unidad temática y progresión lógica.</li><li><b>Cohesión:</b> mecanismos que enlazan frases y párrafos.</li><li><b>Ortografía:</b> acentuación y puntuación evitan ambigüedad.</li></ul>'],
+['El texto científico','<ul><li>Objetivo, verificable y estructurado.</li><li><b>IMRyD:</b> Introducción, Métodos, Resultados y Discusión, más título y resumen.</li><li><b>Tipos:</b> artículo original (revisado por pares), informe de investigación, tesis, revisión, entre otros.</li><li><b>Tiempo:</b> cronograma, diagrama de Gantt, Pomodoro (bloques de 25 min), matriz de Eisenhower (urgente/importante).</li><li><b>Análisis:</b> estructural, del discurso, de cohesión y coherencia, comparativo y de fuentes.</li></ul>'],
+['Infografía y cartel','<table><tr><th></th><th>Cartel científico</th><th>Infografía</th></tr><tr><td>Carácter</td><td>Analítico: métodos y resultados (IMRyD)</td><td>Educativa: simplifica para el público</td></tr><tr><td>Clave</td><td>Un mensaje central; no saturar</td><td>Visual, sintética y accionable</td></tr></table>'],
+['Lenguaje, ética y etapas','<ul><li>Preciso, objetivo, sin juicios de valor (“sorprendentemente efectivo” está mal).</li><li><b>Autoría:</b> solo quien contribuyó (taxonomía CRediT). Faltas: <i>salami slicing</i> y envío simultáneo a varias revistas.</li><li><b>Citas:</b> APA, Vancouver, Chicago o IEEE.</li><li><b>Etapas:</b> 1) planear y delimitar tema, buscar bibliografía; 2) esquema y normas; 3) borrador; 4) revisión y edición; 5) envío y revisión por pares.</li></ul>']],
+tarjetas:[['IMRyD','Introducción, Métodos, Resultados y Discusión.'],['Adecuación','Ajustar el discurso al receptor.'],['Gantt','Barras de actividades en el tiempo.'],['Pomodoro','25 min de trabajo y pausa.'],['Eisenhower','Urgente vs. importante.'],['Salami slicing','Partir un estudio en muchos artículos.'],['CRediT','Taxonomía de contribuciones de autor.'],['Revisión por pares','Expertos evalúan antes de publicar.']],
+quiz:[
+['¿Qué significa la “M” de IMRyD?','Métodos','Marco','Muestra','Mensaje'],
+['¿En qué sección se interpretan y comparan los hallazgos?','Discusión','Introducción','Métodos','Resumen'],
+['Adaptar el lenguaje al receptor es…','Adecuación','Cohesión','Yuxtaposición','Citación'],
+['El diagrama de barras para planear actividades es el de…','Gantt','Venn','Ishikawa','Pareto'],
+['La técnica Pomodoro usa bloques de…','25 minutos','5 minutos','60 minutos','2 horas'],
+['La matriz de Eisenhower clasifica por…','Urgencia e importancia','Costo y tiempo','Autor y año','Género y número'],
+['Fragmentar un estudio para publicar más es…','Salami slicing','Paráfrasis','Revisión por pares','Plagio de ideas textuales'],
+['¿Qué material simplifica la evidencia para la población?','Infografía','Tesis','Manuscrito','Informe técnico'],
+['Un cartel científico debe…','Comunicar un mensaje central claro','Copiar todo el artículo','Evitar figuras','Usar solo texto'],
+['¿Cuál frase es apropiada en lenguaje científico?','La presión disminuyó 8 mmHg','El tratamiento es maravilloso','Funcionó sorprendentemente','Todos saben que sirve'],
+['¿Cuál NO es un estilo de citación?','IMRyD','APA','Vancouver','IEEE'],
+['¿Quién debe figurar como autor?','Quien contribuyó significativamente','El jefe del servicio siempre','Cualquier amigo','Quien imprime'],
+['La primera etapa de la redacción científica es…','Planificar y delimitar el tema','Enviar a la revista','Corregir estilo','Hacer el cartel'],
+['La revisión por pares la hacen…','Expertos del área','Los pacientes','El autor solo','La imprenta'],
+['La reproducibilidad permite…','Que otros repliquen el estudio','Vender el artículo','Acortar el texto','Omitir los métodos']]};

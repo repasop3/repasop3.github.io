@@ -1,0 +1,23 @@
+window.UNIDAD={sub:'Semanas 1 a 4: historia, anatomía y sus ramas, terminología y fisiología.',
+temas:[
+['Historia','<table><tr><th>Quién / dónde</th><th>Aporte</th></tr><tr><td>Egipto</td><td>Embalsamamiento; el corazón como órgano central.</td></tr><tr><td>Mesoamérica</td><td>Vocabulario anatómico en náhuatl y plantas medicinales.</td></tr><tr><td>Código de Hammurabi</td><td>Responsabilidad ética de quien cura.</td></tr><tr><td>Hipócrates</td><td>Teoría de los cuatro humores; confidencialidad.</td></tr><tr><td>Aristóteles</td><td>Disección animal; la forma sirve a la función.</td></tr><tr><td>Vesalio</td><td>Renacimiento, Padua: verificar disecando.</td></tr><tr><td>Morgagni (1761)</td><td>Padre de la anatomía patológica: la enfermedad reside en órganos.</td></tr><tr><td>Nightingale</td><td>Teoría del entorno y registro de datos.</td></tr></table>'],
+['Anatomía y terminología','<ul><li><i>ana</i> + <i>tomé</i> (“corte”): estudia la <b>estructura</b> y la relación entre partes.</li><li><b>Posición anatómica:</b> de pie, mirada al frente, brazos a los lados y <b>palmas al frente</b>.</li><li><b>Superior</b> (cefálico) / <b>inferior</b> (caudal); <b>anterior</b> (ventral) / <b>posterior</b> (dorsal).</li></ul>'],
+['Ramas de la anatomía','<ul><li><b>Sistemática:</b> por sistemas. <b>Topográfica:</b> por regiones.</li><li><b>Macroscópica:</b> a simple vista. <b>Microscópica:</b> histología y citología.</li><li><b>Quirúrgica, radiológica, del desarrollo</b> (embriología) y <b>patológica</b>.</li><li><b>Correlación clínico-anatómica:</b> explicar signos por la estructura alterada.</li><li>El <b>cadáver</b> se trata con respeto: es el primer paciente.</li></ul>'],
+['Fisiología','<ul><li><i>physis</i> + <i>logos</i>: estudia las <b>funciones</b>. Concepto central: <b>homeostasis</b>.</li><li><b>Relación estructura–función:</b> la forma determina lo que se puede hacer.</li><li><b>Niveles:</b> celular, de sistemas, especial (un órgano, p. ej. filtración glomerular), del ejercicio, del estrés (cortisol), ambiental, del desarrollo y del envejecimiento (menor reserva funcional).</li></ul>']],
+tarjetas:[['Anatomía','Estudio de la estructura.'],['Fisiología','Estudio de la función.'],['Homeostasis','Equilibrio interno estable.'],['Vesalio','Anatomista del Renacimiento.'],['Morgagni','Anatomía patológica.'],['Sistemática','Por aparatos y sistemas.'],['Topográfica','Por regiones.'],['Caudal','Hacia los pies.']],
+quiz:[
+['La palabra anatomía viene de “ana” y “tomé”, que alude a…','Corte','Vida','Función','Célula'],
+['¿Qué civilización destacó por el embalsamamiento?','Egipto','Roma','China','Fenicia'],
+['La teoría de los humores se asocia con…','Hipócrates','Vesalio','Morgagni','Nightingale'],
+['¿Quién es el padre de la anatomía patológica?','Morgagni','Vesalio','Aristóteles','Galileo'],
+['Vesalio enseñó en la universidad de…','Padua','París','Oxford','Salamanca'],
+['En posición anatómica las palmas miran…','Al frente','Atrás','Al cuerpo','Al piso'],
+['“Caudal” significa hacia…','Los pies','La cabeza','La espalda','El centro'],
+['“Ventral” equivale a…','Anterior','Posterior','Superior','Lateral'],
+['El estudio por regiones es la anatomía…','Topográfica','Sistemática','Microscópica','Del desarrollo'],
+['El estudio de tejidos y células es anatomía…','Microscópica','Macroscópica','Radiológica','Quirúrgica'],
+['La embriología corresponde a la anatomía…','Del desarrollo','Patológica','Topográfica','Radiológica'],
+['El objeto central de la fisiología es comprender…','La homeostasis','La forma externa','La historia','La ética'],
+['El principio estructura–función dice que…','La forma determina la función','La función no depende de la forma','Todos los tejidos son iguales','La forma es azar'],
+['¿Qué hormona domina la respuesta al estrés crónico?','Cortisol','Insulina','Melatonina','Calcitonina'],
+['En el envejecimiento disminuye…','La reserva funcional','El número de huesos','La temperatura a cero','La necesidad de cuidados']]};
