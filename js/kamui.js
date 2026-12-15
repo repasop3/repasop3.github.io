@@ -336,13 +336,14 @@
     if ((a.target && a.target !== '_self') || a.hasAttribute('download')) { return; }
     var h = a.getAttribute('href');
     if (!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) { return; }
-    var u; try { u = new URL(a.href, location.href); } catch (e) { return; }
+    var destino = new URL(h, location.href).href;
+    var u; try { u = new URL(destino); } catch (e) { return; }
     if (u.origin !== location.origin && location.protocol !== 'file:') { return; }
     ev.preventDefault();
     var x = ev.clientX, y = ev.clientY;
     if (!ev.detail || (!x && !y)) {            // teclado (Enter): desde el centro del enlace
       var b = a.getBoundingClientRect(); x = b.left + b.width / 2; y = b.top + b.height / 2;
     }
-    try { lanzar(a.href, x, y); } catch (e) { console.error('kamui', e && e.message); limpiar(); location.href = a.href; }
+    try { lanzar(destino, x, y); } catch (e) { console.error('kamui', e && e.message); limpiar(); location.href = destino; }
   }, true);
 })();
