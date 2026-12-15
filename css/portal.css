@@ -104,7 +104,7 @@ background:radial-gradient(ellipse at 60% 50%,transparent 45%,rgba(2,3,8,.7) 100
 .portada .ia-txt{position:relative;z-index:2;pointer-events:none;min-height:100vh;display:flex;flex-direction:column;justify-content:center;
 max-width:min(40rem,100%);padding:0 clamp(22px,6vw,96px) 40px}
 .portada .ia-txt .kick{margin:0 0 20px;font-size:.7rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#9aa3d9}
-.portada .ia-txt h1{margin:0 0 22px;font-size:clamp(3.4rem,8.6vw,7.4rem);font-weight:500;letter-spacing:-.035em;line-height:.95;color:#f3f5ff;
+.portada .ia-txt h1{margin:0 0 22px;font-size:clamp(2.6rem,6.2vw,5.4rem);font-weight:500;letter-spacing:-.035em;line-height:.95;color:#f3f5ff;
 text-shadow:0 0 38px rgba(139,133,255,.28)}
 .portada .ia-txt h1 .tres{display:inline;font-size:1em;font-weight:300;letter-spacing:-.02em;
 background:linear-gradient(100deg,#8b85ff 0,#ff6fa8 60%,#ffc247 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
@@ -161,7 +161,10 @@ html.congelado *{transition:none!important}
 @media (max-width:900px){
   .portada .ia-txt{justify-content:flex-start;padding-top:9vh;min-height:0}
   .portada .hero.ia{min-height:100vh}
-  .portada .ia-txt h1{font-size:clamp(3rem,15vw,5rem)}
+  .portada .ia-txt{padding-top:6vh}
+  .portada .ia-txt .kick{margin-bottom:12px}
+  .portada .ia-txt h1{margin-bottom:10px;font-size:clamp(2.4rem,12vw,3rem)}
+  .portada .ia-txt .sub{font-size:.85rem}
 }
 @media (max-width:560px){.etq{font-size:.6rem;letter-spacing:.2em}.sl{font-size:.7rem;width:130px}.sl.i{margin-left:-141px}.sub-a .sl.i{margin-left:-157px}}
 @media (prefers-reduced-motion:reduce){.portada .escena,.saltar{transition:none}}

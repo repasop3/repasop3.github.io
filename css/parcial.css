@@ -1,0 +1,8 @@
+/* Extras de las páginas de Parcial 1 y 2 */
+header.top .etq{margin:0 0 6px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--ac)}
+.tw{overflow-x:auto}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.ficha{min-height:100px;border:1.5px solid var(--ac);border-radius:14px;background:#fff;color:#1f2430;font:600 1rem/1.35 system-ui,sans-serif;padding:14px;cursor:pointer}
+.ficha .r{display:none;font-weight:500}.ficha[aria-pressed=true]{background:var(--ac);color:#fff}
+.ficha[aria-pressed=true] .f{display:none}.ficha[aria-pressed=true] .r{display:inline}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700}
