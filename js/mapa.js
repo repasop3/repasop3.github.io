@@ -14,6 +14,7 @@
   var RGB = [[139, 133, 255], [255, 111, 168], [255, 194, 71], [47, 216, 198], [177, 140, 255], [205, 216, 255]];
   var HEX = ['#8b85ff', '#ff6fa8', '#ffc247', '#2fd8c6', '#b18cff', '#cdd8ff'];
 
+  var PARCIAL = +((/[?&]p=([123])(&|$)/.exec(location.search) || [])[1] || 0);
   var MATERIAS = [
     { corto: 'Redacción', largo: 'Redacción', c: 0, lado: 'der', href: 'unidad.html?m=redaccion',
       subs: ['Tipos de artículo', 'IMRyD', 'Resumen', 'Discusión', 'Comunicación en salud'] },
@@ -27,6 +28,23 @@
       subs: [{ t: 'Corazón y ciclo', href: 'unidad.html?m=anatomia&t=corazon' }, { t: 'Presión y vasos', href: 'unidad.html?m=anatomia&t=vasos' }, { t: 'ECG y conducción', href: 'unidad.html?m=anatomia&t=ecg' }, { t: 'Nefrología', href: 'unidad.html?m=anatomia&t=nefrologia' }, { t: 'Ácido-base', href: 'unidad.html?m=anatomia&t=acidobase' }, { t: 'Inmunológico', href: 'unidad.html?m=anatomia&t=inmunologia' }, { t: 'Célula y homeostasis', href: 'unidad.html?m=anatomia&t=celula' }],
       cadena: [3, 4] }
   ];
+  var TEMAS = {
+    1: [['La comunicación', 'Axiomas', 'Gramática', 'Paráfrasis'], ['Generalidades', 'Formación', 'Principio científico', 'Norma', 'Funciones'], ['Evolución del cuidado', 'Ser humano', 'Modelos', 'Teorías'], ['Filosofía', 'Conocimiento', 'Método científico', 'Cuidado', 'Maslow'], ['Historia', 'Vesalio', 'Terminología', 'Ramas', 'Fisiología']],
+    2: [['Lenguaje', 'Texto científico', 'Cartel', 'Estilo', 'Etapas'], ['Norma', 'Valoración', 'Marco legal', 'Regulaciones', 'Necesidades'], ['Desarrollo', 'Filosofía de la ciencia', 'Niveles', 'Grandes teorías', 'Nivel medio'], ['Salud y paciente', 'Dimensiones', 'Campos', 'Componentes', 'Sociedad'], ['Ciencias', 'Organización', 'Planos', 'Cavidades']]
+  };
+  var ORDEN = ['redaccion', 'fundamentos', 'historia', 'bases', 'anatomia'];
+  if (PARCIAL) {
+    MATERIAS.forEach(function (m, i) {
+      m.href = 'unidad.html?m=' + ORDEN[i] + '&p=' + PARCIAL;
+      if (PARCIAL < 3) { m.subs = TEMAS[PARCIAL][i]; delete m.cadena; }
+    });
+  } else {
+    var cortos = MATERIAS.map(function (m) { return m.corto; });
+    MATERIAS = [['7 sep – 9 oct', 0], ['12 oct – 13 nov', 1], ['16 nov – 11 dic', 2]].map(function (x, i) {
+      return { corto: 'Parcial ' + (i + 1), largo: 'Parcial ' + (i + 1) + ', ' + x[0], c: x[1], lado: 'abj', href: 'index.html?p=' + (i + 1), subs: cortos };
+    });
+  }
+  var NM = MATERIAS.length;
   var Zmat = [0.25, -0.3, 0.38, -0.22, 0.1];
 
   /* ---------- sprites de brillo ---------- */
@@ -65,7 +83,7 @@
   add({ kind: 0, g: -1, c: 5, tx: 0, ty: 0, tz: 0, sx: 0, sy: 0, sz: 0, r: 0, ap: 0, a0: 0, du: 0.01, amp: 0 });
   var matIdx = [], subIdx = [];
   MATERIAS.forEach(function (m, i) {
-    var ang = -90 + i * 72;
+    var ang = -90 + i * 360 / NM;
     var mp = add({ kind: 1, g: i, c: m.c, tx: Math.cos(rad(ang)), ty: Math.sin(rad(ang)) * 0.9, tz: Zmat[i], r: 3,
       ap: 1.4 + rnd() * 1.2, a0: 3.2 + rnd() * 0.6, du: 1.9 + rnd() * 0.5, amp: 0.008 });
     matIdx.push(mp.i); subIdx.push([]);
@@ -211,7 +229,7 @@
     var vivo = api.vivo, k = vivo ? Math.min(1, dt * 6) : 1, i, j, p, e;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < NM; i++) {
       hi[i] += ((hl === i ? 1 : 0) - hi[i]) * k;
       dim[i + 1] += ((hl < 0 ? 1 : (hl === i ? 1 : 0.28)) - dim[i + 1]) * k;
     }
@@ -330,7 +348,7 @@
 
     // 5) nodos de las materias
     var glow = ease((t - 5.0) / 1.5);
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < NM; i++) {
       var mi = matIdx[i], m = MATERIAS[i], mp = P[mi], hh = hi[i], dgm = dim[i + 1];
       var s0 = SS[mi], pul = 1 + 0.08 * Math.sin(t * 1.5 + mp.ph);
       var aM = AA[mi] * SD[mi];
@@ -361,7 +379,7 @@
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
 
     // 7) enlaces y etiquetas siguen a los nodos
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < NM; i++) {
       var gr = G[i], mi2 = matIdx[i];
       gr.a.style.transform = 'translate3d(' + SX[mi2].toFixed(1) + 'px,' + SY[mi2].toFixed(1) + 'px,0)';
       var on = hi[i] > 0.4;

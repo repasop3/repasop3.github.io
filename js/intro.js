@@ -43,7 +43,7 @@
   }
 
   E.vivo = true;
-  var t = 0, last = null, raf = 0, saltando = false;
+  var t = /[?&]p=[123]/.test(location.search) ? 6.2 : 0, last = null, raf = 0, saltando = false;
 
   function cuadro(now) {
     raf = requestAnimationFrame(cuadro);
