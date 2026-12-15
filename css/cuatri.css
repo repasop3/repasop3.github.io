@@ -6,3 +6,4 @@
 .cuatri .p3 p{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px 12px;font-weight:700;font-size:.9rem}
 .portada .cuatri{color:#e8ebff}.cuatri .card{color:#1b1b3a}.cuatri .card h3{margin-top:0}.cuatri .nota{text-align:center;font-size:.8rem;color:#8f8bc4;margin-top:22px}
 .portada .cuatri h2{color:#fff}
+.cuatri a.materia{text-decoration:none}.cuatri a.materia:hover{transform:translateY(-3px)}.cuatri a.materia p{margin:0;font-weight:700;color:#5a5a7a}
