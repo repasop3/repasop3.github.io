@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Cuatrimestre 1 repaso</title>
-<link rel="stylesheet" href="css/portal.css?v=70">
+<link rel="stylesheet" href="css/portal.css?v=81">
 <script>
 /* Entrada animada solo si la persona no pidió menos movimiento. Si algo falla, a los 13 s todo se muestra igual. */
 (function () {
   var d = document.documentElement;
+  if (!/[?&]p=[123]/.test(location.search)) { d.classList.add('hub'); return; }
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
   d.classList.add('intro');
   setTimeout(function () { d.classList.remove('intro'); }, 13000);
@@ -26,7 +27,7 @@
   <div class="ia-txt">
     <p class="kick">IPETH · Enfermería · Grupo 1B</p>
     <h1 id="titulo">Cuatrimestre 1 <span class="tres">repaso</span></h1>
-    <p class="sub">Elige un parcial</p>
+    <p class="sub">Elige un parcial, una materia o un tema</p>
     <p class="volver" hidden><a href="index.html">‹ Elegir otro parcial</a></p>
   </div>
   <p class="pie">Cuatrimestre 1 repaso · Material de estudio propio.</p>
@@ -41,7 +42,8 @@
   document.querySelector('.volver').hidden = false;
 })();
 </script>
-<script src="js/mapa.js?v=70"></script>
+<script src="js/constelacion.js?v=80"></script>
+<script src="js/mapa.js?v=80"></script>
 <script src="js/intro.js?v=70"></script>
 <script src="js/kamui.js?v=5"></script>
 </body>
