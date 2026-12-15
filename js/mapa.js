@@ -15,16 +15,16 @@
   var HEX = ['#8b85ff', '#ff6fa8', '#ffc247', '#2fd8c6', '#b18cff', '#cdd8ff'];
 
   var MATERIAS = [
-    { corto: 'Redacción', largo: 'Redacción · examen ya aplicado', c: 0, lado: 'der', href: 'redaccion/index.html',
+    { corto: 'Redacción', largo: 'Redacción', c: 0, lado: 'der', href: 'unidad.html?m=redaccion',
       subs: ['Tipos de artículo', 'IMRyD', 'Resumen', 'Discusión', 'Comunicación en salud'] },
-    { corto: 'Fundamentos', largo: 'Fundamentos de Enfermería I', c: 1, lado: 'abj', href: 'fundamentos.html',
+    { corto: 'Fundamentos', largo: 'Fundamentos de Enfermería I', c: 1, lado: 'abj', href: 'unidad.html?m=fundamentos',
       subs: ['IAAS', '5 momentos de manos', 'Somatometría e IMC', 'Signos vitales', 'Tensión arterial'] },
-    { corto: 'Historia', largo: 'Historia de la Enfermería I', c: 2, lado: 'izq', rot: -22, href: 'historia.html',
+    { corto: 'Historia', largo: 'Historia de la Enfermería I', c: 2, lado: 'izq', rot: -22, href: 'unidad.html?m=historia',
       subs: ['Nightingale', 'Henderson', 'Orem', 'Leininger', 'Pender'] },
-    { corto: 'Bases filosóficas', largo: 'Bases Filosóficas', c: 3, lado: 'abj', rot: 22, href: 'bases.html',
+    { corto: 'Bases filosóficas', largo: 'Bases Filosóficas', c: 3, lado: 'abj', rot: 22, href: 'unidad.html?m=bases',
       subs: ['Humanismo', 'Solidaridad', 'Responsabilidad', 'Código de ética', 'Biopsicosocial'] },
-    { corto: 'Anatomía', largo: 'Anatomía y Fisiología', c: 4, lado: 'abj', href: 'corazon.html',
-      subs: [{ t: 'Corazón y ciclo', href: 'corazon.html' }, { t: 'Presión y vasos', href: 'vasos.html' }, { t: 'ECG y conducción', href: 'ecg.html' }, { t: 'Nefrología', href: 'nefrologia.html' }, { t: 'Ácido-base', href: 'acidobase.html' }, { t: 'Inmunológico', href: 'inmunologia.html' }, { t: 'Célula y homeostasis', href: 'celula.html' }],
+    { corto: 'Anatomía', largo: 'Anatomía y Fisiología', c: 4, lado: 'abj', href: 'unidad.html?m=anatomia',
+      subs: [{ t: 'Corazón y ciclo', href: 'unidad.html?m=anatomia&t=corazon' }, { t: 'Presión y vasos', href: 'unidad.html?m=anatomia&t=vasos' }, { t: 'ECG y conducción', href: 'unidad.html?m=anatomia&t=ecg' }, { t: 'Nefrología', href: 'unidad.html?m=anatomia&t=nefrologia' }, { t: 'Ácido-base', href: 'unidad.html?m=anatomia&t=acidobase' }, { t: 'Inmunológico', href: 'unidad.html?m=anatomia&t=inmunologia' }, { t: 'Célula y homeostasis', href: 'unidad.html?m=anatomia&t=celula' }],
       cadena: [3, 4] }
   ];
   var Zmat = [0.25, -0.3, 0.38, -0.22, 0.1];
