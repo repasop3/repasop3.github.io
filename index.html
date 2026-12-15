@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Cuatrimestre 1 repaso</title>
-<link rel="stylesheet" href="css/portal.css?v=81">
+<link rel="stylesheet" href="css/portal.css?v=91">
 <script>
 /* Entrada animada solo si la persona no pidió menos movimiento. Si algo falla, a los 13 s todo se muestra igual. */
 (function () {
   var d = document.documentElement;
-  if (!/[?&]p=[123]/.test(location.search)) { d.classList.add('hub'); return; }
+  d.classList.add('hub'); return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
   d.classList.add('intro');
   setTimeout(function () { d.classList.remove('intro'); }, 13000);
@@ -38,13 +38,11 @@
   var f = { 1: '7 de septiembre al 9 de octubre', 2: '12 de octubre al 13 de noviembre', 3: '16 de noviembre al 11 de diciembre' };
   document.title = 'Parcial ' + p + ' · Cuatrimestre 1 repaso';
   document.getElementById('titulo').innerHTML = 'Parcial <span class="tres">' + p + '</span>';
-  document.querySelector('.ia-txt .sub').textContent = f[p] + ' · elige una materia';
+  document.querySelector('.ia-txt .sub').textContent = f[p] + ' · elige una materia o un tema';
   document.querySelector('.volver').hidden = false;
 })();
 </script>
-<script src="js/constelacion.js?v=80"></script>
-<script src="js/mapa.js?v=80"></script>
-<script src="js/intro.js?v=70"></script>
-<script src="js/kamui.js?v=5"></script>
+<script src="js/constelacion.js?v=90"></script>
+<script src="js/kamui.js?v=90"></script>
 </body>
 </html>
