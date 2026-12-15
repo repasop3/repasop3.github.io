@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Parcial 3 · Portal de estudio</title>
+<title>1er cuatrimestre · Portal de estudio</title>
+<link rel="stylesheet" href="css/cuatri.css">
 <link rel="stylesheet" href="css/portal.css">
 <script>
 /* Entrada animada solo si la persona no pidió menos movimiento. Si algo falla, a los 13 s todo se muestra igual. */
@@ -17,7 +18,8 @@
 </script>
 </head>
 <body class="portada">
-<a class="skip" href="#escena">Saltar a las materias</a>
+<a class="skip" href="#cuatrimestre">Saltar a las materias</a>
+<a class="ir-cuatri" href="#cuatrimestre">Todo el cuatrimestre ↓</a>
 <section class="hero ia" aria-labelledby="titulo">
   <div class="escena" id="escena" role="group" aria-label="Red del Parcial 3: cinco materias y sus temas">
     <canvas id="lienzo" aria-hidden="true"></canvas>
@@ -28,10 +30,41 @@
     <h1 id="titulo">Parcial <span class="tres">3</span></h1>
     <p class="sub">5 materias · del 16 de noviembre al 11 de diciembre de 2026</p>
   </div>
-  <p class="pie">Parcial 3 · Material de estudio propio.</p>
+  </section>
+<section class="cuatri" id="cuatrimestre" aria-labelledby="t-cuatri">
+<h2 id="t-cuatri">Todo el cuatrimestre</h2>
+<p>Septiembre a diciembre de 2026 · 5 materias · 3 parciales</p>
+<div class="grid">
+<article class="card"><h3>Anatomía y Fisiología</h3>
+<a class="par" href="unidad.html?m=anatomia&amp;p=1"><b>Parcial 1</b><small>7 sep – 9 oct</small></a>
+<a class="par" href="unidad.html?m=anatomia&amp;p=2"><b>Parcial 2</b><small>12 oct – 13 nov</small></a>
+<div class="p3"><b>Parcial 3</b><small>16 nov – 11 dic</small><p><a href="corazon.html">Corazón</a> <a href="ecg.html">ECG</a> <a href="vasos.html">Presión y vasos</a> <a href="nefrologia.html">Nefrología</a> <a href="acidobase.html">Ácido-base</a> <a href="inmunologia.html">Inmunológico</a> <a href="celula.html">Célula</a></p></div></article>
+<article class="card"><h3>Fundamentos de Enfermería I</h3>
+<a class="par" href="unidad.html?m=fundamentos&amp;p=1"><b>Parcial 1</b><small>7 sep – 9 oct</small></a>
+<a class="par" href="unidad.html?m=fundamentos&amp;p=2"><b>Parcial 2</b><small>12 oct – 13 nov</small></a>
+<div class="p3"><b>Parcial 3</b><small>16 nov – 11 dic</small><p><a href="fundamentos.html">Parcial 3</a></p></div></article>
+<article class="card"><h3>Historia de la Enfermería I</h3>
+<a class="par" href="unidad.html?m=historia&amp;p=1"><b>Parcial 1</b><small>7 sep – 9 oct</small></a>
+<a class="par" href="unidad.html?m=historia&amp;p=2"><b>Parcial 2</b><small>12 oct – 13 nov</small></a>
+<div class="p3"><b>Parcial 3</b><small>16 nov – 11 dic</small><p><a href="historia.html">Parcial 3</a></p></div></article>
+<article class="card"><h3>Redacción de Literatura Científica</h3>
+<a class="par" href="unidad.html?m=redaccion&amp;p=1"><b>Parcial 1</b><small>7 sep – 9 oct</small></a>
+<a class="par" href="unidad.html?m=redaccion&amp;p=2"><b>Parcial 2</b><small>12 oct – 13 nov</small></a>
+<div class="p3"><b>Parcial 3</b><small>16 nov – 11 dic</small><p><a href="redaccion/index.html">Parcial 3</a></p></div></article>
+<article class="card"><h3>Bases Filosóficas en Enfermería</h3>
+<a class="par" href="unidad.html?m=bases&amp;p=1"><b>Parcial 1</b><small>7 sep – 9 oct</small></a>
+<a class="par" href="unidad.html?m=bases&amp;p=2"><b>Parcial 2</b><small>12 oct – 13 nov</small></a>
+<div class="p3"><b>Parcial 3</b><small>16 nov – 11 dic</small><p><a href="bases.html">Parcial 3</a></p></div></article>
+</div>
+<p class="nota">Material de estudio propio.</p>
 </section>
+
 <script src="js/mapa.js?v=2"></script>
 <script src="js/intro.js"></script>
 <script src="js/kamui.js?v=5"></script>
+<script>
+/* Si llegan directo a #cuatrimestre, sin intro y bajando hasta ahí. */
+if (location.hash === '#cuatrimestre') { addEventListener('load', function () { document.documentElement.classList.remove('intro'); document.getElementById('cuatrimestre').scrollIntoView({behavior:'instant'}); }); }
+</script>
 </body>
 </html>
