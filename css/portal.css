@@ -183,9 +183,7 @@ html.hub .portada .ia-txt,html.hub .ia-txt{min-height:0;max-width:100%;justify-c
 html.hub .portada .ia-txt h1,html.hub .ia-txt h1{font-size:clamp(2.2rem,8vw,3.6rem);margin-bottom:10px}
 html.hub .ia-txt .kick{margin-bottom:10px}
 html.hub .pie{position:static;text-align:center;padding:0 16px 24px}
-.red{width:min(100%,520px);height:auto;overflow:visible;font-family:"Avenir Next","Avenir",system-ui,sans-serif;animation:nace 1.6s cubic-bezier(.2,.7,.2,1) both}
-.red.sola{width:min(100%,640px)}
-@media (min-width:960px){.red:not(.sola){width:33.3%}}
+.red{width:min(100%,520px);height:auto;overflow:visible;font-family:"Avenir Next","Avenir",system-ui,sans-serif}
 .red a.cn{pointer-events:auto;cursor:pointer;outline:none}
 .red text{paint-order:stroke;stroke:#03050c;stroke-width:2.5px;stroke-linejoin:round}
 .red .mat{font-size:10.5px;letter-spacing:.2em;fill:#e8ebff;color:#e8ebff;font-weight:500}
@@ -196,7 +194,6 @@ html.hub .pie{position:static;text-align:center;padding:0 16px 24px}
 .red .nube{animation:gira 14s ease-in-out infinite alternate}
 .red .titila{animation:titila 2.6s ease-in-out infinite alternate}
 .red .pulso{stroke-dasharray:3 200;stroke-linecap:round;animation:viaja 5s linear infinite}
-@keyframes nace{from{opacity:.6;transform:scale(.92)}to{opacity:1;transform:none}}
 @keyframes gira{from{transform:rotate(-5deg) scale(.97)}to{transform:rotate(5deg) scale(1.03)}}
 @keyframes titila{from{opacity:.35}to{opacity:1}}
 @keyframes viaja{0%{stroke-dashoffset:3}45%,100%{stroke-dashoffset:-100}}
@@ -205,4 +202,25 @@ html.hub .hero.ia{display:flex;flex-direction:column}
 html.hub .ia-txt{order:-1}
 html.hub .portada .hero.ia::after,html.hub .hero.ia::after{display:none}
 html.hub .portada .ia-txt .volver,html.hub .ia-txt .volver{align-self:center}
-.red.sola{width:min(100%,560px)}
+/* botones de parcial y brote de las raíces */
+html.hub body{overflow:visible}
+html.hub .partes{order:-1;position:sticky;top:8px;z-index:6;align-self:center;display:flex;gap:6px;margin:6px 0 10px;padding:6px;border-radius:99px;background:#070a18e6;border:1px solid #8b85ff33}
+.partes button{--c:#8b85ff;font:600 .78rem/1 "Avenir Next",system-ui,sans-serif;color:#f3f5ff;background:transparent;border:1.5px solid var(--c);border-radius:99px;padding:11px 14px;cursor:pointer;white-space:nowrap}
+.partes button[data-p="2"]{--c:#ff6fa8}
+.partes button[data-p="3"]{--c:#ffc247}
+.partes button[aria-pressed="true"]{background:var(--c);color:#080a16;box-shadow:0 0 18px var(--c)}
+.partes button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+html.hub .hero.ia.vacio .ia-txt{margin-top:auto}
+html.hub .hero.ia.vacio .pie{margin-top:auto}
+.cielo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.red.oculta{display:none}
+/* en compu el parcial cabe completo en la pantalla */
+@media (min-width:960px){.red{width:min(100%,560px,calc((100vh - 96px) * .62))}}
+.red.nueva .rayo{stroke-dasharray:100;animation:dibuja .8s ease-out var(--d) backwards}
+.red.nueva .rama{stroke-dasharray:100;animation:dibuja .5s ease-out calc(var(--d) + .8s) backwards}
+.red.nueva .brota{animation:brota 1s cubic-bezier(.2,.8,.2,1) calc(var(--d) + .45s) backwards}
+.red.nueva .hoja{animation:aparece .5s ease calc(var(--d) + 1s) backwards}
+.red.nueva .pulso{animation:aparece .5s ease 1.6s backwards}
+@keyframes dibuja{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes brota{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
