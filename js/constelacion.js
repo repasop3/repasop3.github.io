@@ -1,10 +1,10 @@
-/* Inicio: la red de partículas, ahora con materias y temas. Todo es SVG (vectorial), así no se ve mal al hacer zoom.
-   Sin ?p= dibuja los 3 parciales; con ?p=N, solo ese. */
+/* Inicio: la red de partículas, con materias y temas. Todo es SVG (vectorial), así no se ve mal al hacer zoom.
+   Un parcial a la vez: al tocar otro botón se va uno y brota el otro, sin cambiar de página; ?p=N llega con ese parcial ya abierto. */
 (function () {
   'use strict';
   var capa = document.getElementById('capa'); if (!capa) { return; }
   var NS = 'http://www.w3.org/2000/svg';
-  var SOLO = +((/[?&]p=([123])(&|$)/.exec(location.search) || [])[1] || 0);
+  var PEDIDO = +((/[?&]p=([123])(&|$)/.exec(location.search) || [])[1] || 0);
   var COL = ['#b18cff', '#8b85ff', '#ff6fa8', '#ffc247', '#2fd8c6'];
   var MAT = [['Anatomía', 'anatomia'], ['Redacción', 'redaccion'], ['Fundamentos', 'fundamentos'], ['Historia', 'historia'], ['Bases filosóficas', 'bases']];
   var PAR = [
@@ -39,16 +39,19 @@
     [[0, '#fff', 1], [.2, '#fff', .9], [.34, c, .65], [.65, c, .14], [1, c, 0]].forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] }, g); });
   });
 
+  var redes = [];
   PAR.forEach(function (p, pi) {
-    if (SOLO && SOLO !== pi + 1) { return; }
-    var svg = el('svg', { viewBox: '0 0 360 580', 'class': 'red' + (SOLO ? ' sola' : ''), role: 'group', 'aria-label': 'Parcial ' + (pi + 1) }, capa);
+    var svg = el('svg', { viewBox: '0 0 360 580', 'class': 'red oculta', role: 'group', 'aria-label': 'Parcial ' + (pi + 1) }, capa);
+    redes.push(svg);
     var polvo = el('g', { 'class': 'polvo' }, svg), fondo = el('g', {}, svg), frente = el('g', {}, svg);
     for (var d = 0; d < 110; d++) { el('circle', { cx: f(rnd() * 440 - 40), cy: f(rnd() * 620 - 20), r: f(.3 + rnd() * .8), fill: '#cdd8ff', 'fill-opacity': f(.15 + rnd() * .4) }, polvo); }
     var centro = [CX, CY];
     MAT.forEach(function (m, i) {
       var L = LUG[i], nodo = [L[0], L[1]], c = COL[i], href = 'unidad.html?m=' + m[1] + '&p=' + (pi + 1);
       /* nube de la materia: rayos, puntos y telaraña fina */
-      var nube = el('g', { 'class': 'nube', style: 'transform-origin:' + L[0] + 'px ' + L[1] + 'px;animation-delay:' + f(-rnd() * 12) + 's' }, fondo), pts = [];
+      var d = '--d:' + f(.2 + i * .12) + 's', origen = 'transform-origin:' + L[0] + 'px ' + L[1] + 'px;';
+      var brota = el('g', { 'class': 'brota', style: origen + d }, fondo);
+      var nube = el('g', { 'class': 'nube', style: origen + 'animation-delay:' + f(-rnd() * 12) + 's' }, brota), pts = [];
       for (var k = 0; k < 38; k++) {
         var ang = rnd() * 6.2832, r = 16 + Math.pow(rnd(), .8) * 78;
         pts.push([L[0] + Math.cos(ang) * r * 1.1, L[1] + Math.sin(ang) * r]);
@@ -60,27 +63,78 @@
         var br = brillo(nube, a[0], a[1], f(2 + rnd() * 3.2), i);
         if (k % 3 === 0) { br.setAttribute('class', 'titila'); br.style.animationDelay = f(-rnd() * 4) + 's'; }
       });
-      linea(fondo, centro, nodo, c, .65, 1);
+      var ry = linea(fondo, centro, nodo, c, .65, 1); ry.setAttribute('class', 'rayo'); ry.setAttribute('pathLength', '100'); ry.setAttribute('style', d);
       var pu = linea(fondo, centro, nodo, '#fff', .9, 2); pu.setAttribute('class', 'pulso'); pu.setAttribute('pathLength', '100'); pu.style.animationDelay = f(-rnd() * 5) + 's';
 
       p.t[i].forEach(function (t, k) {
         var es = typeof t !== 'string', nombre = es ? t[0] : t, q = L[2][k], fin = q[2] === 'end';
-        linea(fondo, nodo, q, c, .55, .7);
-        var a = enlace(frente, es ? href + '&t=' + t[1] : href, '', c, nombre, m[0] + ' · Parcial ' + (pi + 1));
+        var rm = linea(fondo, nodo, q, c, .55, .7); rm.setAttribute('class', 'rama'); rm.setAttribute('pathLength', '100'); rm.setAttribute('style', d);
+        var a = enlace(el('g', { 'class': 'hoja', style: d }, frente), es ? href + '&t=' + t[1] : href, '', c, nombre, m[0] + ' · Parcial ' + (pi + 1));
         brillo(a, q[0], q[1], 6, i);
         texto(a, q[0] + (fin ? -7 : 7), q[1] + 3.5, nombre, 'tem', fin ? 'end' : 'start');
       });
-      var am = enlace(frente, href, m[0] + ', parcial ' + (pi + 1), c, m[0], 'Parcial ' + (pi + 1));
+      var am = enlace(el('g', { 'class': 'brota', style: origen + d }, frente), href, m[0] + ', parcial ' + (pi + 1), c, m[0], 'Parcial ' + (pi + 1));
       brillo(am, L[0], L[1], 19, i);
       el('circle', { cx: L[0], cy: L[1], r: 7.5, fill: 'none', stroke: c, 'stroke-opacity': .7 }, am);
       el('circle', { cx: L[0], cy: L[1], r: 17, fill: '#000', 'fill-opacity': 0 }, am);
       texto(am, L[0], L[1] + 25, m[0].toUpperCase(), 'mat', 'middle');
     });
-    var hub = enlace(frente, SOLO ? 'index.html' : 'index.html?p=' + (pi + 1), SOLO ? 'Elegir otro parcial' : 'Parcial ' + (pi + 1), p.c, '', '');
+    var hub = el('g', { 'class': 'brota', style: 'transform-origin:' + CX + 'px ' + CY + 'px;--d:-.45s' }, frente);
     brillo(hub, CX, CY, 24, 5);
-    el('circle', { cx: CX, cy: CY, r: 30, fill: '#000', 'fill-opacity': 0 }, hub);
     texto(hub, CX, CY + 34, 'PARCIAL ' + (pi + 1), 'par', 'middle');
     texto(hub, CX, CY + 48, p.f, 'fecha', 'middle');
   });
 
+
+  /* polvo de estrellas detrás de todo, para que la entrada no se vea vacía */
+  var hero = document.querySelector('.hero'), cielo = el('svg', { 'class': 'cielo', 'aria-hidden': 'true' });
+  for (var i = 0; i < 260; i++) { el('circle', { cx: f(rnd() * 100) + '%', cy: f(rnd() * 100) + '%', r: f(.4 + rnd() * 1.1), fill: i % 9 ? '#cdd8ff' : '#8b85ff', 'fill-opacity': f(.12 + rnd() * .45) }, cielo); }
+  hero.insertBefore(cielo, hero.firstChild);
+
+  var botones = [].slice.call(document.querySelectorAll('.partes button'));
+  var quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var actual = 0, turno = 0;   /* parcial a la vista (0 = ninguno); nunca hay dos */
+  try { actual = +(sessionStorage.getItem('parcial') || 0); } catch (e) {}
+  if (!redes[actual - 1]) { actual = 0; }
+
+  function marca() {
+    botones.forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-p') === actual); });
+    try { sessionStorage.setItem('parcial', actual); } catch (e) {}
+  }
+  function pinta() {
+    redes.forEach(function (s, i) { s.classList.toggle('oculta', i + 1 !== actual); s.classList.remove('nueva'); });
+    hero.classList.toggle('vacio', !actual);
+    marca();
+  }
+  /* desplaza la pantalla hasta las raíces del parcial, sin cambiar de página */
+  function ve(como) {
+    var barra = document.querySelector('.partes'), alto = barra ? barra.offsetHeight + 16 : 0;
+    window.scrollTo({ top: Math.max(0, redes[actual - 1].getBoundingClientRect().top + window.pageYOffset - alto), behavior: como });
+  }
+  function abre(n) {
+    if (n === actual) { ve(quieto ? 'auto' : 'smooth'); return; }
+    var antes = actual, vieja = redes[antes - 1], lado = n > antes ? 1 : -1, mio = ++turno;
+    actual = n; marca();
+    function entra() {
+      if (mio !== turno) { return; }   /* ya tocaron otro botón */
+      redes.forEach(function (s) { if (s.getAnimations) { s.getAnimations().forEach(function (a) { a.cancel(); }); } });
+      pinta(); ve(quieto ? 'auto' : 'smooth');
+      var s = redes[n - 1];
+      if (quieto || !s.animate) { return; }
+      if (antes) { s.animate([{ transform: 'translateX(' + (60 * lado) + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 550, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
+      s.classList.add('nueva'); setTimeout(function () { if (mio === turno) { s.classList.remove('nueva'); } }, 3000);
+    }
+    if (vieja && !vieja.classList.contains('oculta') && vieja.animate && !quieto) {
+      vieja.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(' + (-60 * lado) + '%)', opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
+      setTimeout(entra, 300);
+    } else { entra(); }
+  }
+  botones.forEach(function (b) { b.addEventListener('click', function () { abre(+b.getAttribute('data-p')); }); });
+
+  if (PEDIDO) { actual = PEDIDO; }
+  pinta();
+  if (PEDIDO) {
+    ve('instant');
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  }
 })();
