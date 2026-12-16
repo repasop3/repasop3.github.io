@@ -30,7 +30,8 @@
   function linea(g, a, b, color, op, w) { return el('line', { x1: f(a[0]), y1: f(a[1]), x2: f(b[0]), y2: f(b[1]), stroke: color, 'stroke-opacity': op, 'stroke-width': w }, g); }
   function brillo(g, x, y, r, i) { return el('circle', { cx: f(x), cy: f(y), r: r, fill: 'url(#br' + i + ')' }, g); }
   function texto(g, x, y, t, clase, ancla) { var n = el('text', { x: x, y: y, 'class': clase, 'text-anchor': ancla || 'start' }, g); n.textContent = t; return n; }
-  function enlace(g, href, nombre) { var a = el('a', { href: href, 'class': 'cn' }, g); if (nombre) { a.setAttribute('aria-label', nombre); } return a; }
+  /* data-c/n/k: color, nombre y antetítulo que usa la animación de entrada (viaje.js) */
+  function enlace(g, href, nombre, c, n, k) { var a = el('a', { href: href, 'class': 'cn', 'data-c': c, 'data-n': n, 'data-k': k }, g); if (nombre) { a.setAttribute('aria-label', nombre); } return a; }
 
   var defs = el('svg', { width: 0, height: 0, 'aria-hidden': 'true', style: 'position:absolute' }, capa);
   COL.concat('#cdd8ff').forEach(function (c, i) {
@@ -38,7 +39,6 @@
     [[0, '#fff', 1], [.2, '#fff', .9], [.34, c, .65], [.65, c, .14], [1, c, 0]].forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] }, g); });
   });
 
-  var lineasKamui = [];
   PAR.forEach(function (p, pi) {
     if (SOLO && SOLO !== pi + 1) { return; }
     var svg = el('svg', { viewBox: '0 0 360 580', 'class': 'red' + (SOLO ? ' sola' : ''), role: 'group', 'aria-label': 'Parcial ' + (pi + 1) }, capa);
@@ -62,40 +62,25 @@
       });
       linea(fondo, centro, nodo, c, .65, 1);
       var pu = linea(fondo, centro, nodo, '#fff', .9, 2); pu.setAttribute('class', 'pulso'); pu.setAttribute('pathLength', '100'); pu.style.animationDelay = f(-rnd() * 5) + 's';
-      lineasKamui.push([svg, centro, nodo, c]);
 
       p.t[i].forEach(function (t, k) {
         var es = typeof t !== 'string', nombre = es ? t[0] : t, q = L[2][k], fin = q[2] === 'end';
         linea(fondo, nodo, q, c, .55, .7);
-        var a = enlace(frente, es ? href + '&t=' + t[1] : href);
+        var a = enlace(frente, es ? href + '&t=' + t[1] : href, '', c, nombre, m[0] + ' · Parcial ' + (pi + 1));
         brillo(a, q[0], q[1], 6, i);
         texto(a, q[0] + (fin ? -7 : 7), q[1] + 3.5, nombre, 'tem', fin ? 'end' : 'start');
       });
-      var am = enlace(frente, href, m[0] + ', parcial ' + (pi + 1));
+      var am = enlace(frente, href, m[0] + ', parcial ' + (pi + 1), c, m[0], 'Parcial ' + (pi + 1));
       brillo(am, L[0], L[1], 19, i);
       el('circle', { cx: L[0], cy: L[1], r: 7.5, fill: 'none', stroke: c, 'stroke-opacity': .7 }, am);
       el('circle', { cx: L[0], cy: L[1], r: 17, fill: '#000', 'fill-opacity': 0 }, am);
       texto(am, L[0], L[1] + 25, m[0].toUpperCase(), 'mat', 'middle');
     });
-    var hub = enlace(frente, SOLO ? 'index.html' : 'index.html?p=' + (pi + 1), SOLO ? 'Elegir otro parcial' : 'Parcial ' + (pi + 1));
+    var hub = enlace(frente, SOLO ? 'index.html' : 'index.html?p=' + (pi + 1), SOLO ? 'Elegir otro parcial' : 'Parcial ' + (pi + 1), p.c, '', '');
     brillo(hub, CX, CY, 24, 5);
     el('circle', { cx: CX, cy: CY, r: 30, fill: '#000', 'fill-opacity': 0 }, hub);
     texto(hub, CX, CY + 34, 'PARCIAL ' + (pi + 1), 'par', 'middle');
     texto(hub, CX, CY + 48, p.f, 'fecha', 'middle');
   });
 
-  /* El efecto de vórtice al entrar toma su "foto" de #lienzo: se pinta justo antes del clic */
-  var lz = document.getElementById('lienzo');
-  window.addEventListener('click', function (ev) {
-    if (!lz || !ev.target.closest || !ev.target.closest('a.cn')) { return; }
-    lz.width = window.innerWidth; lz.height = window.innerHeight; var x = lz.getContext('2d');
-    lineasKamui.forEach(function (l) {
-      var m = l[0].getScreenCTM(); if (!m) { return; }
-      var a = [l[1][0] * m.a + m.e, l[1][1] * m.d + m.f], b = [l[2][0] * m.a + m.e, l[2][1] * m.d + m.f];
-      x.strokeStyle = x.fillStyle = l[3]; x.lineWidth = 1.5; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
-      x.beginPath(); x.arc(b[0], b[1], 8, 0, 6.2832); x.fill();
-    });
-    lz.style.opacity = 1;
-  }, true);
-  window.addEventListener('pageshow', function () { if (lz) { lz.style.opacity = 0; } });
 })();
