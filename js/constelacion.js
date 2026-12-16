@@ -1,5 +1,5 @@
 /* Inicio: la red de partículas, con materias y temas. Todo es SVG (vectorial), así no se ve mal al hacer zoom.
-   Un parcial a la vez: al tocar otro botón se va uno y brota el otro, sin cambiar de página; ?p=N llega con ese parcial ya abierto. */
+   Un parcial a la vez: al tocar otro botón se va uno y brota el otro (y el mismo botón lo cierra), sin cambiar de página; ?p=N llega con ese parcial ya abierto. */
 (function () {
   'use strict';
   var capa = document.getElementById('capa'); if (!capa) { return; }
@@ -111,8 +111,22 @@
     var barra = document.querySelector('.partes'), alto = barra ? barra.offsetHeight + 16 : 0;
     window.scrollTo({ top: Math.max(0, redes[actual - 1].getBoundingClientRect().top + window.pageYOffset - alto), behavior: como });
   }
+  /* tocar otra vez el botón del parcial abierto quita sus temas y vuelve a la portada */
+  function cierra() {
+    var vieja = redes[actual - 1], mio = ++turno;
+    actual = 0; marca();
+    function fin() {
+      if (mio !== turno) { return; }
+      redes.forEach(function (s) { if (s.getAnimations) { s.getAnimations().forEach(function (a) { a.cancel(); }); } });
+      pinta(); window.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' });
+    }
+    if (vieja && vieja.animate && !quieto && !vieja.classList.contains('oculta')) {
+      vieja.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.6)', opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
+      setTimeout(fin, 300);
+    } else { fin(); }
+  }
   function abre(n) {
-    if (n === actual) { ve(quieto ? 'auto' : 'smooth'); return; }
+    if (n === actual) { cierra(); return; }
     var antes = actual, vieja = redes[antes - 1], lado = n > antes ? 1 : -1, mio = ++turno;
     actual = n; marca();
     function entra() {
