@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Cuatrimestre 1 repaso</title>
-<link rel="stylesheet" href="css/portal.css?v=91">
+<link rel="stylesheet" href="css/portal.css?v=94">
 <script>
 /* Entrada animada solo si la persona no pidió menos movimiento. Si algo falla, a los 13 s todo se muestra igual. */
 (function () {
@@ -19,7 +19,7 @@
 </head>
 <body class="portada">
 <a class="skip" href="#escena">Saltar al mapa</a>
-<section class="hero ia" aria-labelledby="titulo">
+<section class="hero ia vacio" aria-labelledby="titulo">
   <div class="escena" id="escena" role="group" aria-label="Red del cuatrimestre: toca un nodo para entrar">
     <canvas id="lienzo" aria-hidden="true"></canvas>
     <div id="capa"></div>
@@ -28,21 +28,15 @@
     <p class="kick">IPETH · Enfermería · Grupo 1B</p>
     <h1 id="titulo">Cuatrimestre 1 <span class="tres">repaso</span></h1>
     <p class="sub">Elige un parcial, una materia o un tema</p>
-    <p class="volver" hidden><a href="index.html">‹ Elegir otro parcial</a></p>
+  </div>
+  <div class="partes" role="group" aria-label="Abrir un parcial">
+    <button type="button" data-p="1" aria-pressed="false">1er parcial</button>
+    <button type="button" data-p="2" aria-pressed="false">2do parcial</button>
+    <button type="button" data-p="3" aria-pressed="false">3er parcial</button>
   </div>
   <p class="pie">Cuatrimestre 1 repaso · Material de estudio propio.</p>
 </section>
-<script>
-(function () {
-  var p = (/[?&]p=([123])(&|$)/.exec(location.search) || [])[1]; if (!p) { return; }
-  var f = { 1: '7 de septiembre al 9 de octubre', 2: '12 de octubre al 13 de noviembre', 3: '16 de noviembre al 11 de diciembre' };
-  document.title = 'Parcial ' + p + ' · Cuatrimestre 1 repaso';
-  document.getElementById('titulo').innerHTML = 'Parcial <span class="tres">' + p + '</span>';
-  document.querySelector('.ia-txt .sub').textContent = f[p] + ' · elige una materia o un tema';
-  document.querySelector('.volver').hidden = false;
-})();
-</script>
-<script src="js/constelacion.js?v=92"></script>
+<script src="js/constelacion.js?v=94"></script>
 <script src="js/viaje.js?v=92"></script>
 </body>
 </html>
